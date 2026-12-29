@@ -81,9 +81,14 @@ main > div { height: 100%; }
 /* ---- conversations ---- */
 .chat { min-height: 100%; display: grid; grid-template-columns: 16rem minmax(0, 1fr); }
 .history { position: sticky; top: 0; align-self: start; height: calc(100dvh - 3.4rem); display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem 0.75rem; border-right: 1px solid var(--line); background: var(--sheet); }
-.history-tools { display: flex; gap: 1rem; align-items: center; }
-.new-chat { flex: 1; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.75rem; font-weight: 600; }
-.new-chat:hover { border-color: var(--accent); color: var(--link); }
+.history-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+.icon { width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tool, .search { display: flex; align-items: center; gap: 0.7rem; min-height: 2.4rem; padding: 0.4rem 0.65rem; background: none; border: 0; border-radius: 6px; text-align: left; font-size: 0.95rem; }
+.tool:hover { background: var(--hover); }
+.panel-toggle { justify-self: start; color: var(--quiet); }
+.search { background: var(--sheet); padding-right: 0; }
+.search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; padding: 0; }
+.search:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
 .history-toggle { display: none; }
 .history-list { overflow-y: auto; min-height: 0; }
 .history ul { list-style: none; display: grid; gap: 0.15rem; }
@@ -96,9 +101,21 @@ main > div { height: 100%; }
 .chat-link b { color: var(--link); }
 .chat-more { background: none; border: 0; border-radius: 6px; color: var(--quiet); padding: 0.35rem 0.5rem; margin-right: 0.25rem; font-size: 1.1rem; line-height: 1; }
 .chat-more:hover, .chat-more[aria-expanded='true'] { background: var(--hover); color: var(--ink); }
-.history h2 { color: var(--quiet); font-size: 0.8rem; font-weight: 600; padding: 0.4rem 0.65rem 0.2rem; }
-.history ul + h2, .history details { margin-top: 0.75rem; }
-.history summary { color: var(--quiet); padding: 0.4rem 0.65rem; cursor: pointer; }
+.history details + details { margin-top: 0.75rem; }
+.history summary { color: var(--quiet); font-size: 0.8rem; font-weight: 600; padding: 0.4rem 0.65rem; cursor: pointer; list-style: none; border-radius: 6px; }
+.history summary::-webkit-details-marker { display: none; }
+.history summary::after { content: ''; display: inline-block; width: 0.35rem; height: 0.35rem; margin-left: 0.5rem; border: solid; border-width: 0 1.5px 1.5px 0; transform: translateY(-0.15rem) rotate(45deg); }
+.history details:not([open]) > summary::after { transform: rotate(-45deg); }
+.history summary:hover { color: var(--ink); }
+@media (hover: hover) {
+  .history li .chat-more:not([aria-expanded='true'], :focus-visible) { opacity: 0; }
+  .history li:hover .chat-more, .history li.current .chat-more { opacity: 1 !important; }
+}
+/* Hidden sidebar: only its buttons stay */
+@container page (min-width: 62.01rem) {
+  .chat:has(> .slim) { grid-template-columns: 3.9rem minmax(0, 1fr); }
+  .slim .history-list, .slim .tool span { display: none; }
+}
 .history details ul { padding-left: 0; }
 .rename { flex: 1; min-width: 0; margin: 0.3rem; padding: 0.4rem 0.35rem; font-size: 0.9rem; background: var(--solid); border: 1px solid var(--accent); border-radius: 6px; }
 .menu { position: fixed; inset: auto; margin: 0; width: 13.5rem; padding: 0.35rem; background: var(--solid); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 0.75rem 2rem #0008; font-size: 0.925rem; }
@@ -265,7 +282,10 @@ details ul { padding-left: 1.2rem; }
   .chat { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .history { z-index: 1; height: auto; padding: 0.5rem 1.5rem; border-right: 0; border-bottom: 1px solid var(--line); background: var(--solid); }
   .history-toggle { display: inline; }
-  .new-chat { flex: none; padding: 0.3rem 0.75rem; }
+  .history-tools { display: flex; align-items: center; gap: 0.25rem; }
+  .history-toggle { order: 1; margin-left: auto; white-space: nowrap; }
+  .panel-toggle { display: none; }
+  .search { flex: 1; min-width: 0; }
   .history-list { display: none; max-height: 50dvh; }
   .history.shown .history-list { display: block; }
   .turn { scroll-margin-top: 3.5rem; }

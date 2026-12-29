@@ -37,6 +37,19 @@ const day = (at) => {
   return date.toLocaleString(undefined, today ? { hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
+const SHAPES = {
+  panel: 'M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5zM7.5 4v12',
+  plus: 'M10 4v12M4 10h12',
+  search: 'M8.75 14.5a5.75 5.75 0 1 0 0-11.5 5.75 5.75 0 0 0 0 11.5zM13 13l4 4',
+}
+const Icon = ({ name }) => <svg className="icon" viewBox="0 0 20 20" aria-hidden="true"><path d={SHAPES[name]} /></svg>
+
+/** Looks in the name, the questions and the written answers. */
+const matches = (chat, words) => {
+  const text = [chat.title, ...chat.turns.flatMap((t) => [t.question, t.result?.answer])].join(' ').toLowerCase()
+  return words.every((w) => text.includes(w))
+}
+
 /** The title as a text box. Enter or clicking away keeps the new name, Escape the old one. */
 function Rename({ title, done }) {
   const [text, setText] = useState(title)
@@ -96,8 +109,14 @@ export default function History({ chats, openId, working, open, start, change, a
   const [asking, setAsking] = useState('') // the conversation about to be deleted
   const wasOpen = useRef(false) // pressing the button of an open menu closes it, so the click must not open it again
   const pick = (action) => { action(); setShown(false); setAsking('') }
+  const [query, setQuery] = useState(null) // null while the search box is closed
+  const [slim, setSlim] = useState(() => localStorage.getItem('ubl-sidebar') === 'slim')
+  const fold = (on) => { setSlim(on); try { localStorage.setItem('ubl-sidebar', on ? 'slim' : 'wide') } catch { /* storage off */ } }
+  const search = () => { fold(false); setShown(true); setQuery('') }
 
   const sorted = [...chats].sort((a, b) => b.at - a.at)
+  const words = (query ?? '').toLowerCase().split(/\s+/).filter(Boolean)
+  const found = words.length ? sorted.filter((c) => matches(c, words)) : null
   const pinned = sorted.filter((c) => c.pinned && !c.archived)
   const recent = sorted.filter((c) => !c.pinned && !c.archived)
   const archived = sorted.filter((c) => c.archived)
@@ -123,7 +142,7 @@ export default function History({ chats, openId, working, open, start, change, a
         <Rename title={chat.title} done={(title) => { change(chat.id, { title }); setRenaming('') }} />
       ) : (
         <>
-          <button type="button" className={chat.unread ? 'chat-link unread' : 'chat-link'} aria-current={chat.id === openId ? 'true' : undefined} title={chat.title} onClick={() => pick(() => open(chat.id))}>
+          <button type="button" className={chat.unread ? 'chat-link unread' : 'chat-link'} aria-current={chat.id === openId ? 'true' : undefined} title={chat.title} onClick={() => pick(() => { open(chat.id); setQuery(null) })}>
             <span>{chat.title}</span>
             <small>{chat.unread && <b>Unread, </b>}{working.has(chat.id) ? 'Analyzing' : `${day(chat.at)}, ${chat.turns.length} ${chat.turns.length === 1 ? 'question' : 'questions'}`}</small>
           </button>
@@ -137,17 +156,23 @@ export default function History({ chats, openId, working, open, start, change, a
   const target = menu && chats.find((c) => c.id === menu.id)
 
   return (
-    <aside className={shown ? 'history shown' : 'history'} aria-label="Conversations">
+    <aside className={`history${shown ? ' shown' : ''}${slim ? ' slim' : ''}`} aria-label="Conversations">
       <div className="history-tools">
-        <button type="button" className="new-chat" onClick={() => pick(start)}>New conversation</button>
+        <button type="button" className="tool panel-toggle" aria-expanded={!slim} aria-label={slim ? 'Show the sidebar' : 'Hide the sidebar'} title={slim ? 'Show the sidebar' : 'Hide the sidebar'} onClick={() => fold(!slim)}><Icon name="panel" /></button>
+        <button type="button" className="tool" title="New conversation" onClick={() => pick(() => { start(); setQuery(null) })}><Icon name="plus" /><span>New</span></button>
+        {query === null
+          ? <button type="button" className="tool" title="Search conversations" onClick={search}><Icon name="search" /><span>Search</span></button>
+          : <div className="search"><Icon name="search" /><input value={query} autoFocus aria-label="Search conversations" placeholder="Search" onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setQuery(null) }} />
+            <button type="button" className="chat-more" aria-label="Close search" title="Close search" onClick={() => setQuery(null)}>×</button></div>}
         <button type="button" className="plain history-toggle" aria-expanded={shown} onClick={() => setShown(!shown)}>{shown ? 'Hide history' : `History (${chats.length})`}</button>
       </div>
       <div className="history-list">
-        {pinned.length > 0 && <><h2>Pinned</h2><ul>{pinned.map(row)}</ul></>}
-        {pinned.length > 0 && recent.length > 0 && <h2>Recent</h2>}
-        {recent.length > 0 && <ul>{recent.map(row)}</ul>}
-        {!chats.length && <p className="hint">Your conversations will be listed here.</p>}
-        {archived.length > 0 && <details><summary>Archived ({archived.length})</summary><ul>{archived.map(row)}</ul></details>}
+        {found ? (found.length ? <ul>{found.map(row)}</ul> : <p className="hint" role="status">No conversation matches.</p>) : <>
+          {pinned.length > 0 && <details open><summary>Pinned</summary><ul>{pinned.map(row)}</ul></details>}
+          {recent.length > 0 && <details open><summary>Recent</summary><ul>{recent.map(row)}</ul></details>}
+          {!chats.length && <p className="hint">Your conversations will be listed here.</p>}
+          {archived.length > 0 && <details><summary>Archived ({archived.length})</summary><ul>{archived.map(row)}</ul></details>}
+        </>}
       </div>
       {target && <Menu key={target.id} at={menu.at} title={target.title} items={actions(target)} close={() => setMenu(null)} />}
     </aside>
