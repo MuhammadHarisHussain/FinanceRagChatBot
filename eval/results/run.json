@@ -1,0 +1,7 @@
+{
+ "fingerprint": "68c3aad435681c3e",
+ "model": "gemini-3.5-flash-lite",
+ "computer": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+ "failures": [],
+ "note": "Answers: first of three runs, all three scored 100%. For U01 the model was busy once and was asked again. Searches: recorded a day earlier with the same search code and cut to the five passages now used; identical to today's evidence for the 12 written questions."
+}

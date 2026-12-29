@@ -1,0 +1,839 @@
+{
+ "F01": {
+  "quick_ms": 18.7,
+  "search_s": 33.61,
+  "hits": [
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "12",
+    "type": "table"
+   },
+   {
+    "page": "10",
+    "type": "table"
+   },
+   {
+    "page": "38",
+    "type": "table"
+   },
+   {
+    "page": "40",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nNet mark-up / interest income | 3M to Mar-2024 | Rs 26.6 billion\nNet mark-up / interest income | 3M to Mar-2025 | Rs 84.2 billion\nNet mark-up / interest income growth, year on year | 3M to Mar-2025 | +216.47%\nTotal non mark-up / interest income | 3M to Mar-2024 | Rs 20.4 billion\nTotal non mark-up / interest income | 3M to Mar-2025 | Rs 15.6 billion\nTotal non mark-up / interest income growth, year on year | 3M to Mar-2025 | -23.53%\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nOperating expenses | 3M to Mar-2024 | Rs 17.6 billion\nOperating expenses | 3M to Mar-2025 | Rs 24.6 billion\nOperating expenses growth, year on year | 3M to Mar-2025 | +39.80%\nCredit loss allowance charge / (reversal) | 3M to Mar-2024 | Rs -1.7 billion\nCredit loss allowance charge / (reversal) | 3M to Mar-2025 | Rs -1.6 billion\nProfit before taxation | 3M to Mar-2024 | Rs 30.5 billion\nProfit before taxation | 3M to Mar-2025 | Rs 75.3 billion\nProfit before taxation growth, year on year | 3M to Mar-2025 | +147.39%\nTaxation | 3M to Mar-2024 | Rs 14.9 billion\nTaxation | 3M to Mar-2025 | Rs 39.7 billion\nTaxation growth, year on year | 3M to Mar-2025 | +167.37%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\n\n"
+ },
+ "F02": {
+  "quick_ms": 10.6,
+  "search_s": 29.03,
+  "hits": [
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "28",
+    "type": "table"
+   },
+   {
+    "page": "43",
+    "type": "text"
+   },
+   {
+    "page": "11",
+    "type": "table"
+   },
+   {
+    "page": "42",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nEarnings per share (Rs) | 3M to Mar-2024 | Rs 12.73\nEarnings per share (Rs) | 3M to Mar-2025 | Rs 28.92\nEarnings per share (Rs) growth, year on year | 3M to Mar-2025 | +127.18%\n\n"
+ },
+ "F03": {
+  "quick_ms": 9.6,
+  "search_s": 488.74,
+  "hits": [
+   {
+    "page": "22",
+    "type": "text"
+   },
+   {
+    "page": "40",
+    "type": "table"
+   },
+   {
+    "page": "32",
+    "type": "table"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "15",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nDeposits and other accounts | Dec-2024 | Rs 2,640.2 billion\nDeposits and other accounts | Mar-2025 | Rs 3,394.8 billion\nNet advances-to-deposits | Dec-2024 | 54.67%\nNet advances-to-deposits | Mar-2025 | 27.35%\n\n"
+ },
+ "F04": {
+  "quick_ms": 10.7,
+  "search_s": 40.07,
+  "hits": [
+   {
+    "page": "12",
+    "type": "table"
+   },
+   {
+    "page": "12",
+    "type": "table"
+   },
+   {
+    "page": "12",
+    "type": "table"
+   },
+   {
+    "page": "3",
+    "type": "table"
+   },
+   {
+    "page": "3",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nNet operating cash flow | 3M to Mar-2024 | Rs 362.0 billion\nNet operating cash flow | 3M to Mar-2025 | Rs 1,589.3 billion\nNet operating cash flow growth, year on year | 3M to Mar-2025 | +339.04%\nNet investing cash flow | 3M to Mar-2024 | Rs -301.4 billion\nNet investing cash flow | 3M to Mar-2025 | Rs -1,551.3 billion\nNet financing cash flow | 3M to Mar-2024 | Rs -7.5 billion\nNet financing cash flow | 3M to Mar-2025 | Rs -8.1 billion\n\n"
+ },
+ "F05": {
+  "quick_ms": 16.6,
+  "search_s": 32.85,
+  "hits": [
+   {
+    "page": "36",
+    "type": "table"
+   },
+   {
+    "page": "26",
+    "type": "table"
+   },
+   {
+    "page": "9",
+    "type": "table"
+   },
+   {
+    "page": "37",
+    "type": "text"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nOperating expenses | 3M to Mar-2024 | Rs 17.6 billion\nOperating expenses | 3M to Mar-2025 | Rs 24.6 billion\nOperating expenses growth, year on year | 3M to Mar-2025 | +39.80%\nCost-to-income | 3M to Mar-2024 | 37.46%\nCost-to-income | 3M to Mar-2025 | 24.66%\n\n"
+ },
+ "F06": {
+  "quick_ms": 18.9,
+  "search_s": 40.78,
+  "hits": [
+   {
+    "page": "37",
+    "type": "table"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "23",
+    "type": "table"
+   },
+   {
+    "page": "37",
+    "type": "text"
+   },
+   {
+    "page": "23",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nCET1 ratio | Dec-2024 | 14.63%\nCET1 ratio | Mar-2025 | 15.56%\nTotal capital adequacy ratio | Dec-2024 | 20.31%\nTotal capital adequacy ratio | Mar-2025 | 21.24%\nLeverage ratio | Dec-2024 | 3.07%\nLeverage ratio | Mar-2025 | 3.01%\n\n"
+ },
+ "F07": {
+  "quick_ms": 19.2,
+  "search_s": 49.48,
+  "hits": [
+   {
+    "page": "37",
+    "type": "table"
+   },
+   {
+    "page": "23",
+    "type": "table"
+   },
+   {
+    "page": "37",
+    "type": "table"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "41",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nLiquidity coverage ratio | Dec-2024 | 250.87%\nLiquidity coverage ratio | Mar-2025 | 191.60%\nNet stable funding ratio | Dec-2024 | 106.71%\nNet stable funding ratio | Mar-2025 | 131.05%\nNet advances-to-deposits | Dec-2024 | 54.67%\nNet advances-to-deposits | Mar-2025 | 27.35%\n\n"
+ },
+ "F08": {
+  "quick_ms": 32.9,
+  "search_s": 50.12,
+  "hits": [
+   {
+    "page": "18",
+    "type": "table"
+   },
+   {
+    "page": "17",
+    "type": "table"
+   },
+   {
+    "page": "17",
+    "type": "table"
+   },
+   {
+    "page": "19",
+    "type": "table"
+   },
+   {
+    "page": "19",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nNet mark-up / interest income | 3M to Mar-2024 | Rs 26.6 billion\nNet mark-up / interest income | 3M to Mar-2025 | Rs 84.2 billion\nNet mark-up / interest income growth, year on year | 3M to Mar-2025 | +216.47%\nTotal non mark-up / interest income | 3M to Mar-2024 | Rs 20.4 billion\nTotal non mark-up / interest income | 3M to Mar-2025 | Rs 15.6 billion\nTotal non mark-up / interest income growth, year on year | 3M to Mar-2025 | -23.53%\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nOperating expenses | 3M to Mar-2024 | Rs 17.6 billion\nOperating expenses | 3M to Mar-2025 | Rs 24.6 billion\nOperating expenses growth, year on year | 3M to Mar-2025 | +39.80%\nCredit loss allowance charge / (reversal) | 3M to Mar-2024 | Rs -1.7 billion\nCredit loss allowance charge / (reversal) | 3M to Mar-2025 | Rs -1.6 billion\nProfit before taxation | 3M to Mar-2024 | Rs 30.5 billion\nProfit before taxation | 3M to Mar-2025 | Rs 75.3 billion\nProfit before taxation growth, year on year | 3M to Mar-2025 | +147.39%\nTaxation | 3M to Mar-2024 | Rs 14.9 billion\nTaxation | 3M to Mar-2025 | Rs 39.7 billion\nTaxation growth, year on year | 3M to Mar-2025 | +167.37%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nAdvances (net) | Dec-2024 | Rs 1,443.5 billion\nAdvances (net) | Mar-2025 | Rs 928.3 billion\nAdvances (gross) | Dec-2024 | Rs 1,565.1 billion\nAdvances (gross) | Mar-2025 | Rs 1,099.4 billion\nNon-performing loans | Dec-2024 | Rs 116.0 billion\nNon-performing loans | Mar-2025 | Rs 162.1 billion\nNet advances-to-deposits | Dec-2024 | 54.67%\nNet advances-to-deposits | Mar-2025 | 27.35%\nNPL ratio | Dec-2024 | 7.41%\nNPL ratio | Mar-2025 | 14.74%\nStage 3 coverage of NPLs | Dec-2024 | 93.02%\nStage 3 coverage of NPLs | Mar-2025 | 96.71%\n\n"
+ },
+ "F09": {
+  "quick_ms": 18.6,
+  "search_s": 51.73,
+  "hits": [
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "27",
+    "type": "table"
+   },
+   {
+    "page": "27",
+    "type": "table"
+   },
+   {
+    "page": "38",
+    "type": "table"
+   },
+   {
+    "page": "12",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nOperating expenses | 3M to Mar-2024 | Rs 17.6 billion\nOperating expenses | 3M to Mar-2025 | Rs 24.6 billion\nOperating expenses growth, year on year | 3M to Mar-2025 | +39.80%\nCost-to-income | 3M to Mar-2024 | 37.46%\nCost-to-income | 3M to Mar-2025 | 24.66%\n\n"
+ },
+ "F10": {
+  "quick_ms": 19.5,
+  "search_s": 48.01,
+  "hits": [
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "47",
+    "type": "table"
+   },
+   {
+    "page": "49",
+    "type": "table"
+   },
+   {
+    "page": "68",
+    "type": "table"
+   },
+   {
+    "page": "71",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nNet mark-up / interest income | 3M to Mar-2024 | Rs 28.1 billion\nNet mark-up / interest income | 3M to Mar-2025 | Rs 84.2 billion\nNet mark-up / interest income growth, year on year | 3M to Mar-2025 | +199.71%\nTotal non mark-up / interest income | 3M to Mar-2024 | Rs 21.3 billion\nTotal non mark-up / interest income | 3M to Mar-2025 | Rs 16.8 billion\nTotal non mark-up / interest income growth, year on year | 3M to Mar-2025 | -20.94%\nTotal income | 3M to Mar-2024 | Rs 49.4 billion\nTotal income | 3M to Mar-2025 | Rs 101.0 billion\nTotal income growth, year on year | 3M to Mar-2025 | +104.64%\nOperating expenses | 3M to Mar-2024 | Rs 19.2 billion\nOperating expenses | 3M to Mar-2025 | Rs 25.2 billion\nOperating expenses growth, year on year | 3M to Mar-2025 | +31.35%\nCredit loss allowance charge / (reversal) | 3M to Mar-2024 | Rs -1.7 billion\nCredit loss allowance charge / (reversal) | 3M to Mar-2025 | Rs -1.6 billion\nProfit before taxation | 3M to Mar-2024 | Rs 31.2 billion\nProfit before taxation | 3M to Mar-2025 | Rs 76.1 billion\nProfit before taxation growth, year on year | 3M to Mar-2025 | +144.19%\nTaxation | 3M to Mar-2024 | Rs 15.0 billion\nTaxation | 3M to Mar-2025 | Rs 40.0 billion\nTaxation growth, year on year | 3M to Mar-2025 | +166.12%\nProfit after taxation | 3M to Mar-2024 | Rs 16.1 billion\nProfit after taxation | 3M to Mar-2025 | Rs 36.1 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +123.76%\n\n"
+ },
+ "F11": {
+  "quick_ms": 21.1,
+  "search_s": 56.16,
+  "hits": [
+   {
+    "page": "35",
+    "type": "table"
+   },
+   {
+    "page": "26",
+    "type": "table"
+   },
+   {
+    "page": "32",
+    "type": "table"
+   },
+   {
+    "page": "22",
+    "type": "text"
+   },
+   {
+    "page": "33",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nBorrowings | Dec-2024 | Rs 4,855.4 billion\nBorrowings | Mar-2025 | Rs 5,403.5 billion\nBorrowings share of assets | Dec-2024 | 60.22%\nBorrowings share of assets | Mar-2025 | 57.68%\n\n"
+ },
+ "F12": {
+  "quick_ms": 17.8,
+  "search_s": 54.52,
+  "hits": [
+   {
+    "page": "31",
+    "type": "text"
+   },
+   {
+    "page": "9",
+    "type": "table"
+   },
+   {
+    "page": "31",
+    "type": "table"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "36",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nMark-up / interest earned | 3M to Mar-2024 | Rs 238.6 billion\nMark-up / interest earned | 3M to Mar-2025 | Rs 261.0 billion\nMark-up / interest earned growth, year on year | 3M to Mar-2025 | +9.36%\nMark-up / interest expensed | 3M to Mar-2024 | Rs 212.0 billion\nMark-up / interest expensed | 3M to Mar-2025 | Rs 176.7 billion\nMark-up / interest expensed growth, year on year | 3M to Mar-2025 | -16.64%\nNet mark-up / interest income | 3M to Mar-2024 | Rs 26.6 billion\nNet mark-up / interest income | 3M to Mar-2025 | Rs 84.2 billion\nNet mark-up / interest income growth, year on year | 3M to Mar-2025 | +216.47%\n\n"
+ },
+ "F13": {
+  "quick_ms": 17.1,
+  "search_s": 52.84,
+  "hits": [
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "31",
+    "type": "text"
+   },
+   {
+    "page": "12",
+    "type": "table"
+   },
+   {
+    "page": "36",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nNet mark-up / interest income | 3M to Mar-2024 | Rs 26.6 billion\nNet mark-up / interest income | 3M to Mar-2025 | Rs 84.2 billion\nNet mark-up / interest income growth, year on year | 3M to Mar-2025 | +216.47%\nTotal non mark-up / interest income | 3M to Mar-2024 | Rs 20.4 billion\nTotal non mark-up / interest income | 3M to Mar-2025 | Rs 15.6 billion\nTotal non mark-up / interest income growth, year on year | 3M to Mar-2025 | -23.53%\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nOperating expenses | 3M to Mar-2024 | Rs 17.6 billion\nOperating expenses | 3M to Mar-2025 | Rs 24.6 billion\nOperating expenses growth, year on year | 3M to Mar-2025 | +39.80%\nCredit loss allowance charge / (reversal) | 3M to Mar-2024 | Rs -1.7 billion\nCredit loss allowance charge / (reversal) | 3M to Mar-2025 | Rs -1.6 billion\nProfit before taxation | 3M to Mar-2024 | Rs 30.5 billion\nProfit before taxation | 3M to Mar-2025 | Rs 75.3 billion\nProfit before taxation growth, year on year | 3M to Mar-2025 | +147.39%\nTaxation | 3M to Mar-2024 | Rs 14.9 billion\nTaxation | 3M to Mar-2025 | Rs 39.7 billion\nTaxation growth, year on year | 3M to Mar-2025 | +167.37%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\n\n"
+ },
+ "N01": {
+  "quick_ms": 20.2,
+  "search_s": 44.9,
+  "hits": [
+   {
+    "page": "13",
+    "type": "text"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "13",
+    "type": "text"
+   },
+   {
+    "page": "28",
+    "type": "text"
+   },
+   {
+    "page": "23",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nCET1 ratio | Dec-2024 | 14.63%\nCET1 ratio | Mar-2025 | 15.56%\nTotal capital adequacy ratio | Dec-2024 | 20.31%\nTotal capital adequacy ratio | Mar-2025 | 21.24%\nLeverage ratio | Dec-2024 | 3.07%\nLeverage ratio | Mar-2025 | 3.01%\nLiquidity coverage ratio | Dec-2024 | 250.87%\nLiquidity coverage ratio | Mar-2025 | 191.60%\nNet stable funding ratio | Dec-2024 | 106.71%\nNet stable funding ratio | Mar-2025 | 131.05%\nCost-to-income | 3M to Mar-2024 | 37.46%\nCost-to-income | 3M to Mar-2025 | 24.66%\nReturn on assets (average) | 3M to Mar-2025 | 1.63% | annualised from 3 months\nReturn on equity (average, incl. revaluation surplus) | 3M to Mar-2025 | 42.95% | annualised from 3 months\nNet interest margin (average earning assets) | 3M to Mar-2025 | 4.23% | annualised from 3 months\nNet advances-to-deposits | Dec-2024 | 54.67%\nNet advances-to-deposits | Mar-2025 | 27.35%\nNPL ratio | Dec-2024 | 7.41%\nNPL ratio | Mar-2025 | 14.74%\n\n"
+ },
+ "N02": {
+  "quick_ms": 16.9,
+  "search_s": 29.1,
+  "hits": [
+   {
+    "page": "43",
+    "type": "text"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "11",
+    "type": "table"
+   },
+   {
+    "page": "9",
+    "type": "table"
+   },
+   {
+    "page": "12",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nEarnings per share (Rs) | 3M to Mar-2024 | Rs 12.73\nEarnings per share (Rs) | 3M to Mar-2025 | Rs 28.92\nEarnings per share (Rs) growth, year on year | 3M to Mar-2025 | +127.18%\nTotal capital adequacy ratio | Dec-2024 | 20.31%\nTotal capital adequacy ratio | Mar-2025 | 21.24%\nReturn on equity (average, incl. revaluation surplus) | 3M to Mar-2025 | 42.95% | annualised from 3 months\n\n"
+ },
+ "N03": {
+  "quick_ms": 8.7,
+  "search_s": 25.94,
+  "hits": [
+   {
+    "page": "6",
+    "type": "text"
+   },
+   {
+    "page": "23",
+    "type": "table"
+   },
+   {
+    "page": "23",
+    "type": "table"
+   },
+   {
+    "page": "37",
+    "type": "text"
+   },
+   {
+    "page": "19",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nEarnings per share (Rs) | 3M to Mar-2024 | Rs 12.73\nEarnings per share (Rs) | 3M to Mar-2025 | Rs 28.92\nEarnings per share (Rs) growth, year on year | 3M to Mar-2025 | +127.18%\nDeposits and other accounts | Dec-2024 | Rs 2,640.2 billion\nDeposits and other accounts | Mar-2025 | Rs 3,394.8 billion\nTotal assets | Dec-2024 | Rs 8,063.1 billion\nTotal assets | Mar-2025 | Rs 9,367.7 billion\n\n"
+ },
+ "N04": {
+  "quick_ms": 8.6,
+  "search_s": 32.79,
+  "hits": [
+   {
+    "page": "37",
+    "type": "text"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "13",
+    "type": "text"
+   },
+   {
+    "page": "6",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nCET1 ratio | Dec-2024 | 14.63%\nCET1 ratio | Mar-2025 | 15.56%\nTotal capital adequacy ratio | Dec-2024 | 20.31%\nTotal capital adequacy ratio | Mar-2025 | 21.24%\nLeverage ratio | Dec-2024 | 3.07%\nLeverage ratio | Mar-2025 | 3.01%\n\n"
+ },
+ "N05": {
+  "quick_ms": 23.5,
+  "search_s": 37.79,
+  "hits": [
+   {
+    "page": "43",
+    "type": "text"
+   },
+   {
+    "page": "43",
+    "type": "table"
+   },
+   {
+    "page": "21",
+    "type": "text"
+   },
+   {
+    "page": "21",
+    "type": "text"
+   },
+   {
+    "page": "13",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nCET1 ratio | Dec-2024 | 14.63%\nCET1 ratio | Mar-2025 | 15.56%\nTotal capital adequacy ratio | Dec-2024 | 20.31%\nTotal capital adequacy ratio | Mar-2025 | 21.24%\nLeverage ratio | Dec-2024 | 3.07%\nLeverage ratio | Mar-2025 | 3.01%\nLiquidity coverage ratio | Dec-2024 | 250.87%\nLiquidity coverage ratio | Mar-2025 | 191.60%\nNet stable funding ratio | Dec-2024 | 106.71%\nNet stable funding ratio | Mar-2025 | 131.05%\nCost-to-income | 3M to Mar-2024 | 37.46%\nCost-to-income | 3M to Mar-2025 | 24.66%\nReturn on assets (average) | 3M to Mar-2025 | 1.63% | annualised from 3 months\nReturn on equity (average, incl. revaluation surplus) | 3M to Mar-2025 | 42.95% | annualised from 3 months\nNet interest margin (average earning assets) | 3M to Mar-2025 | 4.23% | annualised from 3 months\nNet advances-to-deposits | Dec-2024 | 54.67%\nNet advances-to-deposits | Mar-2025 | 27.35%\nNPL ratio | Dec-2024 | 7.41%\nNPL ratio | Mar-2025 | 14.74%\n\n"
+ },
+ "N06": {
+  "quick_ms": 11.9,
+  "search_s": 31.71,
+  "hits": [
+   {
+    "page": "13",
+    "type": "text"
+   },
+   {
+    "page": "38",
+    "type": "text"
+   },
+   {
+    "page": "17",
+    "type": "table"
+   },
+   {
+    "page": "17",
+    "type": "table"
+   },
+   {
+    "page": "4",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nEarnings per share (Rs) | 3M to Mar-2024 | Rs 12.73\nEarnings per share (Rs) | 3M to Mar-2025 | Rs 28.92\nEarnings per share (Rs) growth, year on year | 3M to Mar-2025 | +127.18%\nDeposits and other accounts | Dec-2024 | Rs 2,640.2 billion\nDeposits and other accounts | Mar-2025 | Rs 3,394.8 billion\nTotal assets | Dec-2024 | Rs 8,063.1 billion\nTotal assets | Mar-2025 | Rs 9,367.7 billion\n\n"
+ },
+ "N07": {
+  "quick_ms": 10.5,
+  "search_s": 22.46,
+  "hits": [
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "43",
+    "type": "text"
+   },
+   {
+    "page": "4",
+    "type": "text"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nTotal capital adequacy ratio | Dec-2024 | 20.31%\nTotal capital adequacy ratio | Mar-2025 | 21.24%\nLiquidity coverage ratio | Dec-2024 | 250.87%\nLiquidity coverage ratio | Mar-2025 | 191.60%\nNon-performing loans | Dec-2024 | Rs 116.0 billion\nNon-performing loans | Mar-2025 | Rs 162.1 billion\nCost-to-income | 3M to Mar-2024 | 37.46%\nCost-to-income | 3M to Mar-2025 | 24.66%\nReturn on equity (average, incl. revaluation surplus) | 3M to Mar-2025 | 42.95% | annualised from 3 months\nNPL ratio | Dec-2024 | 7.41%\nNPL ratio | Mar-2025 | 14.74%\n\n"
+ },
+ "N08": {
+  "quick_ms": 11.0,
+  "search_s": 35.13,
+  "hits": [
+   {
+    "page": "23",
+    "type": "table"
+   },
+   {
+    "page": "23",
+    "type": "table"
+   },
+   {
+    "page": "37",
+    "type": "text"
+   },
+   {
+    "page": "23",
+    "type": "table"
+   },
+   {
+    "page": "23",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nEarnings per share (Rs) | 3M to Mar-2024 | Rs 12.73\nEarnings per share (Rs) | 3M to Mar-2025 | Rs 28.92\nEarnings per share (Rs) growth, year on year | 3M to Mar-2025 | +127.18%\nDeposits and other accounts | Dec-2024 | Rs 2,640.2 billion\nDeposits and other accounts | Mar-2025 | Rs 3,394.8 billion\nTotal assets | Dec-2024 | Rs 8,063.1 billion\nTotal assets | Mar-2025 | Rs 9,367.7 billion\n\n"
+ },
+ "N09": {
+  "quick_ms": 11.2,
+  "search_s": 32.48,
+  "hits": [
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "26",
+    "type": "table"
+   },
+   {
+    "page": "9",
+    "type": "table"
+   },
+   {
+    "page": "38",
+    "type": "table"
+   },
+   {
+    "page": "36",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nFee and commission income | 3M to Mar-2024 | Rs 5.3 billion\nFee and commission income | 3M to Mar-2025 | Rs 6.5 billion\nFee and commission income growth, year on year | 3M to Mar-2025 | +22.74%\n\n"
+ },
+ "N10": {
+  "quick_ms": 11.2,
+  "search_s": 32.75,
+  "hits": [
+   {
+    "page": "42",
+    "type": "text"
+   },
+   {
+    "page": "42",
+    "type": "table"
+   },
+   {
+    "page": "42",
+    "type": "table"
+   },
+   {
+    "page": "42",
+    "type": "text"
+   },
+   {
+    "page": "41",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nNet mark-up / interest income | 3M to Mar-2024 | Rs 26.6 billion\nNet mark-up / interest income | 3M to Mar-2025 | Rs 84.2 billion\nNet mark-up / interest income growth, year on year | 3M to Mar-2025 | +216.47%\nTotal non mark-up / interest income | 3M to Mar-2024 | Rs 20.4 billion\nTotal non mark-up / interest income | 3M to Mar-2025 | Rs 15.6 billion\nTotal non mark-up / interest income growth, year on year | 3M to Mar-2025 | -23.53%\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nOperating expenses | 3M to Mar-2024 | Rs 17.6 billion\nOperating expenses | 3M to Mar-2025 | Rs 24.6 billion\nOperating expenses growth, year on year | 3M to Mar-2025 | +39.80%\nCredit loss allowance charge / (reversal) | 3M to Mar-2024 | Rs -1.7 billion\nCredit loss allowance charge / (reversal) | 3M to Mar-2025 | Rs -1.6 billion\nProfit before taxation | 3M to Mar-2024 | Rs 30.5 billion\nProfit before taxation | 3M to Mar-2025 | Rs 75.3 billion\nProfit before taxation growth, year on year | 3M to Mar-2025 | +147.39%\nTaxation | 3M to Mar-2024 | Rs 14.9 billion\nTaxation | 3M to Mar-2025 | Rs 39.7 billion\nTaxation growth, year on year | 3M to Mar-2025 | +167.37%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\n\n"
+ },
+ "N11": {
+  "quick_ms": 12.5,
+  "search_s": 33.57,
+  "hits": [
+   {
+    "page": "25",
+    "type": "table"
+   },
+   {
+    "page": "41",
+    "type": "table"
+   },
+   {
+    "page": "37",
+    "type": "text"
+   },
+   {
+    "page": "32",
+    "type": "table"
+   },
+   {
+    "page": "33",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nEarnings per share (Rs) | 3M to Mar-2024 | Rs 12.73\nEarnings per share (Rs) | 3M to Mar-2025 | Rs 28.92\nEarnings per share (Rs) growth, year on year | 3M to Mar-2025 | +127.18%\nDeposits and other accounts | Dec-2024 | Rs 2,640.2 billion\nDeposits and other accounts | Mar-2025 | Rs 3,394.8 billion\nTotal assets | Dec-2024 | Rs 8,063.1 billion\nTotal assets | Mar-2025 | Rs 9,367.7 billion\n\n"
+ },
+ "N12": {
+  "quick_ms": 12.9,
+  "search_s": 32.47,
+  "hits": [
+   {
+    "page": "28",
+    "type": "table"
+   },
+   {
+    "page": "13",
+    "type": "text"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "28",
+    "type": "text"
+   },
+   {
+    "page": "16",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nEarnings per share (Rs) | 3M to Mar-2024 | Rs 12.73\nEarnings per share (Rs) | 3M to Mar-2025 | Rs 28.92\nEarnings per share (Rs) growth, year on year | 3M to Mar-2025 | +127.18%\nDeposits and other accounts | Dec-2024 | Rs 2,640.2 billion\nDeposits and other accounts | Mar-2025 | Rs 3,394.8 billion\nTotal assets | Dec-2024 | Rs 8,063.1 billion\nTotal assets | Mar-2025 | Rs 9,367.7 billion\n\n"
+ },
+ "N13": {
+  "quick_ms": 11.7,
+  "search_s": 34.59,
+  "hits": [
+   {
+    "page": "6",
+    "type": "text"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "41",
+    "type": "table"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "17",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nEarnings per share (Rs) | 3M to Mar-2024 | Rs 12.73\nEarnings per share (Rs) | 3M to Mar-2025 | Rs 28.92\nEarnings per share (Rs) growth, year on year | 3M to Mar-2025 | +127.18%\nDeposits and other accounts | Dec-2024 | Rs 2,640.2 billion\nDeposits and other accounts | Mar-2025 | Rs 3,394.8 billion\nTotal assets | Dec-2024 | Rs 8,063.1 billion\nTotal assets | Mar-2025 | Rs 9,367.7 billion\n\n"
+ },
+ "N14": {
+  "quick_ms": 14.7,
+  "search_s": 32.17,
+  "hits": [
+   {
+    "page": "37",
+    "type": "text"
+   },
+   {
+    "page": "37",
+    "type": "text"
+   },
+   {
+    "page": "23",
+    "type": "table"
+   },
+   {
+    "page": "23",
+    "type": "table"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nCET1 ratio | Dec-2024 | 14.63%\nCET1 ratio | Mar-2025 | 15.56%\nTotal capital adequacy ratio | Dec-2024 | 20.31%\nTotal capital adequacy ratio | Mar-2025 | 21.24%\nLeverage ratio | Dec-2024 | 3.07%\nLeverage ratio | Mar-2025 | 3.01%\n\n"
+ },
+ "N15": {
+  "quick_ms": 10.2,
+  "search_s": 30.85,
+  "hits": [
+   {
+    "page": "13",
+    "type": "text"
+   },
+   {
+    "page": "28",
+    "type": "text"
+   },
+   {
+    "page": "13",
+    "type": "table"
+   },
+   {
+    "page": "13",
+    "type": "table"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nEarnings per share (Rs) | 3M to Mar-2024 | Rs 12.73\nEarnings per share (Rs) | 3M to Mar-2025 | Rs 28.92\nEarnings per share (Rs) growth, year on year | 3M to Mar-2025 | +127.18%\nDeposits and other accounts | Dec-2024 | Rs 2,640.2 billion\nDeposits and other accounts | Mar-2025 | Rs 3,394.8 billion\nTotal assets | Dec-2024 | Rs 8,063.1 billion\nTotal assets | Mar-2025 | Rs 9,367.7 billion\n\n"
+ },
+ "N16": {
+  "quick_ms": 9.2,
+  "search_s": 31.94,
+  "hits": [
+   {
+    "page": "25",
+    "type": "table"
+   },
+   {
+    "page": "34",
+    "type": "table"
+   },
+   {
+    "page": "25",
+    "type": "table"
+   },
+   {
+    "page": "35",
+    "type": "table"
+   },
+   {
+    "page": "21",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nEarnings per share (Rs) | 3M to Mar-2024 | Rs 12.73\nEarnings per share (Rs) | 3M to Mar-2025 | Rs 28.92\nEarnings per share (Rs) growth, year on year | 3M to Mar-2025 | +127.18%\nDeposits and other accounts | Dec-2024 | Rs 2,640.2 billion\nDeposits and other accounts | Mar-2025 | Rs 3,394.8 billion\nTotal assets | Dec-2024 | Rs 8,063.1 billion\nTotal assets | Mar-2025 | Rs 9,367.7 billion\n\n"
+ },
+ "U01": {
+  "quick_ms": 10.9,
+  "search_s": 31.78,
+  "hits": [
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "23",
+    "type": "table"
+   },
+   {
+    "page": "19",
+    "type": "table"
+   },
+   {
+    "page": "11",
+    "type": "table"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\nEarnings per share (Rs) | 3M to Mar-2024 | Rs 12.73\nEarnings per share (Rs) | 3M to Mar-2025 | Rs 28.92\nEarnings per share (Rs) growth, year on year | 3M to Mar-2025 | +127.18%\nDeposits and other accounts | Dec-2024 | Rs 2,640.2 billion\nDeposits and other accounts | Mar-2025 | Rs 3,394.8 billion\nTotal assets | Dec-2024 | Rs 8,063.1 billion\nTotal assets | Mar-2025 | Rs 9,367.7 billion\n\n"
+ },
+ "U02": {
+  "quick_ms": 11.4,
+  "search_s": 31.62,
+  "hits": [
+   {
+    "page": "38",
+    "type": "table"
+   },
+   {
+    "page": "31",
+    "type": "table"
+   },
+   {
+    "page": "5",
+    "type": "text"
+   },
+   {
+    "page": "40",
+    "type": "table"
+   },
+   {
+    "page": "31",
+    "type": "text"
+   }
+  ],
+  "figures_table": " (calculated in Python; name | period | value)\nNet mark-up / interest income | 3M to Mar-2024 | Rs 26.6 billion\nNet mark-up / interest income | 3M to Mar-2025 | Rs 84.2 billion\nNet mark-up / interest income growth, year on year | 3M to Mar-2025 | +216.47%\nTotal non mark-up / interest income | 3M to Mar-2024 | Rs 20.4 billion\nTotal non mark-up / interest income | 3M to Mar-2025 | Rs 15.6 billion\nTotal non mark-up / interest income growth, year on year | 3M to Mar-2025 | -23.53%\nTotal income | 3M to Mar-2024 | Rs 47.0 billion\nTotal income | 3M to Mar-2025 | Rs 99.8 billion\nTotal income growth, year on year | 3M to Mar-2025 | +112.34%\nOperating expenses | 3M to Mar-2024 | Rs 17.6 billion\nOperating expenses | 3M to Mar-2025 | Rs 24.6 billion\nOperating expenses growth, year on year | 3M to Mar-2025 | +39.80%\nCredit loss allowance charge / (reversal) | 3M to Mar-2024 | Rs -1.7 billion\nCredit loss allowance charge / (reversal) | 3M to Mar-2025 | Rs -1.6 billion\nProfit before taxation | 3M to Mar-2024 | Rs 30.5 billion\nProfit before taxation | 3M to Mar-2025 | Rs 75.3 billion\nProfit before taxation growth, year on year | 3M to Mar-2025 | +147.39%\nTaxation | 3M to Mar-2024 | Rs 14.9 billion\nTaxation | 3M to Mar-2025 | Rs 39.7 billion\nTaxation growth, year on year | 3M to Mar-2025 | +167.37%\nProfit after taxation | 3M to Mar-2024 | Rs 15.6 billion\nProfit after taxation | 3M to Mar-2025 | Rs 35.6 billion\nProfit after taxation growth, year on year | 3M to Mar-2025 | +128.35%\n\n"
+ }
+}

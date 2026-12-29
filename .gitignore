@@ -1,0 +1,10 @@
+.env
+backend/.venv/
+__pycache__/
+frontend/node_modules/
+data/*
+!data/reports/
+!data/cache/
+data/reports/*
+data/cache/*
+!.gitkeep

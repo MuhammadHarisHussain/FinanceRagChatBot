@@ -1,0 +1,9 @@
+# Only what the tests and scoring need: no Docling, search models or language model.
+chromadb==1.5.9
+fastapi==0.168.4
+httpx
+markdown==3.11.4
+pymupdf==2.3
+python-dotenv==1.2.4
+python-multipart==0.0.37
+requests==2.34.2

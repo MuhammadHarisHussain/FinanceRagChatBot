@@ -1,0 +1,201 @@
+{
+ "scored_at": "2026-12-29T12:45:36+05:00",
+ "model": "gemini-3.5-flash-lite",
+ "recorded_with": "68c3aad435681c3e",
+ "steps": {
+  "1 Component: extraction": [
+   {
+    "name": "Key figures correct",
+    "value": 1.0,
+    "target": 1.0,
+    "better": "higher",
+    "unit": "share",
+    "n": 136
+   },
+   {
+    "name": "Key figures traced to the right page",
+    "value": 1.0,
+    "target": 1.0,
+    "better": "higher",
+    "unit": "share",
+    "n": 136
+   }
+  ],
+  "1 Component: retriever": [
+   {
+    "name": "Recall@6",
+    "value": 0.8908,
+    "target": 0.8,
+    "better": "higher",
+    "unit": "share",
+    "n": 29
+   },
+   {
+    "name": "Precision@6",
+    "value": 0.4414,
+    "target": 0.3,
+    "better": "higher",
+    "unit": "share",
+    "n": 29
+   },
+   {
+    "name": "Hit@6 (a correct page was found)",
+    "value": 1.0,
+    "target": 0.9,
+    "better": "higher",
+    "unit": "share",
+    "n": 29
+   },
+   {
+    "name": "Hit@6, text questions only",
+    "value": 1.0,
+    "target": 0.9,
+    "better": "higher",
+    "unit": "share",
+    "n": 16
+   },
+   {
+    "name": "Mean reciprocal rank",
+    "value": 0.954,
+    "target": 0.7,
+    "better": "higher",
+    "unit": "share",
+    "n": 29
+   }
+  ],
+  "1 Component: generator": [
+   {
+    "name": "Faithfulness (numbers and directions supported)",
+    "value": 1.0,
+    "target": 0.99,
+    "better": "higher",
+    "unit": "share",
+    "n": 71
+   },
+   {
+    "name": "Grounding (numbers found in the cited source)",
+    "value": 0.9167,
+    "target": 0.95,
+    "better": "higher",
+    "unit": "share",
+    "n": 24
+   },
+   {
+    "name": "Citation (statements with a valid citation)",
+    "value": 0.8824,
+    "target": 0.9,
+    "better": "higher",
+    "unit": "share",
+    "n": 34
+   }
+  ],
+  "2 Pipeline": [
+   {
+    "name": "Context relevance (evidence holds the answer)",
+    "value": 1.0,
+    "target": 0.95,
+    "better": "higher",
+    "unit": "share",
+    "n": 29
+   },
+   {
+    "name": "Faithfulness (answer keeps to the evidence)",
+    "value": 1.0,
+    "target": 0.99,
+    "better": "higher",
+    "unit": "share",
+    "n": 71
+   },
+   {
+    "name": "Answer relevance (what was asked is given)",
+    "value": 1.0,
+    "target": 0.95,
+    "better": "higher",
+    "unit": "share",
+    "n": 18
+   },
+   {
+    "name": "Unanswerable questions refused",
+    "value": 1.0,
+    "target": 1.0,
+    "better": "higher",
+    "unit": "share",
+    "n": 2
+   },
+   {
+    "name": "ACCURACY: answers fully correct",
+    "value": 1.0,
+    "target": 0.9,
+    "better": "higher",
+    "unit": "share",
+    "n": 12
+   }
+  ],
+  "3 Application": [
+   {
+    "name": "Instant figures correct",
+    "value": 1.0,
+    "target": 1.0,
+    "better": "higher",
+    "unit": "share",
+    "n": 13
+   },
+   {
+    "name": "Requests without an error",
+    "value": 1.0,
+    "target": 1.0,
+    "better": "higher",
+    "unit": "share",
+    "n": 43
+   },
+   {
+    "name": "Instant figures, median",
+    "value": 12.5,
+    "target": 300,
+    "better": "lower",
+    "unit": "ms",
+    "n": 31
+   },
+   {
+    "name": "Instant figures, 95th percentile",
+    "value": 21.1,
+    "target": 1000,
+    "better": "lower",
+    "unit": "ms",
+    "n": 31
+   },
+   {
+    "name": "Search, median",
+    "value": 33.57,
+    "target": 10,
+    "better": "lower",
+    "unit": "s",
+    "n": 31
+   },
+   {
+    "name": "Written answer, first word, median",
+    "value": 32.3,
+    "target": 60,
+    "better": "lower",
+    "unit": "s",
+    "n": 12
+   },
+   {
+    "name": "Written answer, complete, median",
+    "value": 32.7,
+    "target": 120,
+    "better": "lower",
+    "unit": "s",
+    "n": 12
+   },
+   {
+    "name": "Written answer, complete, slowest",
+    "value": 51.5,
+    "target": 300,
+    "better": "lower",
+    "unit": "s",
+    "n": 12
+   }
+  ]
+ }
+}

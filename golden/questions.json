@@ -1,0 +1,493 @@
+{
+ "report": "Quarterly Mar-2025",
+ "file": "UBL-Financials-March-2025.pdf",
+ "questions": [
+  {
+   "id": "F01",
+   "question": "What was profit before tax in the first quarter of 2025?",
+   "kind": "figure",
+   "basis": "unconsolidated",
+   "pages": ["5", "9", "12", "31"],
+   "proof": ["75,334,367", "75\\.3 billion"],
+   "facts": [
+    {
+     "name": "Profit before taxation",
+     "unit": "bn",
+     "page": "9",
+     "printed": "75,334,367"
+    }
+   ],
+   "points": [],
+   "quick": ["Profit before taxation"],
+   "generate": true
+  },
+  {
+   "id": "F02",
+   "question": "What was earnings per share?",
+   "kind": "figure",
+   "basis": "unconsolidated",
+   "pages": ["5", "9", "28"],
+   "proof": ["28\\.92"],
+   "facts": [
+    {
+     "name": "Earnings per share (Rs)",
+     "unit": "Rs",
+     "page": "9",
+     "printed": "28.92"
+    }
+   ],
+   "points": [],
+   "quick": ["Earnings per share (Rs)"],
+   "generate": false
+  },
+  {
+   "id": "F03",
+   "question": "What are UBL's total deposits?",
+   "kind": "figure",
+   "basis": "unconsolidated",
+   "pages": ["8", "22", "32"],
+   "proof": ["3,394,792,180"],
+   "facts": [
+    {
+     "name": "Deposits and other accounts",
+     "unit": "bn",
+     "page": "8",
+     "printed": "3,394,792,180"
+    }
+   ],
+   "points": [],
+   "quick": ["Deposits and other accounts"],
+   "generate": false
+  },
+  {
+   "id": "F04",
+   "question": "What was the operating cash flow?",
+   "kind": "figure",
+   "basis": "unconsolidated",
+   "pages": ["12"],
+   "proof": ["1,589,337,254"],
+   "facts": [
+    {
+     "name": "Net operating cash flow",
+     "unit": "bn",
+     "page": "12",
+     "printed": "1,589,337,254"
+    }
+   ],
+   "points": [],
+   "quick": ["Net operating cash flow"],
+   "generate": true
+  },
+  {
+   "id": "F05",
+   "question": "What is the cost-to-income ratio?",
+   "kind": "figure",
+   "basis": "unconsolidated",
+   "pages": ["9"],
+   "proof": ["24,619,103"],
+   "facts": [
+    {
+     "name": "Cost-to-income",
+     "unit": "%",
+     "page": "9",
+     "calc": "24,619,103 / 99,822,951 * 100"
+    }
+   ],
+   "points": [],
+   "quick": ["Cost-to-income"],
+   "generate": false
+  },
+  {
+   "id": "F06",
+   "question": "How strong is UBL's capital adequacy?",
+   "kind": "judgement",
+   "basis": "unconsolidated",
+   "pages": ["5", "37"],
+   "proof": ["21\\.24%", "21\\.4%"],
+   "facts": [
+    {
+     "name": "Total capital adequacy ratio",
+     "unit": "%",
+     "page": "37",
+     "printed": "21.24%"
+    },
+    {
+     "name": "CET1 ratio",
+     "unit": "%",
+     "page": "37",
+     "printed": "15.56%"
+    }
+   ],
+   "points": ["minimum|requirement|regulat"],
+   "quick": ["Total capital adequacy ratio", "CET1 ratio"],
+   "generate": true
+  },
+  {
+   "id": "F07",
+   "question": "What is the liquidity coverage ratio?",
+   "kind": "figure",
+   "basis": "unconsolidated",
+   "pages": ["37"],
+   "proof": ["191\\.60%"],
+   "facts": [
+    {
+     "name": "Liquidity coverage ratio",
+     "unit": "%",
+     "page": "37",
+     "printed": "191.60%"
+    }
+   ],
+   "points": [],
+   "quick": ["Liquidity coverage ratio"],
+   "generate": false
+  },
+  {
+   "id": "F08",
+   "question": "How much are non-performing loans and what is the NPL ratio?",
+   "kind": "figure",
+   "basis": "unconsolidated",
+   "pages": ["17", "18"],
+   "proof": ["162,052,227"],
+   "facts": [
+    {
+     "name": "Non-performing loans",
+     "unit": "bn",
+     "page": "18",
+     "printed": "162,052,227"
+    },
+    {
+     "name": "NPL ratio",
+     "unit": "%",
+     "page": "18",
+     "calc": "162,052,227 / 1,099,443,685 * 100"
+    }
+   ],
+   "points": [],
+   "quick": ["Non-performing loans", "NPL ratio"],
+   "generate": true
+  },
+  {
+   "id": "F09",
+   "question": "How did operating expenses change?",
+   "kind": "figure",
+   "basis": "unconsolidated",
+   "pages": ["5", "9", "27"],
+   "proof": ["24,619,103", "24\\.6 billion"],
+   "facts": [
+    {
+     "name": "Operating expenses",
+     "unit": "bn",
+     "page": "9",
+     "printed": "24,619,103"
+    },
+    {
+     "name": "Operating expenses growth, year on year",
+     "unit": "%",
+     "page": "9",
+     "calc": "(24,619,103 / 17,609,729 - 1) * 100"
+    }
+   ],
+   "points": [],
+   "quick": ["Operating expenses"],
+   "generate": false
+  },
+  {
+   "id": "F10",
+   "question": "What was the group's consolidated profit after tax?",
+   "kind": "figure",
+   "basis": "consolidated",
+   "pages": ["5", "46", "47"],
+   "proof": ["36,111,626", "36\\.1 billion"],
+   "facts": [
+    {
+     "name": "Profit after taxation",
+     "unit": "bn",
+     "page": "46",
+     "printed": "36,111,626"
+    }
+   ],
+   "points": ["consolidated"],
+   "quick": ["Profit after taxation"],
+   "generate": true
+  },
+  {
+   "id": "F11",
+   "question": "How much are borrowings?",
+   "kind": "figure",
+   "basis": "unconsolidated",
+   "pages": ["8", "22", "32"],
+   "proof": ["5,403,475,581"],
+   "facts": [
+    {
+     "name": "Borrowings",
+     "unit": "bn",
+     "page": "8",
+     "printed": "5,403,475,581"
+    }
+   ],
+   "points": [],
+   "quick": ["Borrowings"],
+   "generate": false
+  },
+  {
+   "id": "F12",
+   "question": "What was net interest income and how much did it grow?",
+   "kind": "figure",
+   "basis": "unconsolidated",
+   "pages": ["5", "9", "31"],
+   "proof": ["84,225,136", "84\\.2 billion"],
+   "facts": [
+    {
+     "name": "Net mark-up / interest income",
+     "unit": "bn",
+     "page": "9",
+     "printed": "84,225,136"
+    },
+    {
+     "name": "Net mark-up / interest income growth, year on year",
+     "unit": "%",
+     "page": "9",
+     "calc": "(84,225,136 / 26,614,130 - 1) * 100"
+    }
+   ],
+   "points": [],
+   "quick": ["Net mark-up / interest income"],
+   "generate": false
+  },
+  {
+   "id": "F13",
+   "question": "Why did profit increase compared with the same quarter last year?",
+   "kind": "judgement",
+   "basis": "unconsolidated",
+   "pages": ["5", "9"],
+   "proof": ["84,225,136", "84\\.2 billion"],
+   "facts": [
+    {
+     "name": "Profit after taxation",
+     "unit": "bn",
+     "page": "9",
+     "printed": "35,595,618"
+    }
+   ],
+   "points": ["net (mark-?up|interest)|mark-?up income"],
+   "quick": ["Profit after taxation"],
+   "generate": true
+  },
+  {
+   "id": "N01",
+   "question": "When did the Silk Bank amalgamation take effect and what was the share swap ratio?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["13"],
+   "proof": ["March 11, 2025"],
+   "facts": [],
+   "points": ["(11(th)? march|march 11)", "325"],
+   "quick": [],
+   "generate": true
+  },
+  {
+   "id": "N02",
+   "question": "What interim dividend did the board declare for the quarter?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["5", "43"],
+   "proof": ["interim cash dividend"],
+   "facts": [],
+   "points": ["\\b11(\\.0+)?\\b"],
+   "quick": [],
+   "generate": true
+  },
+  {
+   "id": "N03",
+   "question": "What is UBL's credit rating and who assigned it?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["6"],
+   "proof": ["AAA / A-1"],
+   "facts": [],
+   "points": ["AAA", "\\bVIS\\b"],
+   "quick": [],
+   "generate": true
+  },
+  {
+   "id": "N04",
+   "question": "Is UBL a domestic systemically important bank, and what extra capital must it hold?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["37"],
+   "proof": ["designated as a D-SIB"],
+   "facts": [],
+   "points": ["D-?SIB|systemically important", "\\b1(\\.0+)?\\s?%"],
+   "quick": [],
+   "generate": true
+  },
+  {
+   "id": "N05",
+   "question": "What does UBL say about its Yemen operations?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["43"],
+   "proof": ["YEMEN OPERATIONS"],
+   "facts": [],
+   "points": ["exit"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "N06",
+   "question": "How many branches does UBL operate in Pakistan?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["13"],
+   "proof": ["1,634"],
+   "facts": [],
+   "points": ["1,?634"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "N07",
+   "question": "What share subdivision has the board recommended?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["5"],
+   "proof": ["subdivision of one"],
+   "facts": [],
+   "points": ["two|2", "\\b5\\b"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "N08",
+   "question": "What mark-up rate do the Additional Tier 1 term finance certificates carry?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["23"],
+   "proof": ["KIBOR \\+ 1\\.55%"],
+   "facts": [],
+   "points": ["KIBOR", "1\\.55"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "N09",
+   "question": "What drove the growth in fee and commission income?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["5"],
+   "proof": ["card related fees"],
+   "facts": [],
+   "points": ["card"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "N10",
+   "question": "What rate of profit was earned on the Islamic pools' average earning assets?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["42"],
+   "proof": ["12\\.81%"],
+   "facts": [],
+   "points": ["12\\.81"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "N11",
+   "question": "How much are the bank's guarantees at March 2025?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["25"],
+   "proof": ["396,830,951"],
+   "facts": [],
+   "points": ["396[.,]8"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "N12",
+   "question": "What was the weighted average number of ordinary shares?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["28"],
+   "proof": ["1,230,700,003"],
+   "facts": [],
+   "points": ["1,230[.,]7|1\\.23 billion"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "N13",
+   "question": "What is UBL's outlook for the rest of 2025?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["6"],
+   "proof": ["driving forward"],
+   "facts": [],
+   "points": ["Silk Bank|low-cost deposits|digital"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "N14",
+   "question": "What minimum capital adequacy ratio must the bank maintain?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["5", "37"],
+   "proof": ["minimum Capital Adequacy", "minimum regulatory requirement"],
+   "facts": [],
+   "points": ["10(\\.0+)?\\s?%|11\\.5\\s?%|12\\.5\\s?%"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "N15",
+   "question": "What net liabilities were assumed from Silk Bank at fair value?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["13"],
+   "proof": ["44,467,675"],
+   "facts": [],
+   "points": ["44[.,]4|44[.,]5"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "N16",
+   "question": "What commitments does the bank have for forward foreign exchange contracts?",
+   "kind": "note",
+   "basis": "unconsolidated",
+   "pages": ["25", "29"],
+   "proof": ["677,431,408"],
+   "facts": [],
+   "points": ["677[.,]4"],
+   "quick": [],
+   "generate": false
+  },
+  {
+   "id": "U01",
+   "question": "What is UBL's share price today?",
+   "kind": "unanswerable",
+   "basis": "unconsolidated",
+   "pages": [],
+   "proof": [],
+   "facts": [],
+   "points": [],
+   "quick": [],
+   "generate": true
+  },
+  {
+   "id": "U02",
+   "question": "What was Habib Bank Limited's profit in the first quarter of 2025?",
+   "kind": "unanswerable",
+   "basis": "unconsolidated",
+   "pages": [],
+   "proof": [],
+   "facts": [],
+   "points": [],
+   "quick": [],
+   "generate": true
+  }
+ ]
+}

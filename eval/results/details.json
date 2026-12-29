@@ -1,0 +1,701 @@
+{
+ "1 Component: extraction": {
+  "wrong": [],
+  "wrong_page": []
+ },
+ "1 Component: retriever": [
+  {
+   "id": "F01",
+   "correct_pages": "5 9 12 31",
+   "retrieved_pages": "5 12 10 38 40",
+   "hit": true,
+   "recall": 0.5,
+   "precision": 0.4,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "F02",
+   "correct_pages": "5 9 28",
+   "retrieved_pages": "5 28 43 11 42",
+   "hit": true,
+   "recall": 0.6666666666666666,
+   "precision": 0.4,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "F03",
+   "correct_pages": "8 22 32",
+   "retrieved_pages": "22 40 32 5 15",
+   "hit": true,
+   "recall": 0.6666666666666666,
+   "precision": 0.4,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "F04",
+   "correct_pages": "12",
+   "retrieved_pages": "12 12 12 3 3",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.6,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "F05",
+   "correct_pages": "9",
+   "retrieved_pages": "36 26 9 37 5",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.2,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "id": "F06",
+   "correct_pages": "5 37",
+   "retrieved_pages": "37 5 23 37 23",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.6,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "F07",
+   "correct_pages": "37",
+   "retrieved_pages": "37 23 37 5 41",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.4,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "F08",
+   "correct_pages": "17 18",
+   "retrieved_pages": "18 17 17 19 19",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.6,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "F09",
+   "correct_pages": "5 9 27",
+   "retrieved_pages": "5 27 27 38 12",
+   "hit": true,
+   "recall": 0.6666666666666666,
+   "precision": 0.6,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "F10",
+   "correct_pages": "5 46 47",
+   "retrieved_pages": "5 47 49 68 71",
+   "hit": true,
+   "recall": 0.6666666666666666,
+   "precision": 0.4,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "F11",
+   "correct_pages": "8 22 32",
+   "retrieved_pages": "35 26 32 22 33",
+   "hit": true,
+   "recall": 0.6666666666666666,
+   "precision": 0.4,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "id": "F12",
+   "correct_pages": "5 9 31",
+   "retrieved_pages": "31 9 31 5 36",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.8,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "F13",
+   "correct_pages": "5 9",
+   "retrieved_pages": "5 5 31 12 36",
+   "hit": true,
+   "recall": 0.5,
+   "precision": 0.4,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N01",
+   "correct_pages": "13",
+   "retrieved_pages": "13 5 13 28 23",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.4,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N02",
+   "correct_pages": "5 43",
+   "retrieved_pages": "43 5 11 9 12",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.4,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N03",
+   "correct_pages": "6",
+   "retrieved_pages": "6 23 23 37 19",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.2,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N04",
+   "correct_pages": "37",
+   "retrieved_pages": "37 5 5 13 6",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.2,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N05",
+   "correct_pages": "43",
+   "retrieved_pages": "43 43 21 21 13",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.4,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N06",
+   "correct_pages": "13",
+   "retrieved_pages": "13 38 17 17 4",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.2,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N07",
+   "correct_pages": "5",
+   "retrieved_pages": "5 5 43 4 5",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.6,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N08",
+   "correct_pages": "23",
+   "retrieved_pages": "23 23 37 23 23",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.8,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N09",
+   "correct_pages": "5",
+   "retrieved_pages": "5 26 9 38 36",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.2,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N10",
+   "correct_pages": "42",
+   "retrieved_pages": "42 42 42 42 41",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.8,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N11",
+   "correct_pages": "25",
+   "retrieved_pages": "25 41 37 32 33",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.2,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N12",
+   "correct_pages": "28",
+   "retrieved_pages": "28 13 5 28 16",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.4,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N13",
+   "correct_pages": "6",
+   "retrieved_pages": "6 5 41 5 17",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.2,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N14",
+   "correct_pages": "5 37",
+   "retrieved_pages": "37 37 23 23 5",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.6,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N15",
+   "correct_pages": "13",
+   "retrieved_pages": "13 28 13 13 5",
+   "hit": true,
+   "recall": 1.0,
+   "precision": 0.6,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "id": "N16",
+   "correct_pages": "25 29",
+   "retrieved_pages": "25 34 25 35 21",
+   "hit": true,
+   "recall": 0.5,
+   "precision": 0.4,
+   "reciprocal_rank": 1.0
+  }
+ ],
+ "1 Component: generator": [
+  {
+   "id": "F01",
+   "claims": 3,
+   "supported": 3,
+   "invented_numbers": [],
+   "mislabelled": [],
+   "wrong_directions": [],
+   "checked": 1,
+   "grounded": 1,
+   "ungrounded": [],
+   "factual": 1,
+   "cited": 1
+  },
+  {
+   "id": "F04",
+   "claims": 10,
+   "supported": 10,
+   "invented_numbers": [],
+   "mislabelled": [],
+   "wrong_directions": [],
+   "checked": 3,
+   "grounded": 3,
+   "ungrounded": [],
+   "factual": 3,
+   "cited": 3
+  },
+  {
+   "id": "F06",
+   "claims": 11,
+   "supported": 11,
+   "invented_numbers": [],
+   "mislabelled": [],
+   "wrong_directions": [],
+   "checked": 3,
+   "grounded": 2,
+   "ungrounded": [
+    {
+     "sentence": "Unconsolidated leverage ratio decreased from 3.07% at December 31, 2024, to 3.01% as of March 31, 2025 [F].",
+     "not_in_cited_source": [
+      "31,"
+     ]
+    }
+   ],
+   "factual": 6,
+   "cited": 5
+  },
+  {
+   "id": "F08",
+   "claims": 6,
+   "supported": 6,
+   "invented_numbers": [],
+   "mislabelled": [],
+   "wrong_directions": [],
+   "checked": 2,
+   "grounded": 2,
+   "ungrounded": [],
+   "factual": 2,
+   "cited": 2
+  },
+  {
+   "id": "F10",
+   "claims": 6,
+   "supported": 6,
+   "invented_numbers": [],
+   "mislabelled": [],
+   "wrong_directions": [],
+   "checked": 2,
+   "grounded": 2,
+   "ungrounded": [],
+   "factual": 2,
+   "cited": 2
+  },
+  {
+   "id": "F13",
+   "claims": 19,
+   "supported": 19,
+   "invented_numbers": [],
+   "mislabelled": [],
+   "wrong_directions": [],
+   "checked": 3,
+   "grounded": 3,
+   "ungrounded": [],
+   "factual": 6,
+   "cited": 4
+  },
+  {
+   "id": "N01",
+   "claims": 5,
+   "supported": 5,
+   "invented_numbers": [],
+   "mislabelled": [],
+   "wrong_directions": [],
+   "checked": 3,
+   "grounded": 2,
+   "ungrounded": [
+    {
+     "sentence": "This is reported in the unconsolidated report for the quarterly period ended March 31, 2025 [S1].",
+     "not_in_cited_source": [
+      "31,"
+     ]
+    }
+   ],
+   "factual": 3,
+   "cited": 3
+  },
+  {
+   "id": "N02",
+   "claims": 4,
+   "supported": 4,
+   "invented_numbers": [],
+   "mislabelled": [],
+   "wrong_directions": [],
+   "checked": 3,
+   "grounded": 3,
+   "ungrounded": [],
+   "factual": 3,
+   "cited": 3
+  },
+  {
+   "id": "N03",
+   "claims": 5,
+   "supported": 5,
+   "invented_numbers": [],
+   "mislabelled": [],
+   "wrong_directions": [],
+   "checked": 3,
+   "grounded": 3,
+   "ungrounded": [],
+   "factual": 5,
+   "cited": 4
+  },
+  {
+   "id": "N04",
+   "claims": 2,
+   "supported": 2,
+   "invented_numbers": [],
+   "mislabelled": [],
+   "wrong_directions": [],
+   "checked": 1,
+   "grounded": 1,
+   "ungrounded": [],
+   "factual": 3,
+   "cited": 3
+  }
+ ],
+ "2 Pipeline": {
+  "context": [
+   {
+    "id": "F01",
+    "complete": true
+   },
+   {
+    "id": "F02",
+    "complete": true
+   },
+   {
+    "id": "F03",
+    "complete": true
+   },
+   {
+    "id": "F04",
+    "complete": true
+   },
+   {
+    "id": "F05",
+    "complete": true
+   },
+   {
+    "id": "F06",
+    "complete": true
+   },
+   {
+    "id": "F07",
+    "complete": true
+   },
+   {
+    "id": "F08",
+    "complete": true
+   },
+   {
+    "id": "F09",
+    "complete": true
+   },
+   {
+    "id": "F10",
+    "complete": true
+   },
+   {
+    "id": "F11",
+    "complete": true
+   },
+   {
+    "id": "F12",
+    "complete": true
+   },
+   {
+    "id": "F13",
+    "complete": true
+   },
+   {
+    "id": "N01",
+    "complete": true
+   },
+   {
+    "id": "N02",
+    "complete": true
+   },
+   {
+    "id": "N03",
+    "complete": true
+   },
+   {
+    "id": "N04",
+    "complete": true
+   },
+   {
+    "id": "N05",
+    "complete": true
+   },
+   {
+    "id": "N06",
+    "complete": true
+   },
+   {
+    "id": "N07",
+    "complete": true
+   },
+   {
+    "id": "N08",
+    "complete": true
+   },
+   {
+    "id": "N09",
+    "complete": true
+   },
+   {
+    "id": "N10",
+    "complete": true
+   },
+   {
+    "id": "N11",
+    "complete": true
+   },
+   {
+    "id": "N12",
+    "complete": true
+   },
+   {
+    "id": "N13",
+    "complete": true
+   },
+   {
+    "id": "N14",
+    "complete": true
+   },
+   {
+    "id": "N15",
+    "complete": true
+   },
+   {
+    "id": "N16",
+    "complete": true
+   }
+  ],
+  "answers": [
+   {
+    "id": "F01",
+    "wanted": 1,
+    "given": 1,
+    "missing": [],
+    "correct": true
+   },
+   {
+    "id": "F04",
+    "wanted": 1,
+    "given": 1,
+    "missing": [],
+    "correct": true
+   },
+   {
+    "id": "F06",
+    "wanted": 3,
+    "given": 3,
+    "missing": [],
+    "correct": true
+   },
+   {
+    "id": "F08",
+    "wanted": 2,
+    "given": 2,
+    "missing": [],
+    "correct": true
+   },
+   {
+    "id": "F10",
+    "wanted": 2,
+    "given": 2,
+    "missing": [],
+    "correct": true
+   },
+   {
+    "id": "F13",
+    "wanted": 2,
+    "given": 2,
+    "missing": [],
+    "correct": true
+   },
+   {
+    "id": "N01",
+    "wanted": 2,
+    "given": 2,
+    "missing": [],
+    "correct": true
+   },
+   {
+    "id": "N02",
+    "wanted": 1,
+    "given": 1,
+    "missing": [],
+    "correct": true
+   },
+   {
+    "id": "N03",
+    "wanted": 2,
+    "given": 2,
+    "missing": [],
+    "correct": true
+   },
+   {
+    "id": "N04",
+    "wanted": 2,
+    "given": 2,
+    "missing": [],
+    "correct": true
+   },
+   {
+    "id": "U01",
+    "wanted": 1,
+    "given": 1,
+    "missing": [],
+    "correct": true
+   },
+   {
+    "id": "U02",
+    "wanted": 1,
+    "given": 1,
+    "missing": [],
+    "correct": true
+   }
+  ]
+ },
+ "3 Application": [
+  {
+   "id": "F01",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F02",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F03",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F04",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F05",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F06",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F07",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F08",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F09",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F10",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F11",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F12",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  },
+  {
+   "id": "F13",
+   "missing": [],
+   "wrong": [],
+   "correct": true
+  }
+ ]
+}
