@@ -3,6 +3,7 @@ import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { ask, quick } from './api.js'
 import { Bars } from './Figures.jsx'
+import Guard from './Guard.jsx'
 import Sources from './Sources.jsx'
 
 const STARTERS = [
@@ -128,8 +129,8 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
       <div className="turns">
         {turns.map((turn) => {
           const place = waiting.findIndex((w) => w.id === turn.id)
-          return <Turn key={turn.id} turn={turn} openPage={openPage} place={place} modelProblem={modelProblem}
-            summarise={(fresh) => summarise(turn.id, fresh)} cancel={() => cancel(turn.id)} retry={() => send(turn.question)} />
+          return <Guard key={turn.id} what="This answer"><Turn turn={turn} openPage={openPage} place={place} modelProblem={modelProblem}
+            summarise={(fresh) => summarise(turn.id, fresh)} cancel={() => cancel(turn.id)} retry={() => send(turn.question)} /></Guard>
         })}
         {asking && <p className="waiting" aria-busy="true">Looking up the figures.</p>}
         <div ref={end} />
@@ -176,7 +177,7 @@ function QuickFigures({ quick, openPage }) {
   const { items, notes } = quick
   const compared = items.some((i) => i.before)
   // One period for every row goes in the heading; otherwise each row names its own
-  const shared = (side) => (items.every((i) => i[side] && i[side].period === items[0][side].period) ? items[0][side].period : '')
+  const shared = (side) => (items.length && items.every((i) => i[side] && i[side].period === items[0][side].period) ? items[0][side].period : '')
   const now = shared('now')
   const before = compared && shared('before')
   return (
