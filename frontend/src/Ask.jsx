@@ -4,6 +4,7 @@ import remarkGfm from 'remark-gfm'
 import { ask, quick } from './api.js'
 import { Bars } from './Figures.jsx'
 import Guard from './Guard.jsx'
+import History, { loadChats, onOtherWindow, saveChats } from './History.jsx'
 import Sources from './Sources.jsx'
 
 const STARTERS = [
@@ -25,8 +26,11 @@ const NEXT = {
 const GENERAL = ['What was profit after tax?', 'What are the total assets?', 'What is the capital adequacy ratio?', 'Has asset quality improved?']
 
 // A turn is { id, question, previous, basis, quick, result, error }. `quick` holds the instant figures, `result` the written answer.
-const load = () => {
-  try { return (JSON.parse(localStorage.getItem('ubl-chat')) ?? []).map((t) => ({ id: crypto.randomUUID(), ...t })) } catch { return [] }
+const NONE = []
+const newest = (chats) => chats.filter((c) => !c.archived).reduce((a, b) => (b.at > (a?.at ?? 0) ? b : a), null)?.id ?? ''
+const lastOpen = (chats) => {
+  const id = sessionStorage.getItem('ubl-chat-open') // '' means a new conversation was started
+  return id === '' || chats.some((c) => c.id === id) ? id : newest(chats)
 }
 
 /** Turns [F], [S1] and [S1, S2] into links that the renderer below shows as buttons. */
@@ -35,20 +39,29 @@ const linkCitations = (text) =>
     inside.split(/\s*[,;]\s*/).map((c) => `[${c}](#cite-${c})`).join(' '))
 
 export default function Ask({ basis, status, reports, ready, openPage }) {
-  const [turns, setTurns] = useState(load)
+  const [chats, setChats] = useState(loadChats)
+  const [openId, setOpenId] = useState(() => lastOpen(chats)) // '' is a new conversation without a question yet
+  const [full, setFull] = useState(false) // the browser has no room for more conversations
+  const turns = chats.find((c) => c.id === openId)?.turns ?? NONE
   const [text, setText] = useState('')
   const [asking, setAsking] = useState(false) // while the figures are looked up
   const [waiting, setWaiting] = useState([]) // [{ id, fresh }] to summarise, one at a time; the first is being written
   const stop = useRef(null)
+  const viewed = useRef(openId) // the open conversation, for a summary that finishes later
   const end = useRef(null)
   const added = useRef(false) // a question was just asked: scroll to it
   const box = useRef(null)
 
   useEffect(() => {
-    try { localStorage.setItem('ubl-chat', JSON.stringify(turns.slice(-30))) } catch { /* storage full or off */ }
+    setFull(!saveChats(chats))
+  }, [chats])
+  useEffect(() => onOtherWindow(setChats), [])
+  useEffect(() => {
+    sessionStorage.setItem('ubl-chat-open', openId)
+    viewed.current = openId
     if (added.current) end.current?.previousElementSibling?.scrollIntoView({ block: 'start' })
     added.current = false
-  }, [turns])
+  }, [turns, openId])
 
   const problem = reports && (
     !ready.length ? (reports.length ? 'Your reports are still being prepared. You can ask as soon as one is ready.' : 'Add a UBL report first.') : '')
@@ -56,7 +69,8 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
   const modelProblem = !status || status.online ? '' : !status.ollama ? 'Ollama is not running. Start the Ollama app to get summaries.'
     : !status.model_installed ? `The language model is missing. In a terminal, run: ollama pull ${status.model}` : ''
 
-  const update = (id, change) => setTurns((all) => all.map((t) => (t.id === id ? { ...t, ...change } : t)))
+  // A summary that arrives in a conversation that is not open marks it as unread
+  const update = (id, change) => setChats((all) => all.map((c) => (c.turns.some((t) => t.id === id) ? { ...c, unread: c.unread || (Boolean(change.result) && c.id !== viewed.current), turns: c.turns.map((t) => (t.id === id ? { ...t, ...change } : t)) } : c)))
 
   async function send(question) {
     question = question.trim()
@@ -71,11 +85,17 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
     } catch (error) {
       turn.error = error.message
     }
-    added.current = true
-    setTurns((all) => [...all, turn])
+    const away = viewed.current !== openId // another conversation was opened meanwhile: stay there
+    const unread = away && Boolean(turn.result)
+    added.current = !away
+    const id = openId || crypto.randomUUID()
+    setChats((all) => (all.some((c) => c.id === id)
+      ? all.map((c) => (c.id === id ? { ...c, at: Date.now(), unread, archived: false, turns: [...c.turns, turn] } : c))
+      : [...all, { id, title: question, at: Date.now(), unread, turns: [turn] }]))
+    if (!away) setOpenId(id)
     if (turn.quick && !turn.result && !modelProblem) summarise(turn.id)
     setAsking(false)
-    box.current?.focus()
+    if (!away) box.current?.focus()
   }
 
   const summarise = (id, fresh = false) => setWaiting((all) => (all.some((w) => w.id === id) ? all : [...all, { id, fresh }]))
@@ -84,7 +104,7 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
   // Writes the first waiting summary. When it finishes, the next one moves up and this runs again.
   const current = waiting[0]
   useEffect(() => {
-    const turn = current && turns.find((t) => t.id === current.id)
+    const turn = current && chats.flatMap((c) => c.turns).find((t) => t.id === current.id)
     if (!turn) return
     const control = new AbortController()
     stop.current = control
@@ -92,9 +112,22 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
       .then((result) => update(turn.id, { result, saved: false, error: undefined }))
       .catch((error) => update(turn.id, { error: error.name === 'AbortError' ? 'Stopped.' : error.message }))
       .finally(() => setWaiting((all) => all.filter((w) => w !== current)))
-    // Runs once per summary: a change in `turns` must not start it again
+    // Runs once per summary: a change in `chats` must not start it again
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current])
+
+  const change = (id, values) => setChats((all) => all.map((c) => (c.id === id ? { ...c, ...values } : c)))
+  const show = (id) => { change(id, { unread: false }); if (id !== openId) { added.current = true; setOpenId(id); setText('') } }
+  const start = () => { setOpenId(''); setText(''); box.current?.focus() }
+  const archive = (id, archived) => { change(id, { archived, pinned: false }); if (archived && id === openId) setOpenId('') }
+  function remove(id) {
+    const gone = new Set(chats.find((c) => c.id === id)?.turns.map((t) => t.id))
+    if (gone.has(waiting[0]?.id)) stop.current?.abort()
+    setWaiting((all) => all.filter((w, i) => i === 0 || !gone.has(w.id)))
+    setChats((all) => all.filter((c) => c.id !== id))
+    if (id === openId) setOpenId('')
+  }
+  const working = new Set(chats.filter((c) => c.turns.some((t) => waiting.some((w) => w.id === t.id))).map((c) => c.id))
 
   // "/" jumps to the question box, unless something is being typed or this page is hidden
   useEffect(() => {
@@ -112,6 +145,8 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
 
   const empty = !turns.length && !asking
   return (
+    <div className="chat">
+    <History chats={chats} openId={openId} working={working} open={show} start={start} change={change} archive={archive} remove={remove} />
     <section className="ask">
       {empty && (
         <div className="opening">
@@ -149,9 +184,10 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(text) } }} />
           <button className="main-button" disabled={text.trim().length < 2 || asking || problem !== ''}>Ask</button>
         </div>
-        {!empty && !asking && !waiting.length && <button type="button" className="plain" onClick={() => setTurns([])}>Clear conversation</button>}
+        {full && <p className="notice bad">This browser has no room for more conversations, so new ones will be lost when the page closes. Delete some old ones.</p>}
       </form>
     </section>
+    </div>
   )
 }
 
