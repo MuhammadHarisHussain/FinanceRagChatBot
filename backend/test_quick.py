@@ -24,8 +24,8 @@ from fastapi.testclient import TestClient  # noqa: E402
 import main  # noqa: E402
 from service import Cancelled, Service  # noqa: E402
 from checks import small_numbers, warnings  # noqa: E402
-from ubl_rag import (Assistant, Figures, OnlineError, gemini, KeywordIndex, advances_note, analyse, asked_period, extract, figures_table, follows_up, keywords,  # noqa: E402
-                     newest_reports, period_reports, quick_figures, read_table, relevant_rows, report_key, standalone, subject, unsupported_numbers)
+from ubl_rag import (Assistant, Figures, OnlineError, gemini, KeywordIndex, advances_note, analyse, asked_period, differences, extract, figures_table, follows_up, keywords,  # noqa: E402
+                     newest_reports, period_reports, quick_figures, read_table, relevant_rows, report_key, scenario, standalone, subject, unsupported_numbers)
 
 
 def figure(metric, year, month, months, value, doc="Annual Dec-2025", basis="unconsolidated"):
@@ -123,6 +123,51 @@ class QuickFigures(unittest.TestCase):
         self.assertEqual(texts["SCENARIO Profit after taxation"], "Rs 115.0 billion")
         self.assertIn("not a forecast", found["notes"][0])
 
+    def what_if(self, question):
+        return {r["name"].removeprefix("SCENARIO "): r["text"] for r in scenario(question, self.rows)}
+
+    def test_what_if_total_income(self):
+        self.assertEqual(self.what_if("What would happen to profit if total income rose by 5%?")["Profit before taxation"], "Rs 260.0 billion")
+        self.assertEqual(self.what_if("What if total income fell by 5%?")["Profit before taxation"], "Rs 220.0 billion")
+
+    def test_what_if_in_words(self):
+        self.assertEqual(self.what_if("What if operating expenses doubled?")["Operating expenses"], "Rs 200.0 billion")
+        self.assertEqual(self.what_if("What if operating expenses were halved?")["Profit after taxation"], "Rs 145.0 billion")
+
+    def test_question_about_what_happened_is_no_what_if(self):
+        for question in ("Why did total income rise by 33% in 2025?", "Why have operating expenses doubled since 2020?"):
+            self.assertEqual(scenario(question, self.rows), [])
+
+    def test_shares(self):
+        texts = {(r["name"], r["period"]): r["text"] for r in self.rows}
+        self.assertEqual(texts["Net mark-up / interest income share of total income", "FY2025"], "75.00%")
+        store = Figures()
+        store.add(INFO, FIGURES + [figure("staff_cost", 2025, 12, 12, 40e6)])
+        shown = relevant_rows("What share of 2025 operating expenses was staff compensation?", analyse(store, "unconsolidated"))
+        self.assertIn(("Staff compensation share of operating expenses", "40.00%"), [(r["name"], r["text"]) for r in shown])
+
+    def test_difference_in_rupees(self):
+        for question in ("What was the difference between profit after tax in 2025 and 2024?", "How much did profit rise in 2025?", "By how many rupees did profit grow?"):
+            found = {r["name"]: (r["period"], r["text"], r["note"]) for r in differences(question, self.rows)}
+            self.assertEqual(found["Profit after taxation change from FY2024"], ("FY2025", "Rs 40.0 billion", "an increase"), question)
+        rows = self.rows + differences(question, self.rows)
+        self.assertIn("Profit after taxation change from FY2024 | FY2025 | Rs 40.0 billion", figures_table(relevant_rows(question, rows)))
+
+    def test_no_difference_when_not_asked_or_nothing_to_compare(self):
+        for question in ("What was profit in 2025?", "How much are deposits?", "How much did profit rise in the first quarter of 2025?"):
+            self.assertEqual(differences(question, self.rows), [], question)
+
+    def test_correct_share_and_difference_raise_no_warning(self):
+        evidence = ("FIGURES [F] (x)\nTotal income | FY2025 | Rs 400.0 billion\nNet mark-up / interest income | FY2024 | Rs 200.0 billion\n"
+                    "Net mark-up / interest income | FY2025 | Rs 300.0 billion\nNet mark-up / interest income share of total income | FY2024 | 66.67%\n"
+                    "Net mark-up / interest income share of total income | FY2025 | 75.00%\nNet mark-up / interest income change from FY2024 | FY2025 | Rs 100.0 billion | an increase"
+                    "\n\nYEAR-ON-YEAR SIGNALS [F]\n\n\nPASSAGES\n")
+        check = lambda answer: [w["kind"] for w in warnings("", answer, evidence, unsupported_numbers)]
+        self.assertEqual(check("Net mark-up income was 75.00% of total income in FY2025 [F]."), [])
+        self.assertEqual(check("Net mark-up income rose by Rs 100.0 billion from FY2024 to FY2025 [F]."), [])
+        self.assertEqual(check("Net mark-up income fell in FY2025 to Rs 300.0 billion [F]."), ["direction"])
+        self.assertEqual(check("Net mark-up income was 66.67% of total income in FY2025 [F]."), ["period"])
+
     def test_follow_up(self):
         self.assertTrue(follows_up("And in 2024?"))
         self.assertTrue(follows_up("Why did it fall?"))
@@ -197,6 +242,8 @@ class FollowUps(unittest.TestCase):
         service, _ = self.online("What if operating expenses increase by 20% in 2025?")
         service.llm = lambda *_: "Operating expenses would be higher [SCENARIO]."
         self.assertEqual(service.ask("And if it was 20%?", history=self.TALK)["answer"][-4:], "[F].")
+        service.llm = lambda *_: "Profit would be lower [SCENARIO Profit after taxation | FY2025, SCENARIO Taxation | FY2025]."
+        self.assertEqual(service.ask("And if it was 25%?", history=self.TALK)["answer"], "Profit would be lower [F].")
 
     def test_rules_take_over_when_the_model_fails(self):
         service, calls = self.online(OnlineError("busy"))

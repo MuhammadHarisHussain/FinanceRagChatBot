@@ -25,6 +25,7 @@ NAMES = [  # longest first, so 'non-interest income' is not read as 'interest in
 MORE_NAMES = [  # items a person may be misled about, but whose direction words are too loose to judge
     ("CET1 ratio", r"\bcet-?1\b|common equity tier 1"), ("Total capital adequacy ratio", r"\bcar\b"), ("Leverage ratio", r"leverage ratio"),
     ("Net stable funding ratio", r"net stable funding ratio|\bnsfr\b"), ("Liquidity coverage ratio", r"\blcr\b"),
+    ("Staff compensation", r"(?:staff|employee|personnel) (?:costs?|compensation|expens\w+)|compensation expens\w+"),
     ("Effective tax rate", r"effective tax rate"), ("Taxation", r"\btax(?:ation)?\b"), ("Cost-to-income", r"cost[- ]to[- ]income"),
     ("Credit loss allowance charge / (reversal)", r"credit loss|provision\w*"), ("Total assets", r"total assets"),
     ("Net operating cash flow", r"operating cash flow|operating activities"), ("Net investing cash flow", r"investing (?:cash flow|activities)"),
@@ -133,7 +134,7 @@ def table(evidence):
             year, month, months = when[0][2]
             named = items(cells[0])
             rows.append({**value[0], "name": cells[0], "item": named[0][1] if named else cells[0], "period": cells[1],
-                         "change": "growth" in cells[0] or cells[0].startswith("SCENARIO"), "order": (year, month, months or 0),
+                         "change": bool(re.search(r"growth| share of | change from |^SCENARIO", cells[0])), "order": (year, month, months or 0),
                          "sign": -1 if "-" in cells[2] else 1})
     return rows
 

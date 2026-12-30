@@ -107,6 +107,35 @@ The scorecard is saved in `eval/results/scorecard.md`. All 29 answerable questio
 
 **CI:** `.github/workflows/eval.yml` runs on GitHub for each push. It runs the tests, checks extraction and instant figures live, and re-scores the recorded answers. It does not run the search or language models. After changing search, prompts or models, run `record` on your computer and commit `eval/results`.
 
+### 100 questions on the annual reports
+
+`golden/annual_questions.json` holds 100 questions on the 2022 to 2025 annual reports, each with its expected answer, the printed figures behind it and their pages.
+
+| Questions | Number |
+|---|---|
+| Figures for 2025 | 14 |
+| Figures for earlier years | 14 |
+| Group (consolidated) figures | 8 |
+| Calculations, such as ratios and growth | 14 |
+| Comparisons and trends | 8 |
+| What-ifs | 6 |
+| Text and notes | 14 |
+| Judgement | 6 |
+| Follow-ups in a conversation | 8 |
+| Questions the reports cannot answer | 8 |
+
+Start the app with exactly those four annual reports, then run from the project folder:
+
+```
+backend\.venv\Scripts\python -m eval.annual ask       put the questions to the app, then score
+backend\.venv\Scripts\python -m eval.annual score     score the saved answers again (seconds)
+backend\.venv\Scripts\python -m eval.annual verify    check the expected answers against the PDFs
+```
+
+`ask` takes about an hour and at least 108 online requests. It saves each answer and continues where it stopped. After changing the app, use `ask --fresh`; add `--only A01 G05` to ask just those. If the app does not run on port 8000, add `--url http://127.0.0.1:8001`. The result is in `eval/results/annual_scorecard.md`.
+
+An answer is correct only if it gives every expected figure and point, and the app's own checks find no unsupported number, wrong label or wrong direction. For the eight unanswerable questions it must refuse. The rules do not judge other reasoning, so also read a sample of the answers.
+
 ### Annual report 2025
 
 A separate, older evaluation covers the annual report. Add the UBL Annual Report 2025, wait until it is ready, close the app, then run:

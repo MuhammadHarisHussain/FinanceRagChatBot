@@ -24,7 +24,7 @@ jobs:
         working-directory: backend
         run: python -m unittest test_quick
       - name: Tests of the graders
-        run: python -m unittest eval.test_eval
+        run: python -m unittest eval.test_eval eval.test_annual
       - name: Score and compare with the baseline
         run: python -m eval score
       - name: Show the scorecard

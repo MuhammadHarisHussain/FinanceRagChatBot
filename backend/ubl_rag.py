@@ -255,6 +255,7 @@ METRICS = {
     "non_interest_income": ("Total non mark-up / interest income", "flow", "profit_loss", r"^total non mark up (return )?interest income$", 0),
     "total_income": ("Total income", "flow", "profit_loss", r"^total income$", 0),
     "operating_expenses": ("Operating expenses", "flow", "profit_loss", r"^operating expenses$", 0),
+    "staff_cost": ("Staff compensation", "flow", "other", r"^total compensation expense( property expense)?$", 0),
     "credit_loss": ("Credit loss allowance charge / (reversal)", "flow", "profit_loss", r"^(credit loss allowance|provisions?|reversal|reversals?).*(write offs?|net)", 0),
     "profit_before_tax": ("Profit before taxation", "flow", "profit_loss", r"^profit before taxation( from continuing operations)?$", 0),
     "taxation": ("Taxation", "flow", "profit_loss", r"^taxation$", 0),
@@ -521,7 +522,11 @@ def analyse(store, basis):
                 ratio(name, [flow(metric)], balance, period, annual=2 * 12 / months, note=note)
         ratio("Cost-to-income", [flow("operating_expenses")], [flow("total_income")], period)
         ratio("Effective tax rate", [flow("taxation")], [flow("profit_before_tax")], period)
-        ratio("Non-interest income share of total income", [flow("non_interest_income")], [flow("total_income")], period)
+        for name, part, whole in (("Non-interest income share of total income", "non_interest_income", "total_income"),
+                                  ("Net mark-up / interest income share of total income", "net_interest_income", "total_income"),
+                                  ("Fee and commission income share of total income", "fee_income", "total_income"),
+                                  ("Staff compensation share of operating expenses", "staff_cost", "operating_expenses")):
+            ratio(name, [flow(part)], [flow(whole)], period)
     for year, month, _ in sorted(data["total_assets"]):
         period = (year, month, 0)
         for name, top, bottom in (("Net advances-to-deposits", "advances", "deposits"),
@@ -590,16 +595,25 @@ def classify(question):
     return (next(name for name, p in CATEGORIES if re.search(p, q)), next(name for name, p in TYPES if re.search(p, q)))
 
 
+MULTIPLES = {"doubl": 100, "tripl": 200, "halv": -50}  # as a change in %
+SIZED = r"%|\b(?:doubl|tripl|halv)"  # a question that gives the size of a change
+
+
 def scenario(question, rows):
     """'What if operating expenses increase by 10%?' -> rows calculated in Python, or []."""
     q = question.lower()
     size = re.search(r"(\d+(?:\.\d+)?)\s*(?:%|per ?cent)", q)
-    way = re.search(r"\b(increas|ris|rise|grow|higher|up)|\b(decreas|fall|drop|declin|lower|reduc|cut|down)", q)
+    way = re.search(r"\b(increas|ris|rise|rose|grow|grew|higher|up)|\b(decreas|fall|fell|drop|declin|lower|reduc|cut|down)", q)
+    multiple = None if size else re.search(r"\b(doubl|tripl|halv)", q)
     items = [("Operating expenses", r"operating expenses|operating costs|\bcosts\b", -1), ("Fee and commission income", r"\bfees?\b", 1),
              ("Total non mark-up / interest income", r"non.?(mark.?up|interest) income", 1),
-             ("Net mark-up / interest income", r"mark.?up income|net interest income|\bnii\b", 1)]
+             ("Net mark-up / interest income", r"mark.?up income|net interest income|\bnii\b", 1),
+             ("Total income", r"total income|\brevenues?\b", 1)]
     item = next((i for i in items if re.search(i[1], q)), None)
-    if not (size and way and item):
+    if not (item and (multiple or size and way)):
+        return []
+    # "Why did total income rise by 61%?" and "why has it doubled?" ask about what happened
+    if (multiple or item[0] == "Total income") and not re.search(r"\bif\b|\bwould\b|what (could |will )?happens?|\bsuppos|\bassum|scenario|\beffect|\bimpact", q):
         return []
     year = re.findall(r"\b20\d\d\b", q)
     annual = sorted({r["order"] for r in rows if r["order"][1:] == (12, 12)})
@@ -611,7 +625,7 @@ def scenario(question, rows):
     base, before, after, tax = get(item[0]), get("Profit before taxation"), get("Profit after taxation"), get("Effective tax rate")
     if not all((base, before, after, tax)):
         return []
-    change = float(size.group(1)) / 100 * (1 if way.group(1) else -1)
+    change = MULTIPLES[multiple.group(1)] / 100 if multiple else float(size.group(1)) / 100 * (1 if way.group(1) else -1)
     effect = base["value"] * change * item[2]
     new_before = before["value"] + effect
     new_after = new_before * (1 - tax["value"])
@@ -635,10 +649,12 @@ _CAPITAL = ["Total capital adequacy ratio", "CET1 ratio", "Leverage ratio"]
 _LIQUID = ["Liquidity coverage ratio", "Net stable funding ratio", "Net advances-to-deposits"]
 TOPICS = [  # (pattern, figures to show). Every topic that matches is used.
     (r"net (mark.?up|interest)|\bnii\b|(?<!non )(?<!non-)(mark.?up|interest) income|interest (earned|expensed?)",
-     ["Net mark-up / interest income", "Mark-up / interest earned", "Mark-up / interest expensed"]),
+     ["Net mark-up / interest income", "Mark-up / interest earned", "Mark-up / interest expensed", "Net mark-up / interest income share of total income"]),
     (r"non.?(mark.?up|interest|funded) income", ["Total non mark-up / interest income", "Non-interest income share of total income",
                                                 "Fee and commission income", "Gain on securities - net"]),
-    (r"\bfees?\b|commission", ["Fee and commission income"]),
+    (r"\bfees?\b|commission", ["Fee and commission income", "Fee and commission income share of total income"]),
+    (r"\b(staff|employees?|personnel)\b.*\b(costs?|expens\w*|compensation|pay)\b|\b(costs?|expens\w*|spen[dt]\w*)\b.*\b(staff|employees|personnel)\b|compensation expense",
+     ["Staff compensation", "Staff compensation share of operating expenses"]),
     (r"gains?\b.*securities|securities gains?|capital gains?", ["Gain on securities - net"]),
     (r"total income|revenue", ["Total income", "Net mark-up / interest income", "Total non mark-up / interest income"]),
     (r"\bexpenses?\b|\bcosts?\b|cost.to.income|efficien", ["Operating expenses", "Cost-to-income"]),
@@ -795,7 +811,7 @@ def quick_figures(question, rows, previous=""):
     """Figures for a question, at once: {"items": [{"now", "before", "change"}], "notes": [text]}. `now` and `before` are rows of analyse()."""
     whole = f"{previous} {question}".strip() if follows_up(question) else question
     category, notes = classify(whole)[0], []
-    what_if = scenario(question, rows) or (scenario(f"{question} {previous}", rows) if "%" in question and whole != question else [])
+    what_if = scenario(question, rows) or (scenario(f"{question} {previous}", rows) if re.search(SIZED, question.lower()) and whole != question else [])
     if what_if:
         return {"items": [{"now": r, "before": None, "change": ""} for r in what_if],
                 "notes": [f"An illustration, not a forecast. It {what_if[0]['note']}."]}
@@ -847,6 +863,26 @@ def quick_figures(question, rows, previous=""):
     if absent and names:
         notes.append(f"Not found in the loaded reports: {', '.join(absent)}.")
     return {"items": items, "notes": notes}
+
+
+CHANGE = " change from "
+_MOVED = r"(increas|ris|rise|rose|grow|grew|gain|decreas|fall|fell|drop|declin|reduc|chang|higher|lower|more|less)\w*"
+
+
+def differences(question, rows, previous=""):
+    """'By how many rupees did deposits rise?' -> the change of each amount asked about, as rows calculated in Python, or []."""
+    if not re.search(rf"\bdifference\b|\b(how|what) (much|many|amount)\b.*\b{_MOVED}\b|\b{_MOVED}\b.*\bin (rupees|absolute|billions?)\b", question.lower()):
+        return []
+    result = []
+    for item in quick_figures(question, rows, previous)["items"]:
+        now, before = item["now"], item["before"]
+        if before and now["text"].startswith("Rs"):
+            value = now["value"] - before["value"]
+            metric = next((m for m, title in TITLE.items() if title == now["name"]), "")
+            result.append({"name": now["name"] + CHANGE + before["period"], "period": now["period"], "order": now["order"], "value": value,
+                           "text": show(metric, value), "note": "an increase" if value > 0 else "a decrease" if value < 0 else "no change",
+                           "source": "; ".join(sorted({now["source"], before["source"]}))})
+    return result
 
 
 # =====================================================================
@@ -1016,7 +1052,7 @@ def relevant_rows(question, rows, full=""):
     """Only the figures a question needs. Without a graphics card, reading all of them takes the model several minutes."""
     names = topics(question) or topics(full) or OVERVIEW.get(classify(full or question)[0]) or HEADLINE
     wanted = {*names, *(f"{n} growth, year on year" for n in names)}
-    return [r for r in rows if r["name"] in wanted or r["name"].startswith("SCENARIO")]
+    return [r for r in rows if r["name"] in wanted or r["name"].startswith("SCENARIO") or CHANGE in r["name"]]
 
 
 def unsupported_numbers(answer, evidence):
@@ -1047,7 +1083,8 @@ class Assistant:
         full = f"{previous} {question}".strip()
         rows = analyse(self.store, basis)
         # "And if it was 15%?" needs the item named in the earlier question
-        rows += scenario(question, rows) or (scenario(f"{question} {previous}", rows) if "%" in question else [])
+        what_if = scenario(question, rows) or (scenario(f"{question} {previous}", rows) if re.search(SIZED, question.lower()) else [])
+        rows += what_if or differences(question, rows, previous)
         years = asked_period(full)[0]
         exact = period_reports(full, self.documents)
         docs = exact or (None if years else newest_reports(full, self.documents))
@@ -1074,7 +1111,7 @@ class Assistant:
         answer = self.llm(SYSTEM, prompt, on_token) if on_token else self.llm(SYSTEM, prompt)
         answer = re.sub(r"<think>.*?</think>", "", answer, flags=re.S).strip()
         if "\nSCENARIO" in found["text"]:
-            answer = answer.replace("[SCENARIO]", "[F]")  # its rows are part of the figures table
+            answer = re.sub(r"\[SCENARIO[^\]]*\]", "[F]", answer)  # its rows are part of the figures table
         said = " ".join([question, *(t["question"] for t in history)])  # the reader's own numbers may be repeated
         known = found["text"] + " " + said
         raw, bad = answer, sorted({*unsupported_numbers(answer, known), *small_numbers(answer, known)})
