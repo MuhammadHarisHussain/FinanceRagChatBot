@@ -25,7 +25,7 @@ import main  # noqa: E402
 from service import Cancelled, Service  # noqa: E402
 from checks import small_numbers, warnings  # noqa: E402
 from ubl_rag import (Assistant, Figures, OnlineError, gemini, KeywordIndex, advances_note, analyse, asked_period, extract, figures_table, follows_up, keywords,  # noqa: E402
-                     newest_reports, period_reports, quick_figures, read_table, relevant_rows, report_key, unsupported_numbers)
+                     newest_reports, period_reports, quick_figures, read_table, relevant_rows, report_key, standalone, subject, unsupported_numbers)
 
 
 def figure(metric, year, month, months, value, doc="Annual Dec-2025", basis="unconsolidated"):
@@ -128,6 +128,88 @@ class QuickFigures(unittest.TestCase):
         self.assertTrue(follows_up("Why did it fall?"))
         self.assertFalse(follows_up("Has asset quality improved?"))
         self.assertEqual(self.first("And in 2024?", "What was profit?")["now"]["period"], "FY2024")
+
+
+class FollowUps(unittest.TestCase):
+    """A follow-up is understood from the whole conversation, not only from the question before it."""
+    TALK = [{"question": "What was profit in 2025?", "answer": "Profit was Rs 999.0 billion [F]. Costs rose [S1, S2]."}]
+
+    def test_which_questions_need_the_conversation(self):
+        for q in ("Why?", "Explain the second point in simple words please", "Which one grew faster?", "What did I ask you first?", "What caused the increase?",
+                  "Can you give me more detail on the main reason?"):
+            self.assertTrue(follows_up(q), q)
+        for q in ("Why did UBL's profit increase in 2025?", "What are UBL's major financial risks in 2025?", "What was net interest income?",
+                  "What does UBL's cash flow statement for 2025 indicate?", "When was the Silk Bank merger?"):
+            self.assertFalse(follows_up(q), q)
+
+    def test_rules_carry_the_subject_over_several_follow_ups(self):
+        self.assertEqual(subject(["What was profit?", "And in 2024?", "Why?"])[0], "What was profit? in 2024")
+        topic, _ = subject(["What was profit in 2025?", "And in 2024?", "What about deposits?"])
+        self.assertIn("deposits", topic)
+        self.assertEqual(asked_period(topic)[0], [2024])
+        self.assertEqual(subject(["What was profit in 2024?", "What are the total assets?"])[0], "What are the total assets?")
+        self.assertEqual(subject(["What was the group's profit?", "And in 2024?"], "unconsolidated")[1], "consolidated")
+
+    def test_rewritten_question_is_only_used_if_it_keeps_what_was_asked(self):
+        ask = lambda reply: standalone("And in 2024?", self.TALK, lambda system, prompt: reply)
+        self.assertEqual(ask('"What was profit in 2024?"\n'), "What was profit in 2024?")
+        self.assertIsNone(ask("What was profit in 2023?"))
+        self.assertIsNone(ask("Profit in 2024:\nRs 5 billion"))
+
+    def online(self, reply):
+        service, calls = make_service()
+        service.online, service.asked = service.model, []
+        def rewrite(system, prompt):
+            service.asked.append(prompt)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+        service.rewrite = rewrite
+        return service, calls
+
+    def test_answer_uses_the_conversation_but_not_its_numbers(self):
+        service, calls = self.online("What was UBL's profit in 2024?")
+        answer = service.ask("And in 2024?", history=self.TALK)
+        self.assertEqual(answer["understood"], "What was UBL's profit in 2024?")
+        self.assertEqual(answer["quick"]["items"][0]["now"]["period"], "FY2024")
+        self.assertIn("Answer: Profit was Rs 999.0 billion. Costs rose.", calls[0])
+        self.assertIn("THIS MEANS: What was UBL's profit in 2024?", calls[0])
+        service.llm = lambda system, prompt, on_token=None: "Profit was Rs 999.0 billion [F]."
+        self.assertIn("999.0", service.ask("And in 2024?", history=self.TALK, fresh=True)["checks"]["unsupported_numbers"])
+
+    def test_answer_is_saved_for_the_same_conversation_only(self):
+        service, calls = self.online("What was UBL's profit in 2024?")
+        first = service.ask("And in 2024?", history=self.TALK)
+        self.assertEqual(service.quick("And in 2024?", history=self.TALK)["saved"], first)
+        self.assertIsNone(service.quick("And in 2024?", history=[{"question": "What are the total assets?", "answer": ""}])["saved"])
+
+    def test_question_about_the_conversation_keeps_it(self):
+        service, calls = self.online("What did I ask you first?")
+        service.ask("What did I ask you first?", history=self.TALK)
+        self.assertIn("Reader: What was profit in 2025?", calls[0])
+        service.llm = lambda *_: "You first asked what if operating expenses increase by 13%."
+        asked = [{"question": "What if operating expenses increase by 13%?", "answer": ""}]
+        self.assertEqual(service.ask("What did I ask you first?", history=asked)["status"], "passed")
+        service.llm = lambda *_: "Profit was Rs 77.7 billion."
+        self.assertEqual(service.ask("What did I say about it?", history=asked)["status"], "needs_review")
+
+    def test_scenario_rows_are_cited_as_figures(self):
+        service, _ = self.online("What if operating expenses increase by 20% in 2025?")
+        service.llm = lambda *_: "Operating expenses would be higher [SCENARIO]."
+        self.assertEqual(service.ask("And if it was 20%?", history=self.TALK)["answer"][-4:], "[F].")
+
+    def test_rules_take_over_when_the_model_fails(self):
+        service, calls = self.online(OnlineError("busy"))
+        answer = service.ask("And in 2024?", history=self.TALK)
+        self.assertEqual((answer["understood"], answer["quick"]["items"][0]["now"]["period"]), ("", "FY2024"))
+        self.assertIsNone(service.quick("And in 2024?", history=self.TALK)["saved"])
+
+    def test_new_subject_is_answered_without_the_conversation(self):
+        service, calls = self.online("Who is the chairman?")
+        service.ask("Who is the chairman?", history=self.TALK)
+        self.assertNotIn("CONVERSATION", calls[0])
+        service.ask("What was profit?", history=self.TALK)  # complete: not even a request
+        self.assertEqual(len(service.asked), 1)
 
 
 class MissingFigures(unittest.TestCase):
@@ -258,6 +340,8 @@ Staff costs were Rs. 9.7 billion, 30% higher. Profit after tax was 35,595,618.""
                 ("unit", "Profit after tax was Rs 35,595,618 [S1]."),
                 ("direction", "Non-performing loans fell to Rs 162.1 billion at March 2025 [F]."),
                 ("direction", "Coverage of non-performing loans improved. Stage 3 coverage rose to 88.15% [F]."),
+                ("direction", "Profit after tax was higher in Q1 2024 (Rs 15.6 billion) compared to Q1 2025 (Rs 35.6 billion) [F]."),
+                ("direction", "Profit after tax was lower in Q1 2025 (Rs 35.6 billion) than in Q1 2024 (Rs 15.6 billion) [F]."),
                 ("citation", "Non-performing loans were Rs 162.1 billion at March 2025 [S9]."),
                 ("citation", "Non-performing loans were Rs 162.1 billion at March 2025 [S1]."),
                 ("citation", "Non-performing loans were Rs 162.1 billion at March 2025."),
@@ -274,9 +358,25 @@ Staff costs were Rs. 9.7 billion, 30% higher. Profit after tax was 35,595,618.""
                 "Profit after tax was Rs 35.6 billion (Rs 35,595,618 thousand) for Q1 2025 [F, S1].",
                 "Stage 3 coverage fell from 93.02% to 88.15%, and staff costs rose 30% to Rs. 9.7 billion [F, S1].",
                 "Profit after tax was Rs 35.6 billion (Q1'24: Rs 15.6 billion) [F].",
+                "Profit after tax was lower in Q1 2024 (Rs 15.6 billion) compared to Q1 2025 (Rs 35.6 billion) [F].",
+                "Profit after tax was higher in Q1 2025 (Rs 35.6 billion) than in Q1 2024 (Rs 15.6 billion) [F].",
                 "The evidence does not contain the share price."):
             with self.subTest(answer):
                 self.assertEqual(self.kinds(answer), [])
+
+    def test_reasons_in_a_comparison_with_a_later_year(self):
+        evidence = ("REPORTS LOADED: Annual Dec-2024\nBASIS: unconsolidated\n\nFIGURES [F] (calculated in Python; name | period | value)\n"
+                    "Profit after taxation | FY2023 | Rs 53.2 billion\nProfit after taxation | FY2024 | Rs 80.5 billion\n"
+                    "Total income | FY2023 | Rs 176.1 billion\nTotal income | FY2024 | Rs 260.9 billion\n"
+                    "Profit before taxation | FY2023 | Rs 108.1 billion\nProfit before taxation | FY2024 | Rs 150.2 billion\n\nPASSAGES\n")
+        check = lambda answer: [w["text"] for w in warnings("Why was profit lower in 2023 than in 2024?", answer, evidence, unsupported_numbers)]
+        right = ("Unconsolidated profit after taxation was lower in 2023 (Rs 53.2 billion) than in 2024 (Rs 80.5 billion) [F] primarily due to lower "
+                 "total income and lower profit before taxation in 2023 [F].")
+        self.assertEqual(check(right), [])
+        self.assertEqual(check("On an unconsolidated basis for the years ended December 31, 2023, and December 31, 2024, profit after taxation was lower in FY2023 "
+                               "(Rs 53.2 billion) [F] than in FY2024 (Rs 80.5 billion) [F] primarily due to lower total income and earnings components:"), [])
+        self.assertEqual(len(check(right.replace("due to lower total", "due to higher total"))), 1)
+        self.assertEqual(len(check("Total income was lower in 2024 (Rs 260.9 billion) than in 2023 (Rs 176.1 billion) [F].")), 1)
 
     def test_a_what_if_is_not_a_wrong_direction(self):
         evidence = self.EVIDENCE.replace("\n\nYEAR", "\nSCENARIO Profit after taxation | 3M to Mar-2025 | Rs 28.9 billion\n\nYEAR")

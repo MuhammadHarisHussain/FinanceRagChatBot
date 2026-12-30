@@ -25,13 +25,21 @@ const NEXT = {
 }
 const GENERAL = ['What was profit after tax?', 'What are the total assets?', 'What is the capital adequacy ratio?', 'Has asset quality improved?']
 
-// A turn is { id, question, previous, basis, quick, result, error }. `quick` holds the instant figures, `result` the written answer.
+// A turn is { id, question, basis, quick, result, error }. `quick` holds the instant figures, `result` the written answer.
 const NONE = []
 const newest = (chats) => chats.filter((c) => !c.archived).reduce((a, b) => (b.at > (a?.at ?? 0) ? b : a), null)?.id ?? ''
 const lastOpen = (chats) => {
   const id = sessionStorage.getItem('ubl-chat-open') // '' means a new conversation was started
   return id === '' || chats.some((c) => c.id === id) ? id : newest(chats)
 }
+
+/** The conversation before a question: the last 20 questions, and the last 3 answers. */
+const historyOf = (turns) => {
+  const told = turns.filter((t) => t.quick || t.result).slice(-20)
+  return told.map((t, i) => ({ question: t.question, answer: i >= told.length - 3 ? (t.result?.answer ?? '').slice(0, 4000) : '' }))
+}
+/** A follow-up comes back with the figures for the question as it was understood. */
+const answered = ({ quick: figures, ...result }) => ({ result, ...(figures && { quick: figures }) })
 
 /** Turns [F], [S1] and [S1, S2] into links that the renderer below shows as buttons. */
 const linkCitations = (text) =>
@@ -77,11 +85,12 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
     if (question.length < 2 || asking || problem !== '') return
     setText('')
     setAsking(true)
-    const turn = { id: crypto.randomUUID(), question, basis, previous: turns.findLast((t) => t.quick || t.result)?.question ?? '' }
+    const turn = { id: crypto.randomUUID(), question, basis }
     try {
-      turn.quick = await quick({ question, previous: turn.previous, basis })
-      if (turn.quick.saved) Object.assign(turn, { result: turn.quick.saved, saved: true })
-      delete turn.quick.saved
+      turn.quick = await quick({ question, history: historyOf(turns), basis })
+      const { saved, ...figures } = turn.quick
+      turn.quick = figures
+      if (saved) Object.assign(turn, answered(saved), { saved: true })
     } catch (error) {
       turn.error = error.message
     }
@@ -104,12 +113,13 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
   // Writes the first waiting summary. When it finishes, the next one moves up and this runs again.
   const current = waiting[0]
   useEffect(() => {
-    const turn = current && chats.flatMap((c) => c.turns).find((t) => t.id === current.id)
+    const before = (current && chats.find((c) => c.turns.some((t) => t.id === current.id))?.turns) ?? NONE
+    const turn = before.find((t) => t.id === current?.id)
     if (!turn) return
     const control = new AbortController()
     stop.current = control
-    ask({ question: turn.question, previous: turn.previous ?? '', basis: turn.basis, fresh: current.fresh }, () => {}, control.signal)
-      .then((result) => update(turn.id, { result, saved: false, error: undefined }))
+    ask({ question: turn.question, history: historyOf(before.slice(0, before.indexOf(turn))), basis: turn.basis, fresh: current.fresh }, () => {}, control.signal)
+      .then((result) => update(turn.id, { ...answered(result), saved: false, error: undefined }))
       .catch((error) => update(turn.id, { error: error.name === 'AbortError' ? 'Stopped.' : error.message }))
       .finally(() => setWaiting((all) => all.filter((w) => w !== current)))
     // Runs once per summary: a change in `chats` must not start it again
@@ -274,6 +284,7 @@ function Turn({ turn, openPage, place, modelProblem, summarise, cancel, retry })
   return (
     <article className="turn">
       <h2>{question}</h2>
+      {result?.understood && <p className="hint">Understood as: {result.understood}</p>}
       {quick && <QuickFigures quick={quick} openPage={openPage} />}
       {place === 0 && <p className="waiting analyzing" role="status" aria-busy="true">Analyzing</p>}
       {place > 0 && <p className="hint">Waiting for the question before it.</p>}

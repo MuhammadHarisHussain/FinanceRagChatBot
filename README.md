@@ -55,6 +55,7 @@ Then open **Reports** and add your PDFs.
 - **The summary** starts by itself after the figures. The page shows "Analyzing" until the language model has finished it. This is the slow part. You can ask several questions: their summaries are written one after another while the page stays open.
 - **Every answer is checked** by fixed rules before it is shown. A warning appears if a number is not in the evidence, belongs to another period, item or unit, moves the other way, or is not in the source cited. The rules look for clear contradictions, so no warning does not prove an answer right.
 - **Naming a quarter, half or full year** limits the text search to the reports for that period.
+- **Follow-up questions** use the conversation, for example "And in 2024?", "Why?" or "Explain the second point". Gemini first writes the follow-up out as a complete question, which the page shows as "Understood as". This sends the last questions and answers to Google and takes one more short request. Without Gemini, fixed rules carry over the subject, the years and the choice of bank or group. Figures always come from the reports, never from an earlier answer.
 - **Conversations** are listed in a sidebar on the Ask page: open, start or search them there, and use the ⋯ menu to pin, rename, archive, delete or mark one as unread. They are kept in your browser on this computer, so another browser has its own list.
 - **Finished answers are saved** in `data/answers.json` and shown at once the next time. They are cleared when a report is added or removed.
 

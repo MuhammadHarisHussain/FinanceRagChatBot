@@ -35,9 +35,15 @@ app = FastAPI(title="UBL financial assistant", lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 
 
+class Turn(BaseModel):
+    question: str = Field(max_length=1000)
+    answer: str = Field("", max_length=4000)
+
+
 class Question(BaseModel):
     question: str = Field(min_length=2, max_length=1000)
-    previous: str = Field("", max_length=1000)
+    previous: str = Field("", max_length=1000)  # only used without a history
+    history: list[Turn] = Field([], max_length=20)
     basis: Basis = "unconsolidated"
     fresh: bool = False
 
@@ -149,7 +155,7 @@ def what_if(body: WhatIf):
 def quick(body: Question):
     """The figures a question asks about, and its saved answer if there is one. Does not use the language model."""
     try:
-        return service.quick(body.question.strip(), body.previous, body.basis)
+        return service.quick(body.question.strip(), body.previous, body.basis, [t.model_dump() for t in body.history])
     except ValueError as error:
         raise HTTPException(409, str(error))
 
@@ -171,7 +177,7 @@ def ask(body: Question):
 
     def work():
         try:
-            lines.put({"answer": service.ask(body.question.strip(), body.previous, body.basis, on_token, body.fresh)})
+            lines.put({"answer": service.ask(body.question.strip(), body.previous, body.basis, on_token, body.fresh, [t.model_dump() for t in body.history])})
         except Cancelled:
             pass
         except Exception as error:

@@ -223,6 +223,21 @@ def wrong_labels(question, answer, evidence):
     return found
 
 
+def earlier_first(sentence, clause):
+    """Does the sentence compare an earlier year with a later one ('lower in 2023 than in 2024'), and the clause speak of the earlier one?"""
+    sides = re.split(r"\b(?:than|compared|versus|vs)\b", sentence, maxsplit=1, flags=re.I)
+    if len(sides) < 2:
+        return False
+    word = list(re.finditer(r"\b(?:higher|lower)\b", sides[0], re.I))
+    if not word:
+        return False
+    # The year just after "lower" is the one it speaks of, or else the last one before it
+    year = lambda text: [p[2][0] for p in periods(text)]
+    first, last = year(sides[0][word[-1].end():])[:1] or year(sides[0][:word[-1].start()])[-1:], year(sides[1])[:1]
+    own = year(clause)
+    return bool(first and last and first < last and (not own or first[0] in own))
+
+
 def wrong_directions(answer, evidence):
     """'Rose' for a figure that fell, or the other way round."""
     if "\nSCENARIO" in evidence:
@@ -239,10 +254,13 @@ def wrong_directions(answer, evidence):
             if len(named) != 1 or bool(up) == bool(down) or re.search(UNSURE, left):
                 continue
             item = next(iter(named))
+            # "lower in 2023 than in 2024" says that the figure rose
+            backwards = (up or down)[0] in ("higher", "lower") and earlier_first(part, clause)
+            rose = bool(up) != backwards
             if "improv" in (up or down)[0] and item in LOWER_IS_BETTER:
                 continue
             mine = sorted((r for r in rows if r["item"] == item), key=lambda r: r["order"])
-            asked = [p[2] for p in periods(clause)] or whole
+            asked = whole if backwards else [p[2] for p in periods(clause)] or whole
             ends = [r for r in mine if any(fits(r, p) for p in asked)] if asked else mine[-1:]
             moves = set()
             for r in ends:
@@ -250,10 +268,11 @@ def wrong_directions(answer, evidence):
                 if r["order"][2]:  # never another part of the year
                     before = [b for b in before if b["order"][1] == r["order"][1]]
                 for b in before:
-                    if b in ends or b["order"][0] == r["order"][0] - 1 or b is before[-1]:
+                    if b in ends or not backwards and (b["order"][0] == r["order"][0] - 1 or b is before[-1]):
                         moves.add((r["value"] * r["sign"] > b["value"] * b["sign"]) - (r["value"] * r["sign"] < b["value"] * b["sign"]))
-            if moves == {-1 if up else 1}:
-                found.append({"kind": "direction", "text": f"{item} {'fell' if up else 'rose'}, but the answer says \"{(up or down)[0]}\"", "sentence": part})
+            if moves == {-1 if rose else 1}:
+                says = f'"{(up or down)[0]}"' + (" for the earlier period" if backwards else "")
+                found.append({"kind": "direction", "text": f"{item} {'fell' if rose else 'rose'}, but the answer says {says}", "sentence": part})
     return found
 
 
