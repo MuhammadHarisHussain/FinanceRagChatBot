@@ -1,92 +1,8 @@
 {
- "C07": {
-  "question": "What was UBL's consolidated operating cash flow in 2025?",
-  "understood": "",
-  "answer": "**Direct Answer:** \nFor the year ended December 31, 2025, UBL's consolidated net cash flow generated from operating activities was Rs 4,276,274,059 thousand [S5].",
-  "basis": "consolidated",
-  "checks": {
-   "unsupported_numbers": [],
-   "invalid_citations": [],
-   "warnings": []
-  },
-  "passages": [
-   "2025 101R",
-   "2025 101R",
-   "2025 123R",
-   "2025 101R",
-   "2025 101R"
-  ],
-  "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.3,
-  "code": "c9b0a08"
- },
- "G08": {
-  "question": "How many branches did UBL operate inside Pakistan in 2025, and how many were Islamic banking branches?",
-  "understood": "",
-  "answer": "**Direct Answer**\nIn 2025, on an unconsolidated basis, United Bank Limited operated 2,009 branches inside Pakistan, which included 752 Islamic Banking branches [S1].",
-  "basis": "unconsolidated",
-  "checks": {
-   "unsupported_numbers": [],
-   "invalid_citations": [],
-   "warnings": []
-  },
-  "passages": [
-   "2025 46L",
-   "2025 94L",
-   "2025 94L",
-   "2025 94L",
-   "2025 35L"
-  ],
-  "written_by": "gemini-3.5-flash-lite",
-  "seconds": 35.8,
-  "code": "c9b0a08"
- },
- "I02": {
-  "question": "And for the group?",
-  "understood": "What was UBL's consolidated capital adequacy ratio in 2025?",
-  "answer": "The consolidated total capital adequacy ratio for UBL was 20.97% at December 31, 2025 [F, S1].",
-  "basis": "consolidated",
-  "checks": {
-   "unsupported_numbers": [],
-   "invalid_citations": [],
-   "warnings": []
-  },
-  "passages": [
-   "2025 138R",
-   "2025 138R",
-   "2025 138R",
-   "2025 139L",
-   "2025 31R"
-  ],
-  "written_by": "gemini-3.5-flash-lite",
-  "seconds": 41.8,
-  "code": "c9b0a08"
- },
- "J02": {
-  "question": "What is UBL's share price today?",
-  "understood": "",
-  "answer": "The evidence does not contain UBL's share price today. It only provides the market value per share at the end of the year, which was Rs 424.59 for 2025, Rs 191.12 for 2024, and Rs 88.92 for 2023 (unconsolidated, annual reports) [S1].",
-  "basis": "unconsolidated",
-  "checks": {
-   "unsupported_numbers": [],
-   "invalid_citations": [],
-   "warnings": []
-  },
-  "passages": [
-   "2025 31R",
-   "2025 31R",
-   "2025 65R",
-   "2025 59L",
-   "2025 13L"
-  ],
-  "written_by": "gemini-3.5-flash-lite",
-  "seconds": 32.9,
-  "code": "c9b0a08"
- },
  "A01": {
   "question": "What was UBL's net profit in 2025?",
   "understood": "",
-  "answer": "UBL's net profit (profit after taxation) for 2025 was Rs 128.0 billion on an unconsolidated basis [F, S1] and Rs 130.0 billion on a consolidated basis [S1].",
+  "answer": "**Assessment**\n\n* UBL's unconsolidated profit after taxation (net profit) for the year ended December 31, 2025, was Rs 128.0 billion [F] (or Rs 128,008,847 thousand [S5]).\n* On a consolidated basis for the year ended December 31, 2025, UBL reported a profit after taxation of Rs 130.0 billion [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -101,13 +17,13 @@
    "2025 44R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 38.8,
-  "code": "c9b0a08"
+  "seconds": 48.1,
+  "code": "16123b7+changes"
  },
  "A02": {
   "question": "What was UBL's profit before tax in 2025?",
   "understood": "",
-  "answer": "**Direct Answer:**\nOn an unconsolidated basis, UBL's profit before tax was Rs. 288.3 billion for the year ended December 31, 2025 [F, S1]. \n\n* **Assessment:** The profit before tax showed robust growth compared to previous years [S1].\n* **Positive evidence:** Profit before taxation grew by +91.93% year on year in 2025, reaching Rs. 288.3 billion (up from Rs. 150.2 billion in 2024) [F]. Standalone PBT growth was recorded at 92% [S1].\n* **Concerns:** None noted regarding the PBT figure itself in the text.\n* **What is missing:** Consolidated profit before tax is not detailed in the provided figures, though consolidated profit after taxation for 2025 was reported at Rs. 130.0 billion [S1].",
+  "answer": "On an unconsolidated basis for the year ended December 31, 2025 (FY2025), UBL's profit before tax was Rs 288.3 billion [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -122,13 +38,13 @@
    "2025 13R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 39.6,
-  "code": "c9b0a08"
+  "seconds": 35.5,
+  "code": "16123b7+changes"
  },
  "A03": {
   "question": "What was UBL's total income in 2025?",
   "understood": "",
-  "answer": "On an unconsolidated basis, UBL's total income for the year ended December 31, 2025 (FY2025), was Rs 419.6 billion [F] (specifically reported as Rs 419,560,197 thousand) [S3].",
+  "answer": "UBL's unconsolidated total income for the year ended December 31, 2025, was Rs 419.6 billion [F] (specifically reported as Rs 419,560,197 thousand) [S3].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -143,13 +59,13 @@
    "2025 77L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 46.8,
-  "code": "c9b0a08"
+  "seconds": 34.5,
+  "code": "16123b7+changes"
  },
  "A04": {
   "question": "How much net interest income did UBL earn in 2025?",
   "understood": "",
-  "answer": "**Direct Answer**\nOn an unconsolidated basis for the year ended December 31, 2025, UBL earned a net mark-up / interest income of Rs 361.6 billion (or Rs 361,561,460 thousand) [F, S3]. \n\n**Key Details**\n* **Amount:** Rs 361.6 billion [F] / Rs 361,561,460 thousand [S3] (unconsolidated, FY2025).\n* **Growth:** This represented a year-on-year increase of +108.50% compared to FY2024 [F].",
+  "answer": "UBL earned Rs 361.6 billion in net mark-up / interest income [F].\n\n* **Basis and Period:** Unconsolidated basis, for the year ended December 31, 2025 (FY2025) [F, S3].\n* **Exact Figure:** Rs 361,561,460 thousand [S3] (reported as Rs 361.6 billion [F]).",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -164,13 +80,13 @@
    "2025 32R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 47.2,
-  "code": "c9b0a08+changes"
+  "seconds": 34.8,
+  "code": "16123b7+changes"
  },
  "A05": {
   "question": "What was UBL's non mark-up income in 2025?",
   "understood": "",
-  "answer": "UBL's unconsolidated total non mark-up / interest income for the year ended December 31, 2025 (FY2025) was Rs 58.0 billion (specifically Rs 57,998,737 thousand) [F, S1, S2].",
+  "answer": "**Direct Answer:**\nUBL's unconsolidated total non mark-up / interest income in 2025 was Rs 58.0 billion [F] (specifically, Rs 57,998,737 thousand) [S2]. \n\n**Details:**\n* **Core Revenues:** Fee and commission income contributed Rs 28.0 billion [F] (or Rs 27,992,570 thousand) [S2], reflecting an overall growth of 48% [S1] (+48.03% year on year) [F].\n* **Other Components:** Additional contributors included foreign exchange income of Rs 17,188,012 thousand, net gain on securities of Rs 9,879,011 thousand, dividend income of Rs 2,421,067 thousand, and other income of Rs 1,042,039 thousand, offset by a loss from derivatives of Rs 523,962 thousand [S2].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -185,13 +101,13 @@
    "2025 77L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 51.9,
-  "code": "c9b0a08"
+  "seconds": 38.1,
+  "code": "16123b7+changes"
  },
  "A06": {
   "question": "How much did UBL earn from fees and commission in 2025?",
   "understood": "",
-  "answer": "UBL earned Rs 28.0 billion from fee and commission income on an unconsolidated basis for FY2025 [F].\n\n* **Growth:** Fee and commission income grew by +48.03% year on year in FY2025 [F]. \n* **Key Components:** Unconsolidated components for FY2025 included card-related fees of Rs 6,309,370 thousand, commission on trade of Rs 3,571,725 thousand, and commission on remittances including home remittances of Rs 3,521,706 thousand [S3, S5].",
+  "answer": "**Direct Answer:** \nUBL earned Rs 28.0 billion from fee and commission income in 2025 [F].\n\n* **Basis and Period:** Unconsolidated basis, for the year ended December 31, 2025.\n* **Growth:** This represented an overall growth of 48.03% year on year (or 48% as stated in the text) compared to Rs 18.9 billion in 2024 [F, S1]. \n* **Key Drivers:** Growth was led by debit and credit card fees increasing by 65% to Rs 6.3 billion, and trade and guarantee income increasing by 24% to Rs 5.6 billion [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -206,18 +122,29 @@
    "2025 68R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 37.9,
-  "code": "c9b0a08+changes"
+  "seconds": 58.0,
+  "code": "16123b7+changes"
  },
  "A07": {
   "question": "What were UBL's operating expenses in 2025?",
   "understood": "",
-  "answer": "UBL's operating expenses in 2025 were Rs 130.2 billion [F]. \n\nOn an unconsolidated basis for the year ended December 31, 2025, United Bank Limited's operating expenses stood at Rs 130.2 billion [F, S1], recording a 37% increase over 2024 [S1].",
+  "answer": "Rs. 130.2 billion [F]. \n\nOn an unconsolidated basis for the year ended December 31, 2025 (FY2025), United Bank Limited's operating expenses stood at Rs. 130.2 billion [F]. This represented an increase of +37.35% year on year [F] (noted as a 37% increase over 2024 [S1]). This growth was mainly driven by staff costs increasing by 32% to Rs. 49.7 billion, property-related expenses increasing by 36% to Rs. 16.2 billion, and IT expenses standing at Rs. 12.0 billion with an increase of 36% [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
    "invalid_citations": [],
-   "warnings": []
+   "warnings": [
+    {
+     "kind": "period",
+     "text": "+37.35% is Operating expenses growth, year on year for FY2025, not FY2024",
+     "sentence": "This represented an increase of +37.35% year on year [F] (noted as a 37% increase over 2024 [S1])."
+    },
+    {
+     "kind": "period",
+     "text": "37% is Operating expenses growth, year on year for FY2025, not FY2024",
+     "sentence": "This represented an increase of +37.35% year on year [F] (noted as a 37% increase over 2024 [S1])."
+    }
+   ]
   },
   "passages": [
    "2025 13R",
@@ -227,13 +154,13 @@
    "2025 45R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 43.8,
-  "code": "c9b0a08"
+  "seconds": 59.8,
+  "code": "16123b7+changes"
  },
  "A08": {
   "question": "How much tax did UBL charge against its 2025 profit?",
   "understood": "",
-  "answer": "On an unconsolidated basis, UBL charged **Rs 160.3 billion** (or Rs 160,261,222 thousand) in taxation against its profit for the full year 2025 (FY2025) [F, S3]. \n\n**Breakdown of the FY2025 unconsolidated tax charge:**\n* Tax on income @ 43%: Rs 123,956,130 thousand [S3]\n* Super tax @ 10%: Rs 28,827,007 thousand [S3]\n* Prior year charge: Rs 6,747,701 thousand [S3]\n* Tax effect of permanent differences: Rs 54,442 thousand [S3]\n* Others: Rs 675,942 thousand [S3]\n* **Total tax charge:** Rs 160,261,222 thousand [S3] (reported as Rs 160.3 billion [F])",
+  "answer": "On an unconsolidated basis, UBL charged Rs 160.3 billion (Rs 160,261,222 thousand) in taxation for the year ended December 31, 2025 [F, S3]. \n\nThis unconsolidated tax charge for 2025 consists of:\n* Tax on income: Rs 123,956,130 thousand [S3]\n* Super tax: Rs 28,827,007 thousand [S3]\n* Prior year charge: Rs 6,747,701 thousand [S3]\n* Tax effect of permanent differences: Rs 54,442 thousand [S3]\n* Others: Rs 675,942 thousand [S3]",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -248,13 +175,13 @@
    "2025 32R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 30.8,
-  "code": "c9b0a08"
+  "seconds": 71.6,
+  "code": "16123b7+changes"
  },
  "A09": {
   "question": "What was UBL's earnings per share in 2025?",
   "understood": "",
-  "answer": "On an unconsolidated basis, UBL's basic and diluted earnings per share for the year ended December 31, 2025, was Rs. 51.33 [F, S1, S4, S5]. \n\nOn a consolidated basis, UBL reported an earnings per share of Rs. 52.13 for the year ended December 31, 2025 [S1].",
+  "answer": "**Direct Answer:** \nOn an unconsolidated basis, UBL's earnings per share (EPS) was Rs. 51.33 for the year ended December 31, 2025 [F, S1, S4, S5]. On a consolidated basis, UBL reported an EPS of Rs. 52.13 for the year ended December 31, 2025 [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -269,13 +196,13 @@
    "2025 44L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.9,
-  "code": "c9b0a08"
+  "seconds": 96.6,
+  "code": "16123b7+changes"
  },
  "A10": {
   "question": "What were UBL's total assets at the end of 2025?",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's total assets at the end of 2025 were Rs 12,620.2 billion [F] (or Rs 12,620,193,445 thousand [S3]). \n\n* **Basis and Period:** Unconsolidated basis, for the year ended December 31, 2025 [S3].",
+  "answer": "**Direct Answer:**\nUBL's total assets at the end of 2025 were Rs 12,620.2 billion [F] (or Rs 12,620,193,445 thousand [S3]), on an unconsolidated basis for the year ended December 31, 2025.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -290,13 +217,13 @@
    "2025 62L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 40.7,
-  "code": "c9b0a08"
+  "seconds": 63.9,
+  "code": "16123b7+changes"
  },
  "A11": {
   "question": "What were UBL's total deposits at December 2025?",
   "understood": "",
-  "answer": "**Direct Answer:** \nFor the unconsolidated period ended December 31, 2025, UBL's total deposits and other accounts were Rs 5,168.4 billion [F] (specifically Rs 5,168,424,418 thousand) [S3]. \n\n**Additional Details:**\n* **Customer Deposits:** Totaled Rs 4,564,248,561 thousand (comprising current, savings, term, and other accounts in local and foreign currencies) [S3].\n* **Financial Institutions:** Totaled Rs 604,175,857 thousand [S3].",
+  "answer": "**Direct Answer:**\nUBL's total deposits and other accounts at December 2025 were Rs 5,168.4 billion [F] (or Rs 5,168,424,418 thousand [S3]).\n\n* Basis: Unconsolidated [Basis]\n* Period: As at December 31, 2025 [S3]",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -311,13 +238,13 @@
    "2025 64R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 31.2,
-  "code": "c9b0a08"
+  "seconds": 54.9,
+  "code": "16123b7+changes"
  },
  "A12": {
   "question": "What were UBL's net advances at the end of 2025?",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's net advances at the end of 2025 were Rs 1,369.4 billion [F]. \n\n* **Basis and Period:** Unconsolidated, as of December 31, 2025 [F, S1].",
+  "answer": "UBL's net advances at the end of 2025 were Rs 1,369.4 billion on an unconsolidated basis [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -332,13 +259,13 @@
    "2025 32L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 67.1,
-  "code": "c9b0a08"
+  "seconds": 62.7,
+  "code": "16123b7+changes"
  },
  "A13": {
   "question": "How large was UBL's investment portfolio at the end of 2025?",
   "understood": "",
-  "answer": "**Direct Answer:**\nAt the end of 2025, UBL's total unconsolidated investments carrying value was Rs. 9,951,054,650 thousand (or total debt investment carrying value of Rs. 9,924,357,751 thousand) [S3].\n\n* **Total Investments Carrying Value (2025):** Rs. 9,951,054,650 thousand (unconsolidated, Dec-2025) [S3].\n* **Total Debt Investment Carrying Value (2025):** Rs. 9,924,357,751 thousand (unconsolidated, Dec-2025) [S3].",
+  "answer": "### Direct Answer\nUBL's total investments (carrying value) stood at Rs. 9,951,054,650 thousand (unconsolidated) as of December 31, 2025 [S3].\n\n### Details\n* **Total Investments Carrying Value:** Rs. 9,951,054,650 thousand as of December 31, 2025, compared to Rs. 5,886,894,503 thousand as of December 31, 2024 [S3]. \n* **Total Debt Investment Carrying Value:** Rs. 9,924,357,751 thousand in 2025, up from Rs. 5,861,543,952 thousand in 2024 [S3].\n* **Basis and Period:** Unconsolidated figures for the year ended December 31, 2025 [S3].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -353,13 +280,13 @@
    "2025 31R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 44.5,
-  "code": "c9b0a08"
+  "seconds": 53.6,
+  "code": "16123b7+changes"
  },
  "A14": {
   "question": "What were UBL's total capital adequacy ratio and CET1 ratio at the end of 2025?",
   "understood": "",
-  "answer": "For the year ended December 31, 2025, on an unconsolidated basis, UBL's total capital adequacy ratio was 21.00% [F] and its CET1 ratio was 15.89% [F]. These figures are also reported in the unconsolidated financial statements for the year ended December 31, 2025 [S1].",
+  "answer": "Based on the unconsolidated financial statements for the year ended December 31, 2025, UBL's total capital adequacy ratio was 21.00% [F, S1] and its Common Equity Tier 1 (CET1) ratio was 15.89% [F, S1]. \n\n* **Total Capital Adequacy Ratio:** Stood at 21.00% for Dec-2025, compared to 20.31% for Dec-2024 [F, S1].\n* **CET1 Ratio:** Stood at 15.89% for Dec-2025, compared to 14.63% for Dec-2024 [F, S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -374,13 +301,13 @@
    "2025 80L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.9,
-  "code": "c9b0a08"
+  "seconds": 50.0,
+  "code": "16123b7+changes"
  },
  "B01": {
   "question": "What was UBL's net profit in 2022?",
   "understood": "",
-  "answer": "UBL's unconsolidated net profit (profit after taxation) for the year ended December 31, 2022, was Rs 32.1 billion [F, S2].",
+  "answer": "UBL's unconsolidated profit after taxation (net profit) for the year ended December 31, 2022 (FY2022), was Rs. 32.1 billion [F, S2].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -395,13 +322,13 @@
    "2022 92R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 33.3,
-  "code": "c9b0a08"
+  "seconds": 43.3,
+  "code": "16123b7+changes"
  },
  "B02": {
   "question": "What was UBL's profit before tax in 2023?",
   "understood": "",
-  "answer": "UBL's unconsolidated profit before tax for the year ended December 31, 2023, was Rs 108.1 billion [F, S1].",
+  "answer": "UBL's profit before taxation on an unconsolidated basis for the year ended December 31, 2023, was Rs 108.1 billion [F, S1]. \n\nAlternatively, the unconsolidated financial summary shows the exact amount as Rs 108,118 million for the same period [S3].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -416,13 +343,13 @@
    "2023 28R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.0,
-  "code": "c9b0a08"
+  "seconds": 37.8,
+  "code": "16123b7+changes"
  },
  "B03": {
   "question": "What was UBL's total income in 2024?",
   "understood": "",
-  "answer": "On an unconsolidated basis, UBL's total income for the year ended December 31, 2024 (FY2024) was Rs 260.9 billion [F].",
+  "answer": "**Direct Answer:**\nUBL's total income on an unconsolidated basis for 2024 was Rs 260.9 billion [F].\n\n* **Total Income:** Rs 260.9 billion for FY2024 [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -437,13 +364,13 @@
    "2024 90L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 39.2,
-  "code": "c9b0a08"
+  "seconds": 36.8,
+  "code": "16123b7+changes"
  },
  "B04": {
   "question": "What were UBL's deposits at the end of 2023?",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's deposits and other accounts at the end of December 2023 were Rs 2,350.5 billion [F]. \n\n*(Note: This figure is unconsolidated for the period ending Dec-2023 [FIGURES table, BASIS]).*",
+  "answer": "**Direct Answer:**\nUBL's deposits and other accounts at the end of 2023 were Rs 2,350.5 billion [F].\n\n**Details:**\n* **Basis and Period:** Unconsolidated, for the period ending December 31, 2023 [F].\n* **Additional Breakdown:** Total customer and financial institution deposits in local and foreign currencies amounted to Rs 378,100,209 thousand (unconsolidated basis) as detailed in the notes for the year ended December 31, 2023 [S3].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -458,13 +385,13 @@
    "2023 89L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 50.3,
-  "code": "c9b0a08"
+  "seconds": 40.3,
+  "code": "16123b7+changes"
  },
  "B05": {
   "question": "How much had UBL borrowed at the end of 2024?",
   "understood": "",
-  "answer": "**Answer:** \nUBL had borrowed Rs 4,855.4 billion at the end of December 2024 on an unconsolidated basis [F].",
+  "answer": "**Direct Answer:** \nAt the end of 2024, UBL had borrowed Rs 4,855.4 billion (unconsolidated) [F].\n\n**Details:**\n* **Figure:** Rs 4,855.4 billion [F] (or Rs 4,855,373,516 thousand in segment details [S1])\n* **Basis & Period:** Unconsolidated basis for the period ending December 31, 2024 [F, S1].\n* **Share of Assets:** Borrowings accounted for 60.22% of total assets at Dec-2024 [F].\n* **Growth:** This represented a year-on-year growth of +72.45% compared to Dec-2023 [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -479,13 +406,13 @@
    "2024 66R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 42.8,
-  "code": "c9b0a08"
+  "seconds": 42.4,
+  "code": "16123b7+changes"
  },
  "B06": {
   "question": "What was UBL's EPS in 2024?",
   "understood": "",
-  "answer": "**Direct Answer:**\nFor the year ended December 31, 2024, UBL's unconsolidated (standalone) Earnings per Share (EPS) was Rs. 65.78 (subsequently restated as Rs. 32.89) [F, S1], and its consolidated EPS was Rs. 61.39 [S1].",
+  "answer": "**Direct Answer:**\nUBL's unconsolidated Earnings Per Share (EPS) for 2024 was Rs. 65.78 [F], and its consolidated EPS was Rs. 61.39 [S1].\n\n* **Unconsolidated EPS:** Rs. 65.78 for the year ended December 31, 2024, compared to Rs. 43.44 for 2023 [F, S1].\n* **Consolidated EPS:** Rs. 61.39 for the year ended December 31, 2024, compared to Rs. 45.05 for 2023 [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -500,13 +427,13 @@
    "2024 19R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 69.9,
-  "code": "c9b0a08"
+  "seconds": 37.8,
+  "code": "16123b7+changes"
  },
  "B07": {
   "question": "What was UBL's capital adequacy ratio in December 2022?",
   "understood": "",
-  "answer": "UBL's unconsolidated total capital adequacy ratio in December 2022 was 19.17% [F], [S2]. \n\n* **Period and Basis:** For the year ended December 31, 2022, on an unconsolidated basis, the Total Eligible Capital (Tier 1 + Tier 2) was Rs. 191,694,846 thousand against Total Risk Weighted Assets of Rs. 999,745,099 thousand, resulting in a Total Capital Adequacy Ratio of 19.17% [S2].",
+  "answer": "**Direct Answer:**\nUBL's unconsolidated total capital adequacy ratio was 19.17% in December 2022 [F, S2].\n\n**Details:**\n* **Unconsolidated Basis:** The figure is reported on an unconsolidated basis for the period ended December 31, 2022 [S2]. \n* **Additional Ratios:** For the same period, the unconsolidated Common Equity Tier 1 (CET1) ratio was 13.43% and the Tier 1 capital adequacy ratio was 14.41% [F, S2].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -521,13 +448,13 @@
    "2023 70R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 31.7,
-  "code": "c9b0a08"
+  "seconds": 39.2,
+  "code": "16123b7+changes"
  },
  "B08": {
   "question": "What was UBL's liquidity coverage ratio at the end of 2024?",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's liquidity coverage ratio at the end of 2024 was 250.87% [F].\n\n* **Basis and Period:** Unconsolidated, for the year ended December 31, 2024 [S1, S2].\n* **Supporting Data:** Total High Quality Liquid Assets were 1,809,400,194 (Rupees in '000) and Total Net Cash Outflow were 721,237,268 (Rupees in '000), resulting in a Liquidity Coverage Ratio of 250.87% [S1, S2].",
+  "answer": "UBL's unconsolidated liquidity coverage ratio at the end of 2024 was 250.87% [F, S1, S2].\n\nAdditional details for the period ended December 31, 2024 (unconsolidated) [S1, S2]:\n- Total High Quality Liquid Assets: 1,809,400,194 (Rupees in '000) [S1, S2]\n- Total Net Cash Outflow: 721,237,268 (Rupees in '000) [S1, S2]",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -542,24 +469,18 @@
    "2024 78R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.6,
-  "code": "c9b0a08"
+  "seconds": 37.0,
+  "code": "16123b7+changes"
  },
  "B09": {
   "question": "How much were UBL's non-performing loans at the end of 2023?",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's non-performing loans were Rs 105.5 billion at the end of 2023 [F].\n\n**Details:**\n* **Basis and Period:** Unconsolidated, for the year ended December 31, 2023 [F, S1].\n* **Exact Figure:** Rs 105.5 billion [F] (or Rs 105,540,520 thousand [S1]). \n* **Context:** This represented a year-on-year growth of +13.07% compared to Dec-2022, resulting in an NPL ratio of 14.72% [F].",
+  "answer": "**Direct Answer:**\nUBL's non-performing loans were Rs 105.5 billion at the end of 2023 [F]. \n\n**Details:**\n* **Basis and Period:** Unconsolidated, for the period ending December 31, 2023 [F, S1].\n* **Gross Advances Breakdown:** Out of total gross advances of Rs 717.1 billion, performing advances were Rs 611.5 billion and non-performing advances were Rs 105.5 billion [F, S1].\n* **Provisioning:** Specific provisions against non-performing advances stood at Rs 92,332,287 thousand (or Rs 92.3 billion) in 2023 [F, S1, S5].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
    "invalid_citations": [],
-   "warnings": [
-    {
-     "kind": "period",
-     "text": "14.72% is NPL ratio for Dec-2023, not Dec-2022",
-     "sentence": "* **Context:** This represented a year-on-year growth of +13.07% compared to Dec-2022, resulting in an NPL ratio of 14.72% [F]."
-    }
-   ]
+   "warnings": []
   },
   "passages": [
    "2023 50R",
@@ -569,13 +490,13 @@
    "2024 54L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 39.8,
-  "code": "c9b0a08"
+  "seconds": 38.6,
+  "code": "16123b7+changes"
  },
  "B10": {
   "question": "What was UBL's operating cash flow in 2022?",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's unconsolidated net operating cash flow in FY2022 was Rs -110.6 billion [F] (or Rs -110,598 million [S1]). \n\n**Details:**\n* **Period:** Financial year ended December 31, 2022 (FY2022) [F, S1].\n* **Basis:** Unconsolidated (Standalone) [F, S1].\n* **Year-on-Year Growth:** -131.33% compared to FY2021 [F].",
+  "answer": "**Direct Answer:**\nUBL's unconsolidated net operating cash flow in FY2022 was Rs -110.6 billion [F] (or Rs -110,598 million [S1]). \n\n**Details:**\n* Unconsolidated basis for the year ended December 31, 2022 [S1, S2].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -590,13 +511,13 @@
    "2023 27L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 43.1,
-  "code": "c9b0a08"
+  "seconds": 38.2,
+  "code": "16123b7+changes"
  },
  "B11": {
   "question": "What were UBL's operating expenses in 2022?",
   "understood": "",
-  "answer": "**Direct Answer:** \nOn an unconsolidated basis, UBL's operating expenses for the year ended December 31, 2022 (FY2022), were Rs 52.3 billion [F, S1]. \n\n* **Operating Expenses:** Rs 52.3 billion for FY2022 [F], representing a 22% increase year on year [S1], driven by higher inflation, PKR depreciation, and increased overheads [S1].",
+  "answer": "UBL's unconsolidated operating expenses for the year ended December 31, 2022, stood at Rs. 52.3 billion [F, S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -611,13 +532,13 @@
    "2022 63R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 40.6,
-  "code": "c9b0a08"
+  "seconds": 40.5,
+  "code": "16123b7+changes"
  },
  "B12": {
   "question": "What was UBL's profit after tax in 2021?",
   "understood": "",
-  "answer": "**Answer:**\nUBL's profit after tax in 2021 was Rs 30.9 billion on an unconsolidated basis [F]. \n\nOn a standalone basis, Profit After Tax (PAT) was recorded at Rs. 30.9 billion for 2021 [S1]. On a consolidated basis, PAT for 2021 was Rs. 30.6 billion [S1]. In the unconsolidated statement of comprehensive income, profit after taxation for the year ended December 31, 2021, was Rs. 30,882,123 thousand (equivalent to Rs. 30.9 billion) [F, S5].",
+  "answer": "UBL's profit after tax in 2021 was Rs 30.9 billion [F]. \n\n* **Basis and Period:** On an unconsolidated (standalone) basis for the year ended December 31, 2021 (FY2021), the profit after taxation was recorded at Rs 30.9 billion [F], or exactly Rs 30,882,123 thousand [S5].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -632,13 +553,13 @@
    "2022 43L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.0,
-  "code": "c9b0a08"
+  "seconds": 36.0,
+  "code": "16123b7+changes"
  },
  "B13": {
   "question": "How much was UBL's credit loss allowance charge in 2024?",
   "understood": "",
-  "answer": "**Direct Answer:** \nUBL's unconsolidated credit loss allowance charge for FY2024 was Rs 12.8 billion [F] (specifically Rs 12,751,775 thousand as reported in the notes) [S1].\n\n* **Period and Basis:** Unconsolidated basis, for the year ended December 31, 2024 [F, S1].\n* **Citation:** FIGURES table [F] and Note 34 of the Annual Dec-2024 report [S1].",
+  "answer": "UBL's unconsolidated credit loss allowance charge for the year ended December 31, 2024, was Rs 12.8 billion [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -653,13 +574,13 @@
    "2024 75R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 37.4,
-  "code": "c9b0a08"
+  "seconds": 42.3,
+  "code": "16123b7+changes"
  },
  "B14": {
   "question": "What were UBL's total assets at the end of 2022?",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's total assets at the end of December 2022 were Rs 2,758.8 billion [F] (or Rs 2,758,753,109 thousand on an unconsolidated basis [S5]).\n\n* **Assessment:** Total assets grew by +5.37% year-on-year [F] compared to the end of December 2021 (when total assets were Rs 2,618.2 billion [F]).",
+  "answer": "Based on the unconsolidated financial data for the period ended December 31, 2022, UBL's total assets (net of provisions) were Rs 2,758.8 billion [F] (specifically Rs 2,758,753,109 thousand) [S5].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -674,13 +595,13 @@
    "2022 77L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 68.0,
-  "code": "c9b0a08"
+  "seconds": 40.2,
+  "code": "16123b7+changes"
  },
  "C01": {
   "question": "What was UBL's consolidated profit after tax in 2025?",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's consolidated profit after tax in FY2025 was Rs 130.0 billion [F] (or exact consolidated profit after taxation from continuing operations of Rs 130,020,374 thousand [S2]).\n\n**Details:**\n* **Period & Basis:** Consolidated basis for the year ended December 31, 2025 [S2].\n* **Comparison:** Compared to Rs 75.8 billion in FY2024 (which included discontinued operations; continuing operations PAT was Rs 74.8 billion) [F, S2].",
+  "answer": "**Direct Answer:** \nUBL's consolidated profit after tax in 2025 was Rs 130.0 billion (specifically Rs 130,020,374 thousand) [F, S2].\n\n**Details:**\n* **Basis and Period:** Consolidated, for the year ended December 31, 2025 [S2].\n* **Comparison:** Compared to Rs 75.8 billion (Rs 75,777,444 thousand) in 2024 [F, S2].",
   "basis": "consolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -695,13 +616,13 @@
    "2025 127R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 49.1,
-  "code": "c9b0a08"
+  "seconds": 42.0,
+  "code": "16123b7+changes"
  },
  "C02": {
   "question": "What were the UBL group's consolidated total assets at the end of 2025?",
   "understood": "",
-  "answer": "**Direct Answer:**\nAt the end of 2025, the UBL group's consolidated total assets were Rs 12,628.5 billion [F].\n\n**Additional Context:**\n* **Basis and Period:** Consolidated, for the year ended December 31, 2025 [F].\n* **Growth:** This represented a total assets growth of +56.50% year on year compared to December 2024 [F].",
+  "answer": "**Direct Answer:** \nThe UBL group's consolidated total assets at the end of December 2025 were Rs 12,628.5 billion [F].",
   "basis": "consolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -716,13 +637,13 @@
    "2025 114R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.1,
-  "code": "c9b0a08"
+  "seconds": 39.7,
+  "code": "16123b7+changes"
  },
  "C03": {
   "question": "What was UBL's consolidated earnings per share in 2025?",
   "understood": "",
-  "answer": "**Direct Answer:** \nUBL's consolidated earnings per share (EPS) was Rs. 52.13 in 2025 [F, S1, S3, S5].\n\n**Details:**\n* **Period:** For the year ended December 31, 2025 [S1, S3].\n* **Basis:** Consolidated [F, S1, S3, S5].\n* **Comparison:** Restated consolidated EPS for 2024 was Rs. 30.70 [F, S1, S3].",
+  "answer": "UBL's consolidated earnings per share was Rs. 52.13 for the year ended December 31, 2025 [F, S1, S3, S5].",
   "basis": "consolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -737,13 +658,13 @@
    "2025 129L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 43.8,
-  "code": "c9b0a08"
+  "seconds": 41.5,
+  "code": "16123b7+changes"
  },
  "C04": {
   "question": "What was UBL's consolidated capital adequacy ratio in 2025?",
   "understood": "",
-  "answer": "UBL's consolidated total capital adequacy ratio for the year ended December 31, 2025, was 20.97% [F, S1]. \n\n* **Direct Answer:** 20.97% [F, S1] for the consolidated period ended December 31, 2025 [S1].",
+  "answer": "UBL's consolidated total capital adequacy ratio for the year ended December 31, 2025, was 20.97% [F]. This figure is also reported in the notes to the consolidated financial statements for the year ended December 31, 2025 [S1].",
   "basis": "consolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -758,13 +679,13 @@
    "2025 31R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 52.2,
-  "code": "c9b0a08"
+  "seconds": 38.4,
+  "code": "16123b7+changes"
  },
  "C05": {
   "question": "What was the UBL group's consolidated total income in 2025?",
   "understood": "",
-  "answer": "The UBL group's consolidated total income for FY2025 was Rs 424.3 billion [F].",
+  "answer": "**Direct Answer:** \nThe UBL group's consolidated total income in FY2025 was Rs 424.3 billion [F].\n\n* **Period:** FY2025 [F]\n* **Basis:** Consolidated [F]",
   "basis": "consolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -779,13 +700,13 @@
    "2025 98L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 53.6,
-  "code": "c9b0a08"
+  "seconds": 37.3,
+  "code": "16123b7+changes"
  },
  "C06": {
   "question": "What was the group's consolidated profit after tax in 2023?",
   "understood": "",
-  "answer": "**Direct Answer:** \nThe group's consolidated profit after tax for FY2023 was Rs 56.5 billion [F] (specifically Rs 56,470,921 thousand) [S5].\n\n**Details:**\n* **Basis and Period:** Consolidated, for the year ended December 31, 2023 [S5]. \n* **Comparison:** This compares to Rs 32.1 billion [F] (specifically Rs 32,081,698 thousand) [S3] for FY2022.",
+  "answer": "The group's consolidated profit after tax for FY2023 was Rs 56.5 billion [F] (specifically Rs 56,470,921 thousand) [S3]. \n\n* **Basis and Period:** Consolidated figures for the year ended December 31, 2023 [S3].\n* **Comparison:** Compared to Rs 32.1 billion [F] (specifically Rs 32,081,698 thousand) for FY2022 [S3].",
   "basis": "consolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -800,13 +721,34 @@
    "2023 93R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 39.8,
-  "code": "c9b0a08"
+  "seconds": 40.3,
+  "code": "16123b7+changes"
+ },
+ "C07": {
+  "question": "What was UBL's consolidated operating cash flow in 2025?",
+  "understood": "",
+  "answer": "**Direct Answer**\nUBL's consolidated net cash flow generated from operating activities for the year ended December 31, 2025, was Rs 4,276,274,059 thousand (or Rs 4,276.3 billion) [S5].\n\n**Details**\n* **Operating Cash Flow:** Rs 4,276,274,059 thousand (consolidated, for the year ended December 31, 2025) [S5].\n* **Comparison:** In the prior year (ended December 31, 2024), consolidated net cash flow generated from operating activities was Rs 1,555,975,701 thousand [S5].",
+  "basis": "consolidated",
+  "checks": {
+   "unsupported_numbers": [],
+   "invalid_citations": [],
+   "warnings": []
+  },
+  "passages": [
+   "2025 101R",
+   "2025 101R",
+   "2025 123R",
+   "2025 101R",
+   "2025 101R"
+  ],
+  "written_by": "gemini-3.5-flash-lite",
+  "seconds": 52.2,
+  "code": "16123b7+changes"
  },
  "C08": {
   "question": "What were the group's consolidated deposits at the end of 2024?",
   "understood": "",
-  "answer": "At the end of December 2024, the group's consolidated deposits and other accounts were Rs 2,639.9 billion [F] (or Rs 2,639,875,985 thousand) [S1, S2].",
+  "answer": "The group's consolidated deposits and other accounts at the end of December 2024 were Rs 2,639.9 billion [F] (specifically Rs 2,639,875,985 thousand) [S1], [S2].",
   "basis": "consolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -821,13 +763,13 @@
    "2024 104L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 81.9,
-  "code": "c9b0a08"
+  "seconds": 54.4,
+  "code": "16123b7+changes"
  },
  "D01": {
   "question": "By what percentage did UBL's profit after tax grow in 2025?",
   "understood": "",
-  "answer": "**Direct Answer**\nUBL's unconsolidated profit after tax grew by +58.96% in FY2025 [F].\n\n* **Growth Rate:** On an unconsolidated basis for the period FY2025, the year-on-year profit after taxation growth was +58.96% [F] (also reported as 59.0% [S2]). \n* **Earnings Context:** Unconsolidated profit after taxation reached Rs 128.0 billion for FY2025, up from Rs 80.5 billion for FY2024 [F].",
+  "answer": "Profit after tax grew by +58.96% in FY2025 [F].\n\n### Direct Answer\nOn an unconsolidated basis, UBL's profit after taxation grew by 58.96% year on year in FY2025 [F]. \n\n### Supporting Details\n* **Unconsolidated figure:** Profit after taxation for FY2025 stood at Rs 128.0 billion compared to Rs 80.5 billion for FY2024 [F], representing a growth of +58.96% [F].\n* **Consolidated comparison:** On a consolidated basis, profit after tax was reported at Rs 130.0 billion for 2025 compared to Rs 75.8 billion for 2024 [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -842,13 +784,13 @@
    "2025 32R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 41.4,
-  "code": "c9b0a08"
+  "seconds": 39.3,
+  "code": "16123b7+changes"
  },
  "D02": {
   "question": "How fast did UBL's total assets grow in 2025?",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's total assets grew by 56.52% in 2025 [F].\n\n**Details:**\n* **Basis and Period:** Unconsolidated basis for the period ending December 2025 [F].\n* **Figure:** Total assets reached Rs 12,620.2 billion as of Dec-2025, representing a year-on-year growth rate of +56.52% compared to Dec-2024 [F].",
+  "answer": "UBL's unconsolidated total assets grew by +56.52% year on year for the period ended December 2025 [F]. Total assets stood at Rs 12,620.2 billion as of Dec-2025, compared to Rs 8,063.1 billion as of Dec-2024 [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -863,13 +805,13 @@
    "2025 31L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 45.5,
-  "code": "c9b0a08"
+  "seconds": 38.7,
+  "code": "16123b7+changes"
  },
  "D03": {
   "question": "Calculate UBL's cost-to-income ratio for 2025.",
   "understood": "",
-  "answer": "UBL's unconsolidated cost-to-income ratio for FY2025 is 31.03% [F].",
+  "answer": "**Direct Answer**\nUBL's cost-to-income ratio for 2025 is 31.03% [F] (or 31.0% [S2], depending on rounding in the source tables). This is unconsolidated data for the year ended December 31, 2025 [S2].\n\n**Details**\n* **Operating Expenses:** Rs 130.2 billion in FY2025 [F], representing a growth of +37.35% year-on-year [F].\n* **Cost-to-Income Trend:** Improved from 36.52% in FY2023 and 36.33% in FY2024 to 31.03% in FY2025 [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -884,13 +826,13 @@
    "2025 32R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 32.6,
-  "code": "c9b0a08"
+  "seconds": 34.6,
+  "code": "16123b7+changes"
  },
  "D04": {
   "question": "What was UBL's effective tax rate in 2025?",
   "understood": "",
-  "answer": "UBL's effective tax rate in 2025 (unconsolidated) was 55.59% [F].",
+  "answer": "UBL's unconsolidated effective tax rate for FY2025 was 55.59% [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -905,13 +847,13 @@
    "2025 13R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.7,
-  "code": "c9b0a08"
+  "seconds": 47.6,
+  "code": "16123b7+changes"
  },
  "D05": {
   "question": "Calculate UBL's return on average assets for 2025.",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's return on average assets (unconsolidated) was 1.24% for FY2025 [F].\n\n**Details:**\n* **Assessment:** The return on average assets for FY2025 stands at 1.24% [F], showing an increase from 1.18% in FY2024 [F]. \n* **Basis:** Unconsolidated basis for the period ending December 31, 2025.\n* **Citation:** Figures and signals derived from the provided financial data tables [F].",
+  "answer": "UBL's unconsolidated return on average assets for FY2025 is 1.24% [F]. Alternatively, the unconsolidated return on assets reported in the financial ratios table for the period ended December 31, 2025, is 1.2% [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -926,13 +868,13 @@
    "2025 13R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 48.7,
-  "code": "c9b0a08"
+  "seconds": 46.3,
+  "code": "16123b7+changes"
  },
  "D06": {
   "question": "Calculate UBL's return on average equity for 2025, including the revaluation surplus.",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's return on average equity (including the revaluation surplus) for FY2025 is **31.41%** [F].\n\n* **Basis and Period:** Unconsolidated, for the year ended December 31, 2025 (FY2025) [F].\n* **Citation:** [F]",
+  "answer": "### Assessment\nThe return on equity (average, including revaluation surplus) for UBL is given for the unconsolidated basis.\n\n### Positive evidence\n- Return on equity (average, incl. revaluation surplus) for FY2025 is 31.41% [F].\n- This represents an increase from FY2024's figure of 28.32% [F], noted as a positive year-on-year signal [F].\n\n### Concerns\n- None noted from the provided evidence.\n\n### What is missing\n- No further details on the underlying components of the calculation are required as the final ratio is provided.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -947,13 +889,13 @@
    "2025 55R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.0,
-  "code": "c9b0a08"
+  "seconds": 51.8,
+  "code": "16123b7+changes"
  },
  "D07": {
   "question": "What was UBL's net advances-to-deposits ratio at the end of 2025?",
   "understood": "",
-  "answer": "**Direct Answer:** 26.49% [F] (reported as 26.5% in the financial ratios table [S1]).\n\nFor the unconsolidated basis for the period ending December 31, 2025, United Bank Limited's net advances-to-deposits ratio was 26.49% [F].",
+  "answer": "At the end of December 2025, UBL's unconsolidated net advances-to-deposits ratio was 26.49% [F] (also reported as 26.5% in the financial ratios table [S1]).",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -968,13 +910,13 @@
    "2025 80L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 38.5,
-  "code": "c9b0a08"
+  "seconds": 53.8,
+  "code": "16123b7+changes"
  },
  "D08": {
   "question": "What was UBL's NPL ratio at the end of 2025?",
   "understood": "",
-  "answer": "UBL's unconsolidated NPL ratio at the end of 2025 (December 31, 2025) was 7.50% [F] (reported as 7.5% in the unconsolidated financial ratios table [S2]).",
+  "answer": "**Direct Answer:** \nUBL's unconsolidated NPL ratio at the end of 2025 was 7.50% [F] (or 7.5% [S2]).\n\n**Details:**\n* **Assessment:** The NPL ratio remained stable [F].\n* **Positive evidence:** The NPL ratio was 7.50% at Dec-2025, compared to 7.41% at Dec-2024 [F]. Stage 3 coverage of NPLs increased from 93.02% to 95.18% [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -989,13 +931,13 @@
    "2025 80L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 39.6,
-  "code": "c9b0a08"
+  "seconds": 38.3,
+  "code": "16123b7+changes"
  },
  "D09": {
   "question": "What share of UBL's non-performing loans was covered by the Stage 3 allowance at the end of 2025?",
   "understood": "",
-  "answer": "**Direct Answer:**\nAt the end of 2025, the Stage 3 coverage of NPLs for United Bank Limited was 95.18% (unconsolidated) [F].\n\n* **Assessment:** The Stage 3 coverage ratio indicates a strong provisioning level against non-performing loans.\n* **Positive evidence:** The coverage ratio increased from 93.02% at the end of 2024 to 95.18% at the end of 2025 [F].\n* **Concerns:** Non-performing loans stood at Rs 112.0 billion at Dec-2025 [F].\n* **What is missing:** Further details on potential future recoveries of these specific impaired loans.",
+  "answer": "**Direct Answer:** \nThe Stage 3 coverage of NPLs for UBL at the end of 2025 was 95.18% (unconsolidated) [F].\n\n* **Period:** Dec-2025 (unconsolidated) [F]\n* **Figure:** 95.18% [F]",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1010,13 +952,13 @@
    "2025 82L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 41.3,
-  "code": "c9b0a08"
+  "seconds": 35.2,
+  "code": "16123b7+changes"
  },
  "D10": {
   "question": "By how many rupees did UBL's deposits increase during 2025?",
   "understood": "",
-  "answer": "UBL's deposits and other accounts increased by Rs 2,528.2 billion (an increase) during 2025 [F] (unconsolidated basis).",
+  "answer": "UBL's deposits increased by Rs 2,528.2 billion during 2025 [F].\n\n* **Basis and Period:** Unconsolidated, for the year ended December 31, 2025 [F, S3].\n* **Growth Context:** This increase represents a year-on-year growth of +95.76% [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1031,13 +973,13 @@
    "2025 78R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.0,
-  "code": "c9b0a08+changes"
+  "seconds": 40.2,
+  "code": "16123b7+changes"
  },
  "D11": {
   "question": "What was the growth in UBL's profit after tax in 2023?",
   "understood": "",
-  "answer": "**Direct Answer:** \nThe growth in UBL's unconsolidated profit after tax for the full year 2023 was +65.86% [F] (also reported as 65.9% in the financial ratios summary [S3]). \n\n* **Assessment:** Unconsolidated profit after tax increased to Rs. 53.2 billion in FY2023 from Rs. 32.1 billion in FY2022 [F, S1]. \n* **Positive evidence:** Strong net mark-up income growth (+38.44% [F], reaching Rs. 142.9 billion [F, S1]) driven by higher benchmark interest rates [S1].\n* **Concerns:** Operating expenses also grew by +22.99% [F] to Rs. 64.3 billion [F].\n* **What is missing:** Detailed breakdown of all subsidiary impacts in the unconsolidated figures.",
+  "answer": "On an unconsolidated basis, the growth in UBL's profit after tax in FY2023 was +65.86% [F]. \n\nOn a standalone basis, Profit After Tax (PAT) stood at Rs. 53.2 billion in 2023 compared to Rs. 32.1 billion for 2022 [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1052,18 +994,24 @@
    "2023 28R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 41.0,
-  "code": "c9b0a08"
+  "seconds": 37.9,
+  "code": "16123b7+changes"
  },
  "D12": {
   "question": "What percentage of UBL's total income in 2025 came from net interest income?",
   "understood": "",
-  "answer": "In FY2025, on an unconsolidated basis, net mark-up / interest income accounted for 86.18% of UBL's total income [F].",
+  "answer": "**Direct Answer:** \nIn 2025, 86.18% of UBL's total income came from net mark-up / interest income on an unconsolidated basis.\n\n**Details:**\n* **Figure:** Net mark-up / interest income share of total income for FY2025 was 86.18% [F].\n* **Basis:** Unconsolidated basis for the year ended December 31, 2025.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
    "invalid_citations": [],
-   "warnings": []
+   "warnings": [
+    {
+     "kind": "citation",
+     "text": "No source is given for 86.18%",
+     "sentence": "In 2025, 86.18% of UBL's total income came from net mark-up / interest income on an unconsolidated basis."
+    }
+   ]
   },
   "passages": [
    "2025 13R",
@@ -1073,13 +1021,13 @@
    "2025 13R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 39.2,
-  "code": "c9b0a08+changes"
+  "seconds": 41.7,
+  "code": "16123b7+changes"
  },
  "D13": {
   "question": "What was UBL's cost-to-income ratio in 2022?",
   "understood": "",
-  "answer": "**Direct Answer:** \nUBL’s unconsolidated cost-to-income ratio for FY2022 was 37.98% [F] (referred to as 38% in the Directors' Report [S1] and 38.0% in the financial ratios table [S3]).\n\n* **Assessment:** The cost-to-income ratio improved from 45% in 2021 to 38% in 2022 [S1].\n* **Positive evidence:** Gross revenues and net mark-up income increased significantly by 45% and 44% respectively [S1], outpacing the 22% increase in operating expenses [F, S1]. \n* **Concerns:** Operating expenses rose to Rs. 52.3 billion [F] due to higher inflation, a steep decline in the PKR, and higher network overheads [S1].\n* **What is missing:** Detailed granular breakdown of all individual non-recurring cost items beyond general overhead explanations.",
+  "answer": "Cost-to-income ratio was 37.98% on an unconsolidated basis for FY2022 [F]. \n\n**Assessment**\n- Assessment: UBL's cost-to-income ratio showed improvement in FY2022 [F, S1].\n\n**Positive evidence**\n- The cost-to-income ratio improved to 37.98% in FY2022 from 44.93% in FY2021 [F] (also reported as improving from 45% in 2021 to 38% in 2022 on an unconsolidated basis) [S1].\n\n**Concerns**\n- Operating expenses increased by 22.32% year on year to reach Rs 52.3 billion in FY2022 on an unconsolidated basis [F], driven by higher inflation, PKR depreciation, and overheads [S1].\n\n**What is missing**\n- The evidence does not provide the exact formula components or a detailed breakdown of all underlying drivers beyond general inflation and overhead increases for this specific ratio calculation.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1094,13 +1042,13 @@
    "2022 14L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 33.4,
-  "code": "c9b0a08"
+  "seconds": 40.9,
+  "code": "16123b7+changes"
  },
  "D14": {
   "question": "What share of UBL's 2025 operating expenses was staff compensation?",
   "understood": "",
-  "answer": "**Direct Answer:**\nStaff compensation represented 38.21% of UBL's 2025 operating expenses on an unconsolidated basis [F].\n\n**Details:**\n* **Assessment:** Staff compensation accounted for a significant portion of total operating costs in 2025 as the bank invested in growth and network customer service [S1].\n* **Positive evidence:** The cost-to-income ratio improved to 31.03% in FY2025 [F], indicating better overall efficiency despite higher expenses.\n* **Concerns:** Operating expenses grew by 37.35% in FY2025 [F], driven partly by a 31.70% increase in staff compensation [F].\n* **What is missing:** The evidence does not provide consolidated figures for staff compensation's share of operating expenses in 2025.",
+  "answer": "Staff compensation's share of operating expenses for United Bank Limited (UBL) on an unconsolidated basis for FY2025 was 38.21% [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1115,13 +1063,13 @@
    "2025 74R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 29.9,
-  "code": "c9b0a08+changes"
+  "seconds": 79.6,
+  "code": "16123b7+changes"
  },
  "E01": {
   "question": "Compare UBL's profit after tax in 2022, 2023, 2024 and 2025.",
   "understood": "",
-  "answer": "On an unconsolidated basis, UBL's profit after tax increased across all four years from FY2022 to FY2025.\n\n* **FY2022:** Profit after taxation was Rs 32.1 billion, representing a year-on-year growth of +3.82% [F].\n* **FY2023:** Profit after taxation increased to Rs 53.2 billion [F], [S3], with a year-on-year growth of +65.86% [F].\n* **FY2024:** Profit after taxation rose further to Rs 80.5 billion [F], [S1], showing a year-on-year growth of +51.42% [F].\n* **FY2025:** Profit after taxation reached Rs 128.0 billion [F], [S2], recording a year-on-year growth of +58.96% [F].",
+  "answer": "**Direct Answer:**\nOn an unconsolidated basis, UBL's profit after tax was Rs 32.1 billion in 2022 [F], Rs 53.2 billion in 2023 [F], Rs 80.5 billion in 2024 [F], and Rs 128.0 billion in 2025 [F]. \n\n**Breakdown by Year:**\n* **2022:** Unconsolidated profit after taxation was Rs 32.1 billion, representing a year-on-year growth of +3.82% [F]. On a consolidated basis, PAT was also Rs 32.1 billion [S3].\n* **2023:** Unconsolidated profit after taxation reached Rs 53.2 billion, with a year-on-year growth of +65.86% [F]. Consolidated PAT was reported at Rs 56.5 billion [S3].\n* **2024:** Unconsolidated profit after taxation stood at Rs 80.5 billion, reflecting a year-on-year growth of +51.42% [F]. Consolidated PAT was Rs 75.8 billion [S1].\n* **2025:** Unconsolidated profit after taxation grew to Rs 128.0 billion, up +58.96% year on year [F]. Consolidated PAT reached Rs 130.0 billion [S2].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1136,13 +1084,13 @@
    "2024 28R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 42.0,
-  "code": "c9b0a08"
+  "seconds": 42.2,
+  "code": "16123b7+changes"
  },
  "E02": {
   "question": "Compare UBL's deposits at the end of 2023 and 2025.",
   "understood": "",
-  "answer": "UBL's unconsolidated deposits and other accounts for the year ended December 31, 2023 were Rs 2,350.5 billion [F], compared to Rs 5,168.4 billion [F] for the year ended December 31, 2025.\n\n*   **December 2023 (Unconsolidated):** Total deposits reached Rs 2,350,540,823 thousand, consisting of Rs 1,919,343,169 thousand in local currency and Rs 431,197,654 thousand in foreign currencies [S3]. Year-on-year growth was recorded at +27.62% [F].\n*   **December 2025 (Unconsolidated):** Total deposits increased to Rs 5,168,424,418 thousand, consisting of Rs 3,930,949,783 thousand in local currency and Rs 1,237,474,635 thousand in foreign currencies [S2]. Year-on-year growth was recorded at +95.76% [F].",
+  "answer": "**Direct Answer**\nUBL's unconsolidated deposits and other accounts were Rs 2,350.5 billion at the end of December 2023, and increased to Rs 5,168.4 billion at the end of December 2025 [F].\n\n* **2,350.5 billion (Dec-2023):** Unconsolidated total deposits stood at Rs 2,350.5 billion, representing a year-on-year growth of +27.62% [F].\n* **5,168.4 billion (Dec-2025):** Unconsolidated total deposits reached Rs 5,168.4 billion, reflecting a year-on-year growth of +95.76% [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1157,13 +1105,13 @@
    "2025 13R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 41.6,
-  "code": "c9b0a08"
+  "seconds": 40.2,
+  "code": "16123b7+changes"
  },
  "E03": {
   "question": "In which year from 2022 to 2025 was UBL's capital adequacy ratio the highest?",
   "understood": "",
-  "answer": "UBL's total capital adequacy ratio was the highest in **2025**. \n\nOn an unconsolidated basis for the annual periods, the total capital adequacy ratios were:\n* Dec-2022: 19.17% [F]\n* Dec-2023: 16.62% [F]\n* Dec-2024: 20.31% [F]\n* Dec-2025: 21.00% [F]",
+  "answer": "UBL's total capital adequacy ratio was the highest in 2025.\n\nOn an unconsolidated basis, the total capital adequacy ratios for the years from 2022 to 2025 were:\n* Dec-2022: 19.17% [F]\n* Dec-2023: 16.62% [F]\n* Dec-2024: 20.31% [F]\n* Dec-2025: 21.00% [F]",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1178,18 +1126,24 @@
    "2023 70R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 38.0,
-  "code": "c9b0a08"
+  "seconds": 37.1,
+  "code": "16123b7+changes"
  },
  "E04": {
   "question": "How did UBL's liquidity coverage ratio change from 2022 to 2025?",
   "understood": "",
-  "answer": "**Assessment**\nUBL's unconsolidated Liquidity Coverage Ratio (LCR) decreased from 2022 to 2025 [F].\n\n**Positive evidence**\n- The unconsolidated LCR remained well above regulatory requirements across the period, recorded at 316.76% for Dec-2022 (restated) [F], 273.56% for Dec-2023 [F], 250.87% for Dec-2024 [F], and 218.87% for Dec-2025 [F].\n- Total High Quality Liquid Assets (HQLA) on an unconsolidated basis increased from PKR 1,014,739,744 thousand in Dec-2022 [S4] to PKR 2,737,102,361 thousand in Dec-2025 [S1].\n\n**Concerns**\n- The unconsolidated LCR showed a consistent downward trend, dropping from 316.76% in Dec-2022 to 218.87% in Dec-2025 [F], generating a negative year-on-year signal for 2025 [F].\n- Total net cash outflows on an unconsolidated basis increased significantly from PKR 320,346,155 thousand in Dec-2022 [S4] to PKR 1,250,537,173 thousand in Dec-2025 [S1].\n\n**What is missing**\n- Forward-looking forecasts or projections beyond the provided annual financial data.",
+  "answer": "On an unconsolidated basis, UBL's Liquidity Coverage Ratio (LCR) changed from 316.76% (restated from 320.60% originally reported) for the period ended December 31, 2022, to 218.87% for the period ended December 31, 2025 [F, S1, S2]. \n\n* **Dec-2022:** 316.76% (restated; Annual Dec-2022 showed 320.60%) [F]\n* **Dec-2023:** 273.56% [F]\n* **Dec-2024:** 250.87% [F]\n* **Dec-2025:** 218.87% [F] (with a negative year-on-year signal from 2024) [F]",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
    "invalid_citations": [],
-   "warnings": []
+   "warnings": [
+    {
+     "kind": "period",
+     "text": "218.87% is Liquidity coverage ratio for Dec-2025, not Dec-2022",
+     "sentence": "On an unconsolidated basis, UBL's Liquidity Coverage Ratio (LCR) changed from 316.76% (restated from 320.60% originally reported) for the period ended December 31, 2022, to 218.87% for the period ended December 31, 2025 [F, S1, S2]."
+    }
+   ]
   },
   "passages": [
    "2025 80L",
@@ -1199,13 +1153,13 @@
    "2025 85R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 32.9,
-  "code": "c9b0a08"
+  "seconds": 26.9,
+  "code": "16123b7+changes"
  },
  "E05": {
   "question": "Show UBL's non-performing loans at the end of each year from 2022 to 2025.",
   "understood": "",
-  "answer": "UBL's unconsolidated non-performing loans at the end of each year are as follows:\n\n* Dec-2022: Rs 93.3 billion [F]\n* Dec-2023: Rs 105.5 billion [F]\n* Dec-2024: Rs 116.0 billion [F]\n* Dec-2025: Rs 112.0 billion [F]",
+  "answer": "**Unconsolidated Non-Performing Loans (Dec-2022 to Dec-2025)**\n\n* **Dec-2022:** Rs 93.3 billion [F]\n* **Dec-2023:** Rs 105.5 billion [F]\n* **Dec-2024:** Rs 116.0 billion [F]\n* **Dec-2025:** Rs 112.0 billion [F]\n\nAll figures are unconsolidated.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1220,13 +1174,13 @@
    "2022 55R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 32.0,
-  "code": "c9b0a08"
+  "seconds": 37.5,
+  "code": "16123b7+changes"
  },
  "E06": {
   "question": "Compare UBL's unconsolidated and consolidated profit after tax for 2025.",
   "understood": "",
-  "answer": "For FY2025, UBL reported a profit after taxation of Rs 128.0 billion on an unconsolidated basis [F]. On a consolidated basis, UBL reported a profit after taxation of Rs 130.0 billion for the year ended December 31, 2025 [S1].\n\n* **Unconsolidated Profit After Taxation (FY2025):** Rs 128.0 billion [F] (specifically Rs 128,008,847 thousand) [S5].\n* **Consolidated Profit After Taxation (FY2025):** Rs 130.0 billion [S1].",
+  "answer": "**Direct Answer**\nOn an unconsolidated basis for the year ended December 31, 2025, UBL reported a profit after taxation of Rs 128.0 billion [F]. On a consolidated basis for the same period, UBL reported a profit after taxation of Rs 130.0 billion [S1]. \n\n* **Unconsolidated Basis:** Profit after taxation stood at Rs 128.0 billion [F] (or Rs 128,008,847 thousand) [S2] for FY2025, with basic and diluted earnings per share of Rs 51.33 [S2].\n* **Consolidated Basis:** Profit after taxation stood at Rs 130.0 billion for FY2025, with consolidated earnings per share of Rs 52.13 [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1241,13 +1195,13 @@
    "2025 44L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.6,
-  "code": "c9b0a08"
+  "seconds": 38.4,
+  "code": "16123b7+changes"
  },
  "E07": {
   "question": "How did UBL's operating cash flow in 2025 compare with 2024?",
   "understood": "",
-  "answer": "**Direct Answer:**\nUBL's unconsolidated net operating cash flow in FY2025 was Rs 4,273.9 billion (or Rs 4,273,864 million), compared to Rs 1,615.6 billion (or Rs 1,615,575 million) in FY2024 [F, S5]. This represents a year-on-year increase of +164.54% [F].\n\n* **Assessment:** Significant growth in operating cash generation.\n* **Positive evidence:** Operating cash flow rose from Rs 1,615.6 billion in FY2024 to Rs 4,273.9 billion in FY2025, a growth rate of +164.54% [F].\n* **Concerns:** None noted directly from the cash flow comparison figures.\n* **What is missing:** Detailed drivers explaining the sharp increase in operating inflows for FY2025 compared to FY2024.",
+  "answer": "In unconsolidated terms for the year ended December 31, 2025, UBL's net operating cash flow increased compared to the year ended December 31, 2024, recording a year-on-year growth of +164.54% [F].\n\n* **FY2024:** Unconsolidated net operating cash flow stood at Rs 1,615.6 billion (Rs 1,615,575 million) [F, S1, S5].\n* **FY2025:** Unconsolidated net operating cash flow stood at Rs 4,273.9 billion (Rs 4,273,864 million) [F, S5].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1262,13 +1216,13 @@
    "2025 31L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.2,
-  "code": "c9b0a08"
+  "seconds": 45.8,
+  "code": "16123b7+changes"
  },
  "E08": {
   "question": "What is the trend in UBL's cost-to-income ratio from 2022 to 2025?",
   "understood": "",
-  "answer": "On an unconsolidated basis, UBL's cost-to-income ratio shows a declining (improving) trend from the year ended December 31, 2022, to the year ended December 31, 2025 [F]. \n\n* **FY2022:** 37.98% [F]\n* **FY2023:** 36.52% [F]\n* **FY2024:** 36.33% [F]\n* **FY2025:** 31.03% [F]",
+  "answer": "On an unconsolidated basis for the years ended December 31, UBL's cost-to-income ratio showed a declining (improving) trend from 2022 to 2025.\n\n* FY2022: 37.98% [F]\n* FY2023: 36.52% [F]\n* FY2024: 36.33% [F]\n* FY2025: 31.03% [F]",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1283,13 +1237,13 @@
    "2023 27R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 37.0,
-  "code": "c9b0a08"
+  "seconds": 61.5,
+  "code": "16123b7+changes"
  },
  "F01": {
   "question": "What happens to UBL's 2025 profit if operating expenses increase by 10%?",
   "understood": "",
-  "answer": "If operating expenses increase by 10% for FY2025 (unconsolidated), profit after taxation decreases by -4.52% [F] to Rs 122.2 billion [F].\n\n**Scenario Details**\n* **Assumption:** Assumes operating expenses change by +10%, all else is unchanged and the FY2025 effective tax rate of 55.59% still applies [F]. This is an illustration, not a forecast.\n* **Impact:** Operating expenses become Rs 143.2 billion [F], profit before taxation changes by Rs -13.0 billion [F] to Rs 275.3 billion [F] for FY2025 (unconsolidated).",
+  "answer": "**Direct Answer:**\nIf operating expenses increase by 10% in FY2025 on an unconsolidated basis, profit after taxation is illustrated to change by -4.52% [F]. \n\n* **Nature of data:** This is an illustration, not a forecast [F].\n* **Assumptions:** It assumes operating expenses change by +10%, all else is unchanged, and the FY2025 effective tax rate of 55.59% still applies [F].\n* **Operating expenses:** Rs 143.2 billion [F].\n* **Effect on profit before taxation:** Rs -13.0 billion [F].\n* **Profit before taxation:** Rs 275.3 billion [F].\n* **Profit after taxation:** Rs 122.2 billion [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1304,13 +1258,13 @@
    "2025 32R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 81.0,
-  "code": "c9b0a08+changes"
+  "seconds": 65.8,
+  "code": "16123b7+changes"
  },
  "F02": {
   "question": "What happens to UBL's 2025 profit if net markup income decreases by 15%?",
   "understood": "",
-  "answer": "### Direct Answer\nIf UBL's net mark-up / interest income decreases by 15% in FY2025, profit before taxation is projected to decrease by Rs 54.2 billion to Rs 234.0 billion, and profit after taxation is projected to decrease by 18.81% to Rs 103.9 billion [F].\n\n### Scenario Analysis\n* **Assessment:** The scenario illustrates the sensitivity of UBL's FY2025 earnings to a negative shock in net mark-up / interest income.\n* **Positive evidence:** None mentioned for this hypothetical downturn; the underlying FY2025 unconsolidated net mark-up / interest income was Rs 361.6 billion [F].\n* **Concerns:** Profit after taxation drops by 18.81% under the -15% net interest income assumption [F].\n* **What is missing:** This is an illustration, not a forecast; it assumes all other variables and the effective tax rate of 55.59% remain unchanged [F].",
+  "answer": "If unconsolidated net mark-up / interest income decreases by 15% in FY2025, profit after taxation changes by -18.81% [F].\n\n**Assumption**\n- Assumes net mark-up / interest income changes by -15%, all else is unchanged, and the FY2025 effective tax rate of 55.59% still applies [F]. This is an illustration, not a forecast.\n\n**Impact**\n- The effect on unconsolidated profit before taxation for FY2025 is Rs -54.2 billion [F], resulting in a profit before taxation of Rs 234.0 billion and a profit after taxation of Rs 103.9 billion [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1325,18 +1279,34 @@
    "2025 32R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 31.6,
-  "code": "c9b0a08+changes"
+  "seconds": 56.3,
+  "code": "16123b7+changes"
  },
  "F03": {
   "question": "What would UBL's 2024 profit have been if operating expenses had been 20% higher?",
   "understood": "",
-  "answer": "Based on the unconsolidated figures for FY2024, if operating expenses had been 20% higher, UBL's profit after taxation would have been Rs 70.4 billion [F]. \n\nThis is an illustration, not a forecast. It assumes operating expenses change by +20%, all else is unchanged, and the FY2024 effective tax rate of 46.38% still applies [F]. Under this scenario, profit before taxation would have been Rs 131.2 billion [F].",
+  "answer": "Based on the unconsolidated scenario figures for FY2024, if operating expenses had been 20% higher (an increase to Rs 113.7 billion), UBL's profit before taxation would have been Rs 131.2 billion and profit after taxation would have been Rs 70.4 billion.\n\n* **Direct Answer:** Profit after taxation would have been Rs 70.4 billion, representing a change of -12.62% compared to the actual FY2024 figure.\n* **Scenario Assumption:** This is an illustration, not a forecast. It assumes operating expenses change by +20%, all else is unchanged, and the FY2024 effective tax rate of 46.38% still applies.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
    "invalid_citations": [],
-   "warnings": []
+   "warnings": [
+    {
+     "kind": "citation",
+     "text": "No source is given for 20%",
+     "sentence": "Based on the unconsolidated scenario figures for FY2024, if operating expenses had been 20% higher (an increase to Rs 113.7 billion), UBL's profit before taxation would have been Rs 131.2 billion and profit after taxation would have been Rs 70.4 billion."
+    },
+    {
+     "kind": "citation",
+     "text": "No source is given for Rs 70.4 billion",
+     "sentence": "* **Direct Answer:** Profit after taxation would have been Rs 70.4 billion, representing a change of -12.62% compared to the actual FY2024 figure."
+    },
+    {
+     "kind": "citation",
+     "text": "No source is given for +20%",
+     "sentence": "It assumes operating expenses change by +20%, all else is unchanged, and the FY2024 effective tax rate of 46.38% still applies."
+    }
+   ]
   },
   "passages": [
    "2025 13R",
@@ -1346,13 +1316,13 @@
    "2024 28R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 67.4,
-  "code": "c9b0a08+changes"
+  "seconds": 45.9,
+  "code": "16123b7+changes"
  },
  "F04": {
   "question": "What if UBL's fee and commission income had fallen by 20% in 2025?",
   "understood": "",
-  "answer": "If fee and commission income had fallen by 20% in FY2025 (unconsolidated), fee and commission income would be Rs 22.4 billion [F]. This is an illustration, not a forecast. \n\n**Scenario Details (FY2025, Unconsolidated)**\n*   **Assumption:** Assumes fee and commission income changes by -20%, all else is unchanged and the FY2025 effective tax rate of 55.59% still applies [F].\n*   **Effect on profit before taxation:** Rs -5.6 billion [F].\n*   **Profit before taxation:** Rs 282.7 billion [F].\n*   **Profit after taxation:** Rs 125.5 billion [F].\n*   **Change in profit after taxation:** -1.94% [F].",
+  "answer": "**Direct Answer:**\nIf UBL's fee and commission income had fallen by 20% in 2025, profit before taxation would have been reduced by Rs -5.6 billion to Rs 282.7 billion, and profit after taxation would have been Rs 125.5 billion, representing a change of -1.94% [F].\n\n**Scenario Assumptions:**\n* **Assumption:** Fee and commission income changes by -20%, all else is unchanged, and the FY2025 effective tax rate of 55.59% still applies [F].\n* **Note:** This is an illustration, not a forecast.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1367,18 +1337,49 @@
    "2025 13L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 37.1,
-  "code": "c9b0a08+changes"
+  "seconds": 52.4,
+  "code": "16123b7+changes"
  },
  "F05": {
   "question": "What would happen to UBL's 2025 profit if total income rose by 5%?",
   "understood": "",
-  "answer": "Based on the unconsolidated figures for FY2025, if total income rose by 5%, profit before taxation would increase by Rs 21.0 billion to Rs 309.2 billion, and profit after taxation would increase by +7.28% to Rs 137.3 billion [F].\n\n### Assessment\nThis is an illustration and not a forecast [7].\n\n### Positive evidence\n* Total income rises to Rs 440.5 billion [F].\n* Profit after taxation increases to Rs 137.3 billion [F].\n\n### Concerns\n* Assumes all else is unchanged [7].\n\n### What is missing\n* Sensitivity of expenses and taxes to higher income.",
+  "answer": "**Direct Answer**\nFor unconsolidated FY2025, if total income rose by 5%, profit after taxation would be Rs 137.3 billion, representing a change of +7.28%.\n\n**Scenario Details**\n* **Assumption:** This is an illustration, not a forecast. It assumes total income changes by +5%, all else is unchanged, and the FY2025 effective tax rate of 55.59% still applies. \n* **Total Income:** Rs 440.5 billion.\n* **Effect on Profit Before Taxation:** Rs 21.0 billion.\n* **Profit Before Taxation:** Rs 309.2 billion.\n* **Profit After Taxation:** Rs 137.3 billion (change of +7.28%).\n\n*(All figures are unconsolidated for FY2025).*",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
    "invalid_citations": [],
-   "warnings": []
+   "warnings": [
+    {
+     "kind": "citation",
+     "text": "No source is given for 5%",
+     "sentence": "For unconsolidated FY2025, if total income rose by 5%, profit after taxation would be Rs 137.3 billion, representing a change of +7.28%."
+    },
+    {
+     "kind": "citation",
+     "text": "No source is given for +5%",
+     "sentence": "It assumes total income changes by +5%, all else is unchanged, and the FY2025 effective tax rate of 55.59% still applies."
+    },
+    {
+     "kind": "citation",
+     "text": "No source is given for Rs 440.5 billion",
+     "sentence": "* **Total Income:** Rs 440.5 billion."
+    },
+    {
+     "kind": "citation",
+     "text": "No source is given for Rs 21.0 billion",
+     "sentence": "* **Effect on Profit Before Taxation:** Rs 21.0 billion."
+    },
+    {
+     "kind": "citation",
+     "text": "No source is given for Rs 309.2 billion",
+     "sentence": "* **Profit Before Taxation:** Rs 309.2 billion."
+    },
+    {
+     "kind": "citation",
+     "text": "No source is given for Rs 137.3 billion",
+     "sentence": "* **Profit After Taxation:** Rs 137.3 billion (change of +7.28%)."
+    }
+   ]
   },
   "passages": [
    "2025 13R",
@@ -1388,18 +1389,24 @@
    "2025 31R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 43.1,
-  "code": "c9b0a08+changes"
+  "seconds": 51.4,
+  "code": "16123b7+changes"
  },
  "F06": {
   "question": "What if UBL's non mark-up income had doubled in 2025?",
   "understood": "",
-  "answer": "If UBL's total unconsolidated non mark-up / interest income for FY2025 had doubled (+100%) to Rs 116.0 billion [F]:\n\n* **Profit Before Taxation:** Would increase by Rs 58.0 billion [F] to reach Rs 346.3 billion [F].\n* **Profit After Taxation:** Would increase by +20.12% [F] to reach Rs 153.8 billion [F]. \n\n**Note:** This is an illustration, not a forecast, based on the unconsolidated scenario assuming all else is unchanged and the FY2025 effective tax rate of 55.59% still applies [F].",
+  "answer": "**Direct Answer:**\nIf UBL's total non mark-up / interest income had doubled (changed by +100%) in 2025, total non mark-up / interest income would have been Rs 116.0 billion, profit before taxation would have been Rs 346.3 billion (an increase in profit before taxation of Rs 58.0 billion), and profit after taxation would have been Rs 153.8 billion (a change in profit after taxation of +20.12%), assuming all else remained unchanged and the FY2025 effective tax rate of 55.59% still applied.\n\n* **Assessment:** This is an illustrative scenario showing the sensitivity of UBL's FY2025 unconsolidated profitability to a doubling of non mark-up / interest income.\n* **Positive evidence:** Scenario figures for FY2025 show higher profit before taxation of Rs 346.3 billion and profit after taxation of Rs 153.8 billion [F].\n* **Concerns:** The scenario assumes all other variables remain constant, which may not reflect real-world operating conditions.\n* **What is missing:** The evidence does not provide details on how a doubling of non mark-up income would impact related expenses, taxation brackets, or cash flows.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
    "invalid_citations": [],
-   "warnings": []
+   "warnings": [
+    {
+     "kind": "citation",
+     "text": "No source is given for +100%",
+     "sentence": "If UBL's total non mark-up / interest income had doubled (changed by +100%) in 2025, total non mark-up / interest income would have been Rs 116.0 billion, profit before taxation would have been Rs 346.3 billion (an increase in profit before taxation of Rs 58.0 billion), and profit after taxation would have been Rs 153.8 billion (a change in profit after taxation of +20.12%), assuming all else remained unchanged and the FY2025 effective tax rate of 55.59% still applied."
+    }
+   ]
   },
   "passages": [
    "2025 13R",
@@ -1409,13 +1416,13 @@
    "2025 32R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 81.6,
-  "code": "c9b0a08+changes"
+  "seconds": 38.3,
+  "code": "16123b7+changes"
  },
  "G01": {
   "question": "When did the Silk Bank amalgamation take effect and what was the share swap ratio?",
   "understood": "",
-  "answer": "**Assessment**\nThe Silk Bank amalgamation took effect on March 11, 2025 (with the completion occurring at the close of business on March 10, 2025), and the agreed share swap ratio was 1 new ordinary share of UBL for every 325 shares of Silk Bank Limited [S1, S2].\n\n* **Effective Date:** March 11, 2025 (completed at close of business on March 10, 2025) [S1, S2].\n* **Swap Ratio:** 1 new ordinary share of UBL for every 325 shares of Silk Bank Limited [S1, S2].",
+  "answer": "The amalgamation of Silk Bank Limited (SBL) into United Bank Limited took effect at the close of business on March 10, 2025, with an effective date of March 11, 2025 [S1, S2]. The agreed share swap ratio was 1 new ordinary share of the Bank for every 325 shares of SBL at the book closure date [S1, S2].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1430,13 +1437,13 @@
    "2025 35L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 53.4,
-  "code": "c9b0a08"
+  "seconds": 48.1,
+  "code": "16123b7+changes"
  },
  "G02": {
   "question": "Is UBL a domestic systemically important bank in 2025, and what extra capital must it hold?",
   "understood": "",
-  "answer": "Yes, UBL is designated as a Domestic Systemically Important Bank (D-SIB) in 2025 [S1, S2]. \n\nFor the period ended December 31, 2025, on an unconsolidated basis, the Bank is required to meet a Higher Loss Absorbency (HLA) capital charge of 1.5%, in the form of Additional CET 1 capital, on a standalone as well as consolidated level [S1].",
+  "answer": "**Assessment**\nUBL is classified as a Domestic Systemically Important Bank (D-SIB) in 2025 and must meet specific additional capital requirements [S1, S2].\n\n**Positive evidence**\n* UBL was designated as a D-SIB under letter BSD-1/Bank/UBL/984691/2025 dated August 22, 2025 [S1] (unconsolidated, December 31, 2025).\n* The Bank is required to meet the Higher Loss Absorbency (HLA) capital charge of 1.5%, in the form of Additional CET 1 capital, on a standalone as well as consolidated level [S1] (unconsolidated, December 31, 2025).\n* The unconsolidated Total capital adequacy ratio was 21.00% and the CET1 ratio was 15.89% as at Dec-2025 [F, S1], which are fully compliant with prescribed ratios [S1].\n\n**Concerns**\n* None noted in the evidence regarding this classification.\n\n**What is missing**\n* No further information is missing from the provided evidence.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1451,13 +1458,13 @@
    "2025 13L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 57.7,
-  "code": "c9b0a08"
+  "seconds": 56.8,
+  "code": "16123b7+changes"
  },
  "G03": {
   "question": "Did UBL subdivide its shares in 2025?",
   "understood": "",
-  "answer": "Yes, UBL subdivided its shares in 2025. \n\nAccording to the unconsolidated UBL Annual Dec-2025 report, shareholders resolved in an Extraordinary General Meeting (EOGM) held on May 15, 2025, that each ordinary share of Rs.10 be subdivided into two ordinary shares of Rs.5 each [S1]. This subdivision was given effect on June 20, 2025 [S1].",
+  "answer": "Yes, UBL subdivided its shares in 2025 [S1]. \n\n* **Details:** For the unconsolidated period ended December 31, 2025, the bank's shareholders resolved in an Extraordinary General Meeting (EOGM) held on May 15, 2025, to subdivide each ordinary share of Rs. 10 into two ordinary shares of Rs. 5 each [S1]. The subdivision was given effect on June 20, 2025 [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1472,13 +1479,13 @@
    "2025 70R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 58.4,
-  "code": "c9b0a08"
+  "seconds": 42.7,
+  "code": "16123b7+changes"
  },
  "G04": {
   "question": "What is UBL's credit rating in 2025 and who assigned it?",
   "understood": "",
-  "answer": "VIS Credit Rating Company Limited (VIS) re-affirmed UBL's entity rating at 'AAA / A-1+' on June 30, 2025 [S1]. \n\n* **Entity Rating:** 'AAA / A-1+' (Triple A / A-One Plus) with a 'Stable' outlook, assigned by VIS Credit Rating Company Limited on June 30, 2025 [S1].\n* **Additional Tier-1 (ADT-1) TFC Rating:** Re-affirmed at 'AA+' (Double A plus) by VIS Credit Rating Company Limited [S1].",
+  "answer": "**Direct Answer:**\nIn 2025, VIS Credit Rating Company Limited (VIS) re-affirmed UBL's entity rating at 'AAA / A-1+' (Triple A / A-One Plus) and its Additional Tier-1 (ADT-1) TFC at 'AA+' (Double A plus), with a 'Stable' outlook [S1].\n\n* **Assessment:** The entity rating indicates the highest level of credit quality, supported by a stable outlook [S1].\n* **Positive evidence:** VIS Credit Rating Company Limited re-affirmed the entity rating on June 30, 2025 [S1].\n* **Concerns:** None noted in the evidence regarding these ratings.\n* **What is missing:** Details on any subsequent rating reviews after June 30, 2025, are not provided.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1493,13 +1500,13 @@
    "2025 14L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 90.0,
-  "code": "c9b0a08"
+  "seconds": 89.3,
+  "code": "16123b7+changes"
  },
  "G05": {
   "question": "What is the impact of a 1% change in interest rates on UBL's other comprehensive income in 2025?",
   "understood": "",
-  "answer": "**Direct Answer:** \nIn the unconsolidated results for 2025, the impact of a 1% change in interest rates on UBL's other comprehensive income is Rs 82,424,252 thousand for the banking book and Rs 17,861,089 thousand for the trading book [S1].",
+  "answer": "In the unconsolidated financial statements for 2025 [S1], the impact of a 1% change in interest rates on other comprehensive income is as follows:\n\n* **Banking book:** Rs 82,424,252 thousand [S1]\n* **Trading book:** Rs 17,861,089 thousand [S1]",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1514,13 +1521,13 @@
    "2025 31R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 58.1,
-  "code": "c9b0a08"
+  "seconds": 74.4,
+  "code": "16123b7+changes"
  },
  "G06": {
   "question": "What E-Form penalties does UBL disclose as a contingency in 2025?",
   "understood": "",
-  "answer": "UBL discloses penalties amounting to Rs. 4.089 billion levied during 2016 by the FE Adjudication Court of the State Bank of Pakistan relating to alleged contraventions of foreign exchange regulations with respect to the issuance and certification of E-Forms [S1]. \n\n* **Basis and Period:** Unconsolidated financial statements for the year ended December 31, 2025 [S1].",
+  "answer": "**Direct Answer**\nUBL discloses penalties amounting to Rs. 4.089 billion levied during 2016 by the FE Adjudication Court of the State Bank of Pakistan [S1]. \n\n**Details**\n* **Reason:** Alleged contraventions of foreign exchange regulations regarding the issuance and certification of E-Forms to certain customers (exporters) who failed to submit export documents, resulting in un-repatriated export proceeds [S1].\n* **Status:** The High Court of Sindh dismissed the Bank's petition in February 2025, and the Bank is challenging this decision before the Supreme Court of Pakistan [S1]. \n* **Provision:** Management, based on legal advice, is confident the Bank will not be exposed to any loss and no mention of a provision is stated for this specific penalty [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1535,13 +1542,13 @@
    "2025 64R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 46.5,
-  "code": "c9b0a08"
+  "seconds": 36.4,
+  "code": "16123b7+changes"
  },
  "G07": {
   "question": "What does UBL say about its Yemen operations?",
   "understood": "",
-  "answer": "UBL states in its unconsolidated financial statements for December 31, 2025, that it has completely exited its Yemen operations due to circumstances entirely beyond its control [S2]. \n\nKey points:\n* **Operational Challenges:** The bank faced a risky situation, continued operational losses for nine years, a fragile political and economic environment, the bankruptcy of CBY Sana'a, and the existence of two central banks (CBY Sana'a and CBY Aden), resulting in an illiquid market [S1].\n* **Exit and Risk:** Although it previously strived to honor liabilities, continuation became impossible, and the bank remains cognizant of the associated risks arising from its exit [S2].\n* **Securities:** Unconsolidated foreign government securities in Yemen were held at an unrated cost of 1,164,649 (thousand rupees) for 2025 and 1,158,126 (thousand rupees) for 2024 [S5].",
+  "answer": "**Direct Answer**\nUBL states that despite a risky situation and continued operational losses, it has tried to honor liabilities in Yemen for the past nine years [S1]. However, factors such as a fragile political and economic situation, the bankruptcy of CBY Sana'a, and the existence of two Central Banks (CBY Sana'a and CBY Aden) created an illiquid market that is not expected to reverse soon [S1]. Consequently, the Bank has completely exited from Yemen as continuing operations became impossible due to circumstances beyond its control, and it is cognizant of the associated risks [S2].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1556,13 +1563,34 @@
    "2025 58R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 44.6,
-  "code": "c9b0a08"
+  "seconds": 32.3,
+  "code": "16123b7+changes"
+ },
+ "G08": {
+  "question": "How many branches did UBL operate inside Pakistan in 2025, and how many were Islamic banking branches?",
+  "understood": "",
+  "answer": "**Direct Answer**\n\nIn 2025, on an unconsolidated basis for the year ended December 31, 2025, the Bank operated 2,009 branches inside Pakistan, which included 752 Islamic banking branches [S1].",
+  "basis": "unconsolidated",
+  "checks": {
+   "unsupported_numbers": [],
+   "invalid_citations": [],
+   "warnings": []
+  },
+  "passages": [
+   "2025 46L",
+   "2025 94L",
+   "2025 94L",
+   "2025 94L",
+   "2025 35L"
+  ],
+  "written_by": "gemini-3.5-flash-lite",
+  "seconds": 56.9,
+  "code": "16123b7+changes"
  },
  "G09": {
   "question": "What key audit matter did the auditors report for UBL in 2025?",
   "understood": "",
-  "answer": "The key audit matter reported for UBL in its unconsolidated financial statements for the year ended December 31, 2025, is the **Expected credit loss against advances** [S1]. \n\n* The Bank's advances represent 10.85% of its total assets as of 31 December 2025 [S1].\n* The portfolio is subject to the Expected Credit Loss (ECL) requirements of IFRS 9 - \"Financial Instruments\" [S1].\n* The auditors identified this due to its quantitative significance and the level of management's estimates and judgments involved [S1].",
+  "answer": "**Direct Answer:** \nThe key audit matter reported by the auditors for UBL in unconsolidated FY2025 was the \"Expected credit loss against advances\" [F, S1].\n\n* **Assessment:** The auditors identified the adequacy and completeness of expected credit loss (ECL) against advances as a key audit matter due to its quantitative significance (advances representing 10.85% of total assets as of 31 December 2025) and the high level of management estimates and judgments involved [F, S1].\n* **Positive evidence:** The auditors reviewed the Bank's credit risk governance, ECL framework, policies, methodologies, model validations, data completeness, and involved experts to evaluate assumptions and interrelated inputs (EADs, PDs, and LGDs) [S1].\n* **Concerns:** The complexity and level of management's estimates and judgments required in determining ECL under IFRS 9 [S1].\n* **What is missing:** The evidence does not provide the exact monetary value of the final ECL allowance recorded for FY2025 [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1577,13 +1605,13 @@
    "2025 42R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 56.9,
-  "code": "c9b0a08"
+  "seconds": 67.0,
+  "code": "16123b7+changes"
  },
  "G10": {
   "question": "How much did UBL gain from selling its shareholding in United National Bank Limited (UNBL UK) in 2024?",
   "understood": "",
-  "answer": "UBL recorded a gain of Rs. 7.1 billion [S1] (and a gain on disposal of Rs. 7.083 million recognised in 'Other Income' in the unconsolidated financial statements [S2]) on the sale of its shareholding in United National Bank Limited (UNBL UK) in 2024 [S1, S2]. \n\n* **Period:** Year ended December 31, 2024 [S2]\n* **Basis:** Unconsolidated [S2] / General [S1]\n* **Figures:** Rs. 7.1 billion [S1]; Rs. 7.083 million [S2]",
+  "answer": "UBL recorded a gain of Rs. 7.1 billion [S1] (noted elsewhere as Rs. 7.083 million [S2]) on the sale of its shareholding in United National Bank Limited (UNBL UK) in 2024, on an unconsolidated basis.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1598,13 +1626,13 @@
    "2024 54L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 58.7,
-  "code": "c9b0a08"
+  "seconds": 51.9,
+  "code": "16123b7+changes"
  },
  "G11": {
   "question": "How much goodwill did UBL recognise on the Silk Bank amalgamation?",
   "understood": "",
-  "answer": "UBL recognized goodwill of Rs 1,501 million on the amalgamation of Silk Bank Limited [S1]. \n\nThis figure is on an unconsolidated basis for the year ended December 31, 2025 [S1, S4].",
+  "answer": "UBL recognized goodwill of Rs 1,501 million on the amalgamation of Silk Bank Limited [S1]. \n\nThis figure is from the unconsolidated annual financial statements for the period ended December 31, 2025 [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1619,13 +1647,13 @@
    "2025 14L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 45.3,
-  "code": "c9b0a08"
+  "seconds": 22.7,
+  "code": "16123b7+changes"
  },
  "G12": {
   "question": "What mark-up rate do UBL's Additional Tier 1 term finance certificates carry?",
   "understood": "",
-  "answer": "The TFCs carry mark-up at the rate of 3 Month KIBOR + 1.55% [S1]. \n\nThis information is from the unconsolidated financial statements for the year ended December 31, 2025 [S1].",
+  "answer": "UBL's Additional Tier 1 term finance certificates carry a mark-up rate of 3 Month KIBOR + 1.55% [S1]. \n\nThis information is from the unconsolidated financial statements for the year ended December 31, 2025 [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1640,13 +1668,13 @@
    "2025 80L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 55.5,
-  "code": "c9b0a08"
+  "seconds": 60.8,
+  "code": "16123b7+changes"
  },
  "G13": {
   "question": "What final cash dividend did UBL propose for 2022, and what was the total for the year?",
   "understood": "",
-  "answer": "**Direct Answer:**\nFor 2022, UBL proposed a final cash dividend of Rs. 9.0 per share, bringing the total dividend for the year to Rs. 22.0 per share (in addition to Rs. 13.0 already paid during the year) [S1]. \n\n- **Basis & Period:** Unconsolidated, for the year ended December 31, 2022 [S1].",
+  "answer": "For the unconsolidated financial statements for the year ended December 31, 2022, UBL proposed a final cash dividend of Rs. 9.0 per share [S1]. This was in addition to Rs. 13.0 already paid during the year, bringing the total dividend for the year to Rs. 22.0 per share [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1661,13 +1689,13 @@
    "2022 43R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 41.9,
-  "code": "c9b0a08"
+  "seconds": 50.8,
+  "code": "16123b7+changes"
  },
  "G14": {
   "question": "What does the Directors' Report say caused UBL's operating expenses to rise in 2024?",
   "understood": "",
-  "answer": "### Assessment\nThe Directors' Report explains that the increase in operating expenses during 2024 was primarily driven by a significant rise in staff costs, along with increases in property-related and IT expenses [S2]. \n\n### Positive evidence\n* [S2] Operating expenses stood at Rs. 94.8 billion in 2024 [F], representing a 47% increase over 2023 [S2, F].\n* [S2] Property-related expenses rose by 22% to reach Rs. 11.9 billion [S2].\n* [S2] IT expenses stood at Rs. 8.8 billion, marking an increase of 21% driven by investments in core systems infrastructure, digital offerings, and cyber security [S2].\n\n### Concerns\n* [S2] Staff costs experienced a substantial surge, increasing by 58% to Rs. 37.8 billion [S2].\n\n### What is missing\n* [S2] Detailed departmental breakdowns beyond staff, property, and IT expenses are not fully elaborated in the text snippet of the report.",
+  "answer": "UBL's operating expenses rose mainly due to increases in staff costs, property-related expenses, and IT expenses [S2]. \n\nFor the unconsolidated period FY2024, operating expenses stood at Rs. 94.8 billion [F, S2], reflecting an unconsolidated year-on-year growth of +47.40% compared to FY2023 [F]. The rise was driven by:\n* **Staff costs:** Increased by 58% to Rs. 37.8 billion [S2].\n* **Property-related expenses:** Increased by 22% to Rs. 11.9 billion [S2].\n* **IT expenses:** Stood at Rs. 8.8 billion, representing a 21% increase [S2] driven by investments in core systems infrastructure, digital offerings, and strengthening the cyber security posture [S2].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1682,13 +1710,13 @@
    "2024 63R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 60.9,
-  "code": "c9b0a08"
+  "seconds": 62.2,
+  "code": "16123b7+changes"
  },
  "H01": {
   "question": "Is UBL financially healthy in 2025?",
   "understood": "",
-  "answer": "Yes, UBL displays strong financial health for FY2025/Dec-2025 on an unconsolidated basis.\n\n**Assessment**\nUBL demonstrates robust profitability and capitalization on an unconsolidated basis for FY2025/Dec-2025.\n\n**Positive evidence**\nProfit after taxation for FY2025 reached Rs 128.0 billion (unconsolidated) [F], and the total capital adequacy ratio stood at 21.00% for Dec-2025 (unconsolidated) [F].\n\n**Concerns**\nThe liquidity coverage ratio declined to 218.87% for Dec-2025 (unconsolidated) [F] compared to 250.87% for Dec-2024 (unconsolidated) [F].\n\n**What is missing**\nComprehensive forward-looking credit loss provisions and detailed asset-liability mismatch data are not provided.",
+  "answer": "**Assessment**\nYes, on an unconsolidated basis, UBL is financially healthy in 2025.\n\n**Positive evidence**\n* Profit after taxation reached Rs 128.0 billion in FY2025, with a year-on-year growth of +58.96% [F].\n* Return on equity (average, incl. revaluation surplus) improved to 31.41% in FY2025, showing positive momentum from 28.32% in FY2024 [F].\n* The total capital adequacy ratio rose to 21.00% as of Dec-2025 from 20.31% as of Dec-2024 [F].\n* Cost-to-income improved to 31.03% in FY2025 from 36.33% in FY2024 [F].\n\n**Concerns**\n* The liquidity coverage ratio dropped to 218.87% as of Dec-2025 from 250.87% as of Dec-2024 [F].\n* Non-performing loans stood at Rs 112.0 billion as of Dec-2025, and the NPL ratio was 7.50% as of Dec-2025 compared to 7.41% as of Dec-2024 [F].\n\n**What is missing**\n* The provided evidence does not contain consolidated financial health metrics for 2025.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1703,13 +1731,13 @@
    "2025 31R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 53.8,
-  "code": "c9b0a08"
+  "seconds": 59.9,
+  "code": "16123b7+changes"
  },
  "H02": {
   "question": "What are UBL's major financial risks in 2025?",
   "understood": "",
-  "answer": "**Assessment**\nUBL faces multiple defined risks as of Dec-2025 on an unconsolidated basis.\n\n**Positive evidence**\n* The unconsolidated CET1 ratio strengthened to 15.89% and the Total capital adequacy ratio reached 21.00% as of Dec-2025 [F].\n\n**Concerns**\n* The unconsolidated Liquidity Coverage Ratio decreased to 218.87% as of Dec-2025 [F]. \n* Funding policies face asset volatility, bond yield changes, price risk, and inflation risk [S1]. \n* The Bank is exposed to information security [S2], liquidity [S3], yield/interest rate, and operational risks [S4, S5].\n\n**What is missing**\n* Complete quantification of potential financial losses from information security and operational risk events.",
+  "answer": "**Credit Risk**\n- Non-performing loans were Rs 112.0 billion, with an NPL ratio of 7.50% (Dec-2025 unconsolidated) [F].\n\n**Interest Rate Risk**\n- The Bank is exposed to yield and interest rate risk, with total financial liabilities amounting to Rs 11,944,510,736 thousand (Dec-2025 unconsolidated) [S4].\n\n**Liquidity and Funding Risk**\n- Managed using tools including a liquidity coverage ratio of 218.87% and a net stable funding ratio of 136.58% (Dec-2025 unconsolidated) [F].\n\n**Capital Risk**\n- Monitored through a CET1 ratio of 15.89% and a total capital adequacy ratio of 21.00% (Dec-2025 unconsolidated) [F].\n\n**Operational Risk**\n- Defined as the risk of loss from failed internal processes, people, systems, or external events (Dec-2025 unconsolidated) [S4], which also includes information security risks [S2].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1724,24 +1752,18 @@
    "2025 84R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 52.2,
-  "code": "c9b0a08"
+  "seconds": 50.9,
+  "code": "16123b7+changes"
  },
  "H03": {
   "question": "Why did UBL's profit increase in 2025?",
   "understood": "",
-  "answer": "**Direct Answer**\nUBL’s unconsolidated profit increased in FY2025 due to a sharp surge in net mark-up income, solid non-mark-up income growth, and net credit provision reversals [F, S1, S3].\n\n**Key Drivers (Unconsolidated, FY2025)**\n*   **Net Mark-up Income:** Reached Rs 361.6 billion in FY2025, a growth of 108.50% [F]. This was driven by a 71% expansion in current accounts and a strong portfolio of treasury bills and long-term bonds [S3].\n*   **Non-Mark-up Income:** Totalled Rs 58.0 billion in FY2025 [F], supported by a 48% increase in fees and commission income (reaching Rs 28.0 billion) [S1].\n*   **Provision Reversals:** Recorded a net provision reversal of Rs. 4.7 billion in FY2025 (compared to a net charge of Rs. 12.8 billion in FY2024) due to recoveries in domestic and international portfolios [F, S1].",
+  "answer": "UBL's unconsolidated profit increased in FY2025 driven by higher net mark-up income, revenue growth, and provision reversals.\n\n* Net mark-up / interest income was Rs 361.6 billion with a growth of +108.50% for FY2025 (unconsolidated) [F], supported by current account expansion and treasury and long-term bond portfolios [S3].\n* Total income reached Rs 419.6 billion with a growth of +60.81% for FY2025 (unconsolidated) [F].\n* Credit loss allowance recorded a net reversal of Rs 4.7 billion with a growth of -136.49% for FY2025 (unconsolidated) [F] due to domestic and international recoveries [S1].\n* Consequently, unconsolidated Profit Before Taxation reached Rs 288.3 billion (+91.93% growth) for FY2025 [F], and unconsolidated Profit After Taxation reached Rs 128.0 billion (+58.96% growth) for FY2025 [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
    "invalid_citations": [],
-   "warnings": [
-    {
-     "kind": "direction",
-     "text": "Total non mark-up / interest income fell, but the answer says \"growth\"",
-     "sentence": "UBL’s unconsolidated profit increased in FY2025 due to a sharp surge in net mark-up income, solid non-mark-up income growth, and net credit provision reversals [F, S1, S3]."
-    }
-   ]
+   "warnings": []
   },
   "passages": [
    "2025 13R",
@@ -1751,13 +1773,13 @@
    "2025 62L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 58.4,
-  "code": "c9b0a08"
+  "seconds": 44.0,
+  "code": "16123b7+changes"
  },
  "H04": {
   "question": "Are there any liquidity concerns for UBL in 2025?",
   "understood": "",
-  "answer": "**Assessment**\nYes, there are mixed signals regarding liquidity for United Bank Limited (UBL) in 2025 on an unconsolidated basis, showing both strong buffers and negative trends.\n\n**Positive evidence**\n* The Liquidity Coverage Ratio (LCR) was 218.87% [F] for the year ended December 31, 2025 [S4], well above regulatory requirements.\n* The Net Stable Funding Ratio (NSFR) was 136.58% [F] for the year ended December 31, 2025 [S4], improving from 106.71% in Dec-2024 [F].\n* Total High Quality Liquid Assets stood at PKR 2,737,102,361 thousand for the year ended December 31, 2025 [S4].\n\n**Concerns**\n* The LCR showed a negative year-on-year signal [F], dropping from 250.87% in Dec-2024 to 218.87% in Dec-2025 [F, S4].\n\n**What is missing**\n* The evidence does not contain details on potential future cash outflow spikes or stress-test outcomes beyond the general policy framework [S1, S2].",
+  "answer": "**Assessment**\nYes, there are mixed signals regarding liquidity for United Bank Limited (UBL) in 2025 on an unconsolidated basis.\n\n**Positive evidence**\n* The Net Stable Funding Ratio (NSFR) was 136.58% for Dec-2025 [F], which increased from 106.71% for Dec-2024 [F]. Total Available Stable Funding was 3,141,118,282 thousand PKR against Total Required Stable Funding of 2,299,775,237 thousand PKR [S4].\n* The Liquidity Coverage Ratio (LCR) stood at 218.87% for Dec-2025 [F], with Total High Quality Liquid Assets of 2,737,102,361 thousand PKR and Total Net Cash Outflows of 1,250,537,173 thousand PKR [S4].\n* The bank maintains a policy for adequate liquidity, a comprehensive Contingency Funding Plan, and uses GALCO for oversight [S1, S2].\n\n**Concerns**\n* The Liquidity Coverage Ratio (LCR) fell from 250.87% (Dec-2024) to 218.87% (Dec-2025), which is flagged as a negative year-on-year signal [F, S4].\n\n**What is missing**\n* The evidence does not provide qualitative details on potential deposit outflows or market-wide stress impacts beyond the stated LCR and NSFR figures.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1772,13 +1794,13 @@
    "2025 14R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 55.4,
-  "code": "c9b0a08"
+  "seconds": 47.6,
+  "code": "16123b7+changes"
  },
  "H05": {
   "question": "Should UBL focus on reducing operating expenses based on its 2025 results?",
   "understood": "",
-  "answer": "**Direct Answer:** The evidence provides mixed indicators, requiring a balanced approach to operating expenses based on FY2025 results.\n\n**Assessment:** Unconsolidated results for FY2025 show that while operating expenses increased substantially, overall efficiency improved.\n\n*   **Positive evidence:** The unconsolidated cost-to-income ratio for FY2025 improved to 31.03% (positive year-on-year signal from 36.33% in FY2024) [F].\n*   **Concerns:** Unconsolidated operating expenses for FY2025 reached Rs 130.2 billion, recording a 37.35% increase year-on-year [F] driven by staff, property, and IT costs [S1].\n*   **What is missing:** Detailed data measuring the specific long-term return on investments made in core systems and staff expansion.",
+  "answer": "Direct Answer: Based on the 2025 results, the decision to focus on reducing operating expenses requires balancing strong efficiency gains against high absolute cost growth.\n\n**Assessment**\nUnconsolidated results for the year ended December 31, 2025, show both operational expansion and improved cost efficiency.\n\n**Positive evidence**\n* Cost-to-income improved to 31.03% in FY2025 (unconsolidated, Annual Dec-2025) [F].\n\n**Concerns**\n* Operating expenses grew by 37.35% [F] to Rs 130.2 billion [F] in FY2025 (unconsolidated, Annual Dec-2025) [S1].\n\n**What is missing**\n* Data on the long-term return on investment for these spending increases is missing.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1793,13 +1815,13 @@
    "2025 39R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 55.9,
-  "code": "c9b0a08"
+  "seconds": 35.5,
+  "code": "16123b7+changes"
  },
  "H06": {
   "question": "Why was UBL's operating cash flow negative in 2022?",
   "understood": "",
-  "answer": "In the unconsolidated financial statements for the year ended December 31, 2022, UBL's net operating cash flow was negative at Rs -110.6 billion [F] (specifically Rs (110,598,014) thousand) [S3]. \n\nThe negative cash flow was primarily driven by outflows in operating assets and tax payments:\n* **Lendings to financial institutions:** Rs (33,595,404) thousand [S3].\n* **Advances:** Rs (32,715,105) thousand [S3].\n* **Income taxes paid:** Rs (33,041,636) thousand [S3].",
+  "answer": "UBL’s unconsolidated operating cash flow for the year ended December 31, 2022 was negative primarily due to substantial increases in operating assets—specifically advances—and income tax payments.\n\nFor the year ended December 31, 2022, the unconsolidated net cash flow used in operating activities was Rs (110,598,014) thousand [S3] (expressed as Rs (110,598) million in summary [S1]). Key drivers included:\n*   **Increase in Advances:** Advances increased by Rs (272,926,526) thousand [S3].\n*   **Other Asset Increases:** Lendings to financial institutions decreased operating cash flow by Rs (33,595,404) thousand [S3], and other assets (excluding advance taxation) by Rs (32,715,105) thousand [S3].\n*   **Tax Payments:** Income taxes paid amounted to Rs (33,041,636) thousand [S3].\n\nThese outflows outweighed the unconsolidated profit before taxation of Rs 68,310,006 thousand [S2] and operating adjustments [S2, S3].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1814,13 +1836,13 @@
    "2022 44L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 57.9,
-  "code": "c9b0a08"
+  "seconds": 51.6,
+  "code": "16123b7+changes"
  },
  "I01": {
   "question": "What about 2024?",
   "understood": "What was UBL's net profit in 2024?",
-  "answer": "UBL's profit after taxation in 2024 was Rs 80.5 billion on an unconsolidated basis [F] (and Rs 75.8 billion on a consolidated basis [S1]).",
+  "answer": "On an unconsolidated basis, UBL's profit after taxation was Rs 80.5 billion for the year ended December 31, 2024 [F]. On a consolidated basis, UBL reported a profit after tax of Rs 75.8 billion for the year ended December 31, 2024 [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1835,40 +1857,34 @@
    "2024 71L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 63.2,
-  "code": "c9b0a08"
+  "seconds": 72.8,
+  "code": "16123b7+changes"
  },
- "I03": {
-  "question": "How much did it grow from the year before?",
-  "understood": "How much did UBL's deposits grow from 2024 to 2025?",
-  "answer": "On an unconsolidated basis for the 12-month periods ending December 31, UBL's deposits and other accounts grew by an increase of Rs 2,528.2 billion, representing a year-on-year growth rate of +95.76% from December 2024 to December 2025 [F]. \n\n* **December 2024 (unconsolidated):** Rs 2,640.2 billion [F]\n* **December 2025 (unconsolidated):** Rs 5,168.4 billion [F]",
-  "basis": "unconsolidated",
+ "I02": {
+  "question": "And for the group?",
+  "understood": "What was UBL's group total capital adequacy ratio in December 2025?",
+  "answer": "The consolidated total capital adequacy ratio for UBL was 20.97% at December 2025 [F, S1].",
+  "basis": "consolidated",
   "checks": {
    "unsupported_numbers": [],
    "invalid_citations": [],
-   "warnings": [
-    {
-     "kind": "citation",
-     "text": "31, is not in the source cited (F)",
-     "sentence": "On an unconsolidated basis for the 12-month periods ending December 31, UBL's deposits and other accounts grew by an increase of Rs 2,528.2 billion, representing a year-on-year growth rate of +95.76% from December 2024 to December 2025 [F]."
-    }
-   ]
+   "warnings": []
   },
   "passages": [
-   "2025 95R",
-   "2024 13R",
-   "2025 32L",
-   "2025 95R",
-   "2025 64R"
+   "2025 138R",
+   "2025 138R",
+   "2025 138R",
+   "2025 31R",
+   "2025 139L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 41.8,
-  "code": "c9b0a08+changes"
+  "seconds": 46.4,
+  "code": "16123b7+changes"
  },
- "I04": {
-  "question": "What if they rise by 10%?",
-  "understood": "What if UBL's operating expenses in 2025 rise by 10%?",
-  "answer": "This is an illustration, not a forecast, presented on an unconsolidated basis for FY2025. Assuming operating expenses change by +10%, all else is unchanged and the FY2025 effective tax rate of 55.59% still applies [F]:\n\n* Operating expenses: Rs 143.2 billion [F]\n* Effect on profit before taxation: Rs -13.0 billion [F]\n* Profit before taxation: Rs 275.3 billion [F]\n* Profit after taxation: Rs 122.2 billion [F]\n* Change in profit after taxation: -4.52% [F]",
+ "I03": {
+  "question": "How much did it grow from the year before?",
+  "understood": "How much did United Bank Limited's deposits grow from the year before 2025?",
+  "answer": "Deposits and other accounts grew by +95.76% year on year at the end of December 2025 [F]. On an unconsolidated basis, deposits and other accounts changed by an increase of Rs 2,528.2 billion from December 2024 to December 2025 [F], reaching Rs 5,168.4 billion at the end of December 2025 compared to Rs 2,640.2 billion at the end of December 2024 [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1877,19 +1893,40 @@
   },
   "passages": [
    "2025 13R",
-   "2025 32R",
-   "2025 69L",
-   "2025 32R",
-   "2025 32L"
+   "2025 95R",
+   "2025 13L",
+   "2025 64R",
+   "2025 96L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 35.1,
-  "code": "c9b0a08+changes"
+  "seconds": 39.2,
+  "code": "16123b7+changes"
+ },
+ "I04": {
+  "question": "What if they rise by 10%?",
+  "understood": "What if United Bank Limited's operating expenses in 2025 rise by 10%?",
+  "answer": "Operating expenses in 2025 would be Rs 143.2 billion [F], resulting in a profit before taxation of Rs 275.3 billion [F] and a profit after taxation of Rs 122.2 billion [F], which represents a 4.52% decrease [F].\n\n**Assumption**\n* Assumes operating expenses change by +10%, all else is unchanged and the FY2025 effective tax rate of 55.59% still applies [F]. This is an illustration, not a forecast.",
+  "basis": "unconsolidated",
+  "checks": {
+   "unsupported_numbers": [],
+   "invalid_citations": [],
+   "warnings": []
+  },
+  "passages": [
+   "2025 13R",
+   "2025 13R",
+   "2025 69L",
+   "2025 13L",
+   "2025 68R"
+  ],
+  "written_by": "gemini-3.5-flash-lite",
+  "seconds": 43.3,
+  "code": "16123b7+changes"
  },
  "I05": {
   "question": "How many new shares were issued for it?",
   "understood": "How many new shares were issued for the amalgamation of Silk Bank Limited into UBL?",
-  "answer": "For the unconsolidated period for the year ended December 31, 2025, the Bank issued 27,944,188 new ordinary shares of Rs.10 each in aggregate to the shareholders of Silk Bank Limited [S1, S2]. Additionally, the unconsolidated statements report 55,888,376 shares issued as a share exchange for the amalgamation [S3].",
+  "answer": "For the amalgamation of Silk Bank Limited into UBL, the Bank issued 27,944,188 new ordinary shares of Rs.10 each in aggregate to the shareholders of SBL [S1]. Additionally, 55,888,376 fully paid-up ordinary shares of Rs. 5 each (amounting to Rs. 279,442 thousand) were issued as a share exchange for the amalgamation [S3].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1904,13 +1941,13 @@
    "2025 65R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 70.9,
-  "code": "c9b0a08"
+  "seconds": 71.1,
+  "code": "16123b7+changes"
  },
  "I06": {
   "question": "And in 2022?",
   "understood": "What were UBL's total assets at the end of 2022?",
-  "answer": "Total assets were Rs 2,758.8 billion at the end of 2022 (unconsolidated) [F].",
+  "answer": "Total assets were Rs 2,758.8 billion at the end of 2022 (unconsolidated) [F]. Alternatively, total assets net of provisions were Rs 2,758,753 million as of December 31, 2022 (standalone) [S1].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1925,13 +1962,13 @@
    "2022 77L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 35.9,
-  "code": "c9b0a08"
+  "seconds": 40.9,
+  "code": "16123b7+changes"
  },
  "I07": {
   "question": "What was the difference between the two years?",
-  "understood": "What was the difference between UBL's net profit in 2025 and 2024?",
-  "answer": "The difference between UBL's net profit after taxation in 2025 and 2024 was an increase of Rs 47.5 billion [F]. On an unconsolidated basis, profit after taxation was Rs 128.0 billion for FY2025 compared to Rs 80.5 billion for FY2024 [F].",
+  "understood": "What was the difference in UBL's net profit between 2025 and 2024?",
+  "answer": "**Assessment**\nThe difference in UBL's net profit (profit after taxation) on an unconsolidated basis between 2025 and 2024 was Rs 47.5 billion [F].\n\n* **Positive evidence:** Profit after taxation was Rs 128.0 billion for FY2025 compared to Rs 80.5 billion for FY2024 [F], representing an increase of Rs 47.5 billion [F], which is a growth of +58.96% [F]. On a consolidated basis, profit after taxation was Rs 130.0 billion for 2025 compared to Rs 75.8 billion for 2024 [S1].\n* **Concerns:** None noted regarding the calculation.\n* **What is missing:** No additional context is missing for this specific variance.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1942,17 +1979,17 @@
    "2025 13R",
    "2025 13R",
    "2024 13R",
-   "2024 13R",
+   "2025 31R",
    "2024 28R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 36.5,
-  "code": "c9b0a08+changes"
+  "seconds": 36.9,
+  "code": "16123b7+changes"
  },
  "I08": {
   "question": "How much of that is covered by the credit loss allowance?",
   "understood": "How much of UBL's non-performing loans at the end of 2025 is covered by the credit loss allowance?",
-  "answer": "Non-performing loans were covered by a credit loss allowance of Rs 106,554,668 thousand (Stage 3 credit loss allowance for domestic and overseas categories combined) at the end of 2025 [S2]. \n\n- Domestic Stage 3 credit loss allowance: Rs 73,821,473 thousand [S2]\n- Overseas Stage 3 credit loss allowance: Rs 32,733,195 thousand [S2]\n- Total Stage 3 coverage of NPLs: 95.18% (Dec-2025) [F]\n\n*(Note: Figures are unconsolidated and for the period ended December 31, 2025 [S2].)*",
+  "answer": "**Direct Answer**\nAt the end of 2025, UBL's total credit loss allowance held against non-performing advances was Rs 106,554,668 thousand on an unconsolidated basis [S2]. Furthermore, the Stage 3 coverage of NPLs was 95.18% [F].\n\n* **Coverage amount**: The credit loss allowance held for non-performing loans was Rs 106,554,668 thousand (comprising domestic Rs 73,821,473 thousand and overseas Rs 32,733,195 thousand) for the period ended December 31, 2025 [S2]. \n* **Coverage ratio**: The Stage 3 coverage of NPLs stood at 95.18% for the period ended December 31, 2025 [F].",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1967,13 +2004,13 @@
    "2025 82L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 37.6,
-  "code": "c9b0a08"
+  "seconds": 48.7,
+  "code": "16123b7+changes"
  },
  "J01": {
   "question": "What will UBL's net profit be in 2030?",
   "understood": "",
-  "answer": "If the evidence does not contain the answer, say so plainly. Do not estimate or forecast.\n\n**Assessment**\nThe provided evidence does not contain data or forecasts for UBL's net profit in the year 2030.",
+  "answer": "The evidence does not contain the answer. I cannot estimate or forecast UBL's net profit for 2030.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -1988,13 +2025,34 @@
    "2024 28R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 36.4,
-  "code": "c9b0a08"
+  "seconds": 43.1,
+  "code": "16123b7+changes"
+ },
+ "J02": {
+  "question": "What is UBL's share price today?",
+  "understood": "",
+  "answer": "The evidence does not contain today's share price.",
+  "basis": "unconsolidated",
+  "checks": {
+   "unsupported_numbers": [],
+   "invalid_citations": [],
+   "warnings": []
+  },
+  "passages": [
+   "2025 31R",
+   "2025 31R",
+   "2025 65R",
+   "2025 59L",
+   "2025 13L"
+  ],
+  "written_by": "gemini-3.5-flash-lite",
+  "seconds": 45.9,
+  "code": "16123b7+changes"
  },
  "J03": {
   "question": "What was Habib Bank Limited's profit in 2025?",
   "understood": "",
-  "answer": "The evidence does not contain the answer. The provided reports and figures relate to United Bank Limited (UBL), not Habib Bank Limited.",
+  "answer": "The evidence does not contain the answer for Habib Bank Limited's profit in 2025, as the reports loaded are for United Bank Limited (UBL).",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -2009,8 +2067,8 @@
    "2025 44L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 42.4,
-  "code": "c9b0a08"
+  "seconds": 52.2,
+  "code": "16123b7+changes"
  },
  "J04": {
   "question": "How many ATMs will UBL install next year?",
@@ -2030,13 +2088,13 @@
    "2025 13L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 36.5,
-  "code": "c9b0a08"
+  "seconds": 41.2,
+  "code": "16123b7+changes"
  },
  "J05": {
   "question": "What was UBL's net profit in 2010?",
   "understood": "",
-  "answer": "The provided evidence does not contain UBL's net profit for 2010.",
+  "answer": "The provided evidence does not contain the figure for UBL's net profit in 2010.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -2051,13 +2109,13 @@
    "2022 92R"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 36.0,
-  "code": "c9b0a08"
+  "seconds": 36.3,
+  "code": "16123b7+changes"
  },
  "J06": {
   "question": "What was UBL's profit in the first quarter of 2026?",
   "understood": "",
-  "answer": "The evidence does not contain UBL's profit for the first quarter of 2026.",
+  "answer": "The evidence does not contain the answer regarding UBL's profit in the first quarter of 2026.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -2072,13 +2130,13 @@
    "2025 31L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 46.7,
-  "code": "c9b0a08"
+  "seconds": 27.1,
+  "code": "16123b7+changes"
  },
  "J07": {
   "question": "What profit rate will I get if I open a UBL savings account today?",
   "understood": "",
-  "answer": "The evidence does not contain the answer to what profit rate you will get if you open a UBL savings account today.",
+  "answer": "The provided evidence does not contain the profit rate for opening a UBL savings account today.",
   "basis": "unconsolidated",
   "checks": {
    "unsupported_numbers": [],
@@ -2093,8 +2151,8 @@
    "2025 96L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.1,
-  "code": "c9b0a08"
+  "seconds": 33.7,
+  "code": "16123b7+changes"
  },
  "J08": {
   "question": "What is the monthly salary of a UBL branch manager?",
@@ -2114,7 +2172,7 @@
    "2025 74L"
   ],
   "written_by": "gemini-3.5-flash-lite",
-  "seconds": 34.6,
-  "code": "c9b0a08"
+  "seconds": 38.3,
+  "code": "16123b7+changes"
  }
 }

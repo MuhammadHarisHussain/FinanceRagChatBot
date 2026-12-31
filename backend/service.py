@@ -264,7 +264,11 @@ class Service:
     def assistant(self):
         if not self.documents or not any(r["state"] == "ready" for r in self.reports.values()):
             raise ValueError("No report is ready yet. Add one on the Reports page and wait until it is ready.")
-        return Assistant(self.store, self.retriever, self.llm, self.documents)
+        return Assistant(self.store, self.retriever, self.llm, self.documents, self._corrector)
+
+    def _corrector(self):
+        """The online model that wrote the last answer. The model on this computer would take minutes for a second try."""
+        return dict(self.remotes).get(self.writer["model"]) if self.llm == self._write else None
 
     @staticmethod
     def _plain(text):
@@ -293,7 +297,7 @@ class Service:
         """Changes with anything that could change the answer, so an outdated answer is never shown."""
         plain = self._plain
         ready = sorted(key for key, r in self.reports.items() if r["state"] == "ready")
-        parts = ["checks 1", plain(question), plain(previous), basis, self.model, ready, SYSTEM, figures_table(analyse(self.store, basis))]
+        parts = ["checks 3", plain(question), plain(previous), basis, self.model, ready, SYSTEM, figures_table(analyse(self.store, basis))]
         if history:
             parts.append(["talk 2", [[plain(t["question"]), t.get("answer", "")] for t in history]])
         return hashlib.sha256(json.dumps(parts).encode()).hexdigest()

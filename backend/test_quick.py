@@ -25,7 +25,7 @@ import main  # noqa: E402
 from service import Cancelled, Service  # noqa: E402
 from checks import small_numbers, warnings  # noqa: E402
 from ubl_rag import (Assistant, Figures, OnlineError, gemini, KeywordIndex, advances_note, analyse, asked_period, differences, extract, figures_table, follows_up, keywords,  # noqa: E402
-                     newest_reports, period_reports, quick_figures, read_table, relevant_rows, report_key, scenario, standalone, subject, unsupported_numbers)
+                     newest_reports, period_reports, quick_figures, read_table, relevant_rows, report_key, scenario, standalone, straighten, subject, tidy, unsupported_numbers)
 
 
 def figure(metric, year, month, months, value, doc="Annual Dec-2025", basis="unconsolidated"):
@@ -160,13 +160,20 @@ class QuickFigures(unittest.TestCase):
     def test_correct_share_and_difference_raise_no_warning(self):
         evidence = ("FIGURES [F] (x)\nTotal income | FY2025 | Rs 400.0 billion\nNet mark-up / interest income | FY2024 | Rs 200.0 billion\n"
                     "Net mark-up / interest income | FY2025 | Rs 300.0 billion\nNet mark-up / interest income share of total income | FY2024 | 66.67%\n"
-                    "Net mark-up / interest income share of total income | FY2025 | 75.00%\nNet mark-up / interest income change from FY2024 | FY2025 | Rs 100.0 billion | an increase"
+                    "Net mark-up / interest income share of total income | FY2025 | 75.00%\nNet mark-up / interest income change from FY2024 | FY2025 | Rs 100.0 billion | an increase\n"
+                    "Net mark-up / interest income growth, year on year | FY2025 | +50.00%"
                     "\n\nYEAR-ON-YEAR SIGNALS [F]\n\n\nPASSAGES\n")
         check = lambda answer: [w["kind"] for w in warnings("", answer, evidence, unsupported_numbers)]
         self.assertEqual(check("Net mark-up income was 75.00% of total income in FY2025 [F]."), [])
         self.assertEqual(check("Net mark-up income rose by Rs 100.0 billion from FY2024 to FY2025 [F]."), [])
         self.assertEqual(check("Net mark-up income fell in FY2025 to Rs 300.0 billion [F]."), ["direction"])
         self.assertEqual(check("Net mark-up income was 66.67% of total income in FY2025 [F]."), ["period"])
+        self.assertEqual(check("Net mark-up income rose +50.00% compared to FY2024, resulting in a share of 75.00% [F]."), [])
+        self.assertEqual(check("In 2025 this was an increase of +50.00% year on year [F] (noted as a 50% increase over 2024 [F])."), [])
+        self.assertEqual(check("This was an increase of +50.00% (a 50% increase over 2024) [F]."), [])
+        self.assertEqual(check("The share changed from 66.67% (as restated) for the period ended December 31, 2024, to 75.00% for the period ended December 31, 2025 [F]."), [])
+        self.assertEqual(check("Net mark-up income was 66.67% of total income for the year ended December 31, 2025 [F]."), ["period"])
+        self.assertEqual(check("For years ending December 31, net mark-up income was Rs 300.0 billion [F]."), [])
 
     def test_follow_up(self):
         self.assertTrue(follows_up("And in 2024?"))
@@ -257,6 +264,80 @@ class FollowUps(unittest.TestCase):
         self.assertNotIn("CONVERSATION", calls[0])
         service.ask("What was profit?", history=self.TALK)  # complete: not even a request
         self.assertEqual(len(service.asked), 1)
+
+
+class Corrections(unittest.TestCase):
+    """An answer with mistakes is written once more, and kept only if that removed them."""
+    WRONG, RIGHT = "Profit after taxation fell to Rs 120.0 billion in FY2025 [F].", "Profit after taxation rose to Rs 120.0 billion in FY2025 [F]."
+
+    def answer(self, first, second):
+        store = Figures()
+        store.add(INFO, FIGURES)
+        self.asked = []
+
+        def corrector(system, prompt):
+            self.asked.append(prompt)
+            if isinstance(second, Exception):
+                raise second
+            return second
+        return Assistant(store, FakeRetriever(), lambda *_: first, [INFO], lambda: corrector if second else None).ask("Why did profit after tax rise in 2025?")
+
+    def test_mistake_is_corrected(self):
+        result = self.answer(self.WRONG, self.RIGHT)
+        self.assertEqual((result["answer"], result["warnings"], len(self.asked)), (self.RIGHT, [], 1))
+        self.assertIn('the answer says "fell"', self.asked[0])
+
+    def test_first_answer_stays_with_its_warning(self):
+        for second in (self.WRONG, "Profit after taxation rose to Rs 777.0 billion in FY2025 [F].", "Yes.", OnlineError("busy"), None):
+            result = self.answer(self.WRONG, second)
+            self.assertEqual((result["raw"], [w["kind"] for w in result["warnings"]]), (self.WRONG, ["direction"]), second)
+            self.assertIn("Check before use", result["answer"])
+
+    def test_right_answer_is_not_written_again(self):
+        self.answer(self.RIGHT, self.WRONG)
+        self.assertEqual(self.asked, [])
+
+    def test_only_an_online_model_corrects(self):
+        service, _ = make_service()
+        self.assertIsNone(service.assistant().corrector())
+        service.llm, service.remotes, service.writer = service._write, [("online", len)], {"model": "online", "problem": ""}
+        self.assertIs(service.assistant().corrector(), len)
+        service.writer = {"model": "local", "problem": "busy"}
+        self.assertIsNone(service.assistant().corrector())
+
+    def test_rules_are_not_part_of_an_answer(self):
+        self.assertEqual(tidy("If the evidence does not contain the answer, say so plainly. Do not estimate or forecast.\n\nThe reports do not say this."),
+                         "The reports do not say this.")
+        self.assertEqual(tidy("<think>x</think>This is an illustration, not a forecast [7]. Profit was Rs 1.5 billion [F, S1] in [2025]."),
+                         "This is an illustration, not a forecast. Profit was Rs 1.5 billion [F, S1] in [2025].")
+
+    def test_question_about_a_change_asks_for_the_direction(self):
+        store, asked = Figures(), []
+        store.add(INFO, FIGURES)
+        assistant = Assistant(store, FakeRetriever(), lambda system, prompt, *_: asked.append(prompt) or "Yes.", [INFO])
+        for question in ("How did profit after tax change from 2024 to 2025?", "What was profit after tax in 2025?"):
+            assistant.ask(question)
+        self.assertEqual(["rose or fell" in prompt for prompt in asked], [True, False])
+
+    def test_broad_risk_question_covers_each_kind(self):
+        store, prompts = Figures(), []
+        store.add(INFO, FIGURES)
+        assistant = Assistant(store, FakeRetriever(), lambda _, prompt: prompts.append(prompt) or "None.", [INFO])
+        for question in ("What are UBL's major financial risks?", "How large is the credit risk?", "What was profit?"):
+            assistant.ask(question)
+        self.assertEqual(["Cover each main kind of risk" in p for p in prompts], [True, False, False])
+
+
+class ShiftedLabels(unittest.TestCase):
+    def test_amounts_go_back_to_their_labels(self):
+        table = "head\n | Note | 2022 | 2021\nLendings |  | (33,595) | (31,741)\n |  | (272,926) | (117,393)\nAdvances |  | (32,715) | \nOther assets |  |  | (8,290)\n |  | (291,915) | (229,269)\n"
+        self.assertEqual(straighten(table), "head\n | Note | 2022 | 2021\nLendings |  | (33,595) | (31,741)\nAdvances |  | (272,926) | (117,393)\n"
+                                            "Other assets |  | (32,715) | (8,290)\n |  | (291,915) | (229,269)\n")
+
+    def test_other_tables_stay_as_they_are(self):
+        for table in ("a |  | 1,000 | 2,000\n |  | 3,000 | 4,000\nDeposits |  | 5,000 | 6,000\nBills |  | 7,000 | 8,000\n",
+                      " |  | 3,000 | 4,000\nBad debts |  | 5,000 | \nOther |  | 7,000 | 8,000\n", "text only"):
+            self.assertEqual(straighten(table), table)
 
 
 class MissingFigures(unittest.TestCase):

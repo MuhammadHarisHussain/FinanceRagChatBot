@@ -53,7 +53,9 @@ SCALE = {"trillion": 1e12, "tn": 1e12, "billion": 1e9, "bn": 1e9, "million": 1e6
 CLAIM = re.compile(r"(?P<rs>\b(?:Rs\.?|PKR)\s*)?(?P<sign>[-+(]?)(?P<n>(?<![\w.,])\d[\d,]*(?:\.\d+)?)\)?"
                    r"(?:\s*(?P<unit>%|per ?cent\b|percentage points\b|points\b|trillion\b|tn\b|billion\b|bn\b|million\b|mn\b|thousand\b))?", re.I)
 COMPARED = r"\b(from|compared|versus|vs|against|than|previous(?:ly)?|prior|earlier|last year|between)\b"
-JOINED = re.compile(r"[\s()*_]*(?:(?:in|at|as of|as at|for|on|during|by|the|end of|of|period|unconsolidated|consolidated)\b[\s()*_]*)*", re.I)
+BASE = r"\b(?:compared (?:to|with)|versus|vs\.?|than|against|over|relative to)[\s(]*(?:(?:in|at|the|end|of|on|as|for|year|ended|ending)\b\s*)*$"
+MONTH_END = re.compile(rf"\b{_M}\.? (?:28|29|30|31)\b,?|\b(?:28|29|30|31)(?:st|th)? {_M}\b", re.I)  # "years ending December 31", without a year
+JOINED = re.compile(r"[\s()*_]*(?:(?:in|at|as of|as at|for|on|during|by|the|end of|of|period|year|ended|ending|unconsolidated|consolidated)\b[\s()*_]*)*", re.I)
 UNSURE = r"\b(not|no|never|would|could|may|might|will|if|scenario|assum\w*|offset\w*|slow\w*|pace|expect\w*|less|limit\w*)\b|n't\b"
 
 
@@ -160,12 +162,14 @@ def period_of(claim, text, when, others):
     before = [p for p in when if p[1] <= claim["start"]]
     earlier = max([o["end"] for o in others if o["end"] <= claim["start"]] + [0])
     if before:
+        if re.search(BASE, text[:before[-1][0]], re.I):
+            return None  # "13% more than in 2022, with a ratio of 14%": that year is only what the figure before is compared with
         if any(o["end"] <= before[-1][0] and JOINED.fullmatch(text[o["end"]:before[-1][0]]) for o in others):
             return None  # that period belongs to an earlier figure
         between = text[max(before[-1][1], earlier):claim["start"]]
         moved = earlier > before[-1][1] and re.search(r"\bto\b", between, re.I)
         return None if moved or re.search(COMPARED, between, re.I) else before[-1][2]
-    if len({p[2] for p in when}) == 1 and not re.search(COMPARED, text[earlier:when[0][0]], re.I):
+    if len({p[2] for p in when}) == 1 and not re.search(COMPARED, text[earlier:when[0][0]], re.I) and not re.search(BASE, text[:when[0][0]], re.I):
         return when[0][2]
     return None
 
@@ -289,7 +293,7 @@ def bad_citations(answer, evidence, unsupported):
         if stated and not marks:
             found.append({"kind": "citation", "text": f"No source is given for {stated[0]['text']}", "sentence": part})
         elif stated and valid:
-            text = blank(part, [p[:2] for p in periods(part)])
+            text = MONTH_END.sub(" ", blank(part, [p[:2] for p in periods(part)]))
             missing = [n for n in unsupported(text, " ".join(given[m] for m in valid)) if n not in invented]
             if missing:
                 found.append({"kind": "citation", "text": f"{', '.join(missing)} is not in the source cited ({', '.join(dict.fromkeys(valid))})", "sentence": part})
