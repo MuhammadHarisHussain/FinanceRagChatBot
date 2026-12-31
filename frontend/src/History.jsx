@@ -40,9 +40,15 @@ const day = (at) => {
 const SHAPES = {
   panel: 'M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5zM7.5 4v12',
   plus: 'M10 4v12M4 10h12',
+  copy: 'M8.5 7h7A1.5 1.5 0 0 1 17 8.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 15.5v-7A1.5 1.5 0 0 1 8.5 7zM13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7',
+  done: 'M4 10.5l4 4 8-9',
+  failed: 'M5 5l10 10M15 5L5 15',
+  more: 'M4.5 10h.01M10 10h.01M15.5 10h.01',
+  retry: 'M16.5 8A6.75 6.75 0 0 0 4.6 5.9L3 7.5M3 3.5v4h4M3.5 12a6.75 6.75 0 0 0 11.9 2.1L17 12.5M17 16.5v-4h-4',
+  branch: 'M5.5 7v6M5.5 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5.5 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM14.5 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM14.5 7v1a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 0 5.5 13',
   search: 'M8.75 14.5a5.75 5.75 0 1 0 0-11.5 5.75 5.75 0 0 0 0 11.5zM13 13l4 4',
 }
-const Icon = ({ name }) => <svg className="icon" viewBox="0 0 20 20" aria-hidden="true"><path d={SHAPES[name]} /></svg>
+export const Icon = ({ name }) => <svg className={`icon icon-${name}`} viewBox="0 0 20 20" aria-hidden="true"><path d={SHAPES[name]} /></svg>
 
 /** Looks in the name, the questions and the written answers. */
 const matches = (chat, words) => {
@@ -66,8 +72,8 @@ function Rename({ title, done }) {
   )
 }
 
-/** The actions for one conversation. `items` holds [name, key, action], or null for a line between them. */
-function Menu({ at, title, items, close }) {
+/** A menu of actions. `items` holds [name, key, action, icon], or null for a line between them. `note` is a line of text above them. */
+export function Menu({ at, title, note, items, close }) {
   const box = useRef(null)
   useEffect(() => {
     const menu = box.current
@@ -94,8 +100,9 @@ function Menu({ at, title, items, close }) {
   }
   return (
     <div ref={box} popover="auto" role="menu" className="menu" aria-label={`Actions for ${title}`} onKeyDown={key} onToggle={(e) => { if (e.newState === 'closed') close() }}>
+      {note && <p>{note}</p>}
       {items.map((item, i) => (item
-        ? <button key={item[0]} type="button" role="menuitem" className={item[0] === 'Delete' ? 'danger' : ''} onClick={() => run(item[2])}><span>{item[0]}</span><kbd>{item[1]}</kbd></button>
+        ? <button key={item[0]} type="button" role="menuitem" className={item[0] === 'Delete' ? 'danger' : ''} onClick={() => run(item[2])}><span>{item[3] && <Icon name={item[3]} />}{item[0]}</span>{item[1] && <kbd>{item[1]}</kbd>}</button>
         : <hr key={i} />))}
     </div>
   )

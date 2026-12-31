@@ -24,7 +24,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 import main  # noqa: E402
 from service import Cancelled, Service  # noqa: E402
 from checks import small_numbers, warnings  # noqa: E402
-from ubl_rag import (Assistant, Figures, OnlineError, gemini, KeywordIndex, advances_note, analyse, asked_period, differences, extract, figures_table, follows_up, keywords,  # noqa: E402
+from ubl_rag import (Assistant, Figures, OnlineError, gemini, KeywordIndex, advances_note, analyse, asked_period, differences, extract, figures_table, follows_up, small_talk, keywords,  # noqa: E402
                      newest_reports, period_reports, quick_figures, read_table, relevant_rows, report_key, scenario, standalone, straighten, subject, tidy, unsupported_numbers)
 
 
@@ -264,6 +264,31 @@ class FollowUps(unittest.TestCase):
         self.assertNotIn("CONVERSATION", calls[0])
         service.ask("What was profit?", history=self.TALK)  # complete: not even a request
         self.assertEqual(len(service.asked), 1)
+
+
+class SmallTalk(unittest.TestCase):
+    """'Hi' gets a reply, not the figures of the question before it."""
+    def test_messages(self):
+        for text in ("hi", "bye", "hi 2024", "Hello there!", "ok thanks", "Thank you so much", "Assalam o alaikum", "AOA", "how are you?", "what can you do?", "good", "What's up", "Heyyy", "good bye"):
+            self.assertTrue(small_talk(text), text)
+        for text in ("And in 2024?", "2024", "Why?", "hi, what was profit in 2024?", "ok, and 2023?", "no 2024", "explain more", "Is it good?", "What was goodwill?", "thanks, now show deposits",
+                     "all", "UBL", "What are the total assets?", "Is UBL doing good?"):
+            self.assertEqual(small_talk(text), "", text)
+
+    def test_no_figures_and_no_model(self):
+        service, calls = make_service()
+        talk = [{"question": "What were operating expenses?", "answer": "Rs 60.0 billion [F]."}]
+        for text in ("bye", "hi 2024"):
+            quick = service.quick(text, history=talk)
+            self.assertEqual((quick["items"], quick["saved"]["answer"], quick["saved"]["talk"]), ([], small_talk(text), True))
+            self.assertEqual(service.ask(text, history=talk, fresh=True)["quick"]["items"], [])
+        self.assertEqual(calls, [])
+
+    def test_the_subject_before_it_stays(self):
+        service, _ = make_service()
+        talk = [{"question": "What was profit after tax in 2025?", "answer": ""}]
+        after = talk + [{"question": "thanks", "answer": ""}, {"question": "hi", "answer": ""}]
+        self.assertEqual(service.quick("And in 2024?", history=after), service.quick("And in 2024?", history=talk))
 
 
 class Corrections(unittest.TestCase):

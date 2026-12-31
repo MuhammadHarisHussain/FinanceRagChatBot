@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report assistant architecture</title>
+<meta name="claude:search" content="A one-page architecture and pipeline diagram of a chatbot that answers questions from UBL annual reports. It shows how reports are read once, how each question is answered and checked, and which part runs online. Black and white flow chart with one yellow box, followed by plain-language notes for presenting it. Also: system design, RAG pipeline, data flow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;650&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f3ef);--soft:light-dark(#55554f,#b9b9b2);--plane:light-dark(#e6e6e2,#2c2c2a);--box:light-dark(#fff,#1a1a19);--mark:#ffe600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1180px;margin:auto;padding:0 max(4vw,16px)}
+header{padding-top:clamp(28px,4vw,56px);padding-bottom:24px}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;font-weight:500;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+header p{max-width:62ch;margin:0;font-size:18px}
+main{display:grid;gap:40px 56px;align-items:start}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+figure{margin:0}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:520px;height:auto;color:var(--ink);font-family:inherit}
+h2{font-size:21px;line-height:1.25;font-weight:650;margin:0 0 10px}
+section+section{margin-top:34px}
+section p{margin:0 0 10px;max-width:66ch}
+ol,ul{margin:0;padding-left:1.25em}
+li+li{margin-top:8px}
+.score{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.score b{font-size:52px;line-height:1;font-weight:500;letter-spacing:-.03em;white-space:nowrap}
+footer{padding-block:40px 56px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-top:1px solid var(--ink)}
+th{font-weight:650;width:34%}
+td{color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+<h1>How the UBL report assistant works</h1>
+<p>It reads UBL’s annual reports once. After that, it answers each question from those reports, checks the answer, and links to the pages it used.</p>
+</header>
+<main>
+<figure>
+<div class="scroll" tabindex="0" role="group" aria-label="Architecture diagram">
+<svg viewBox="0 0 760 960" role="img" aria-label="A report PDF is read by Docling into a figures database and a search index. A question takes figures from the first and passages from the second. The AI model writes an answer from both, fixed checks test it, and the reader gets the answer with links to report pages.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="0" y="0" width="760" height="300" fill="var(--plane)"/>
+<g fill="var(--box)" stroke="currentColor" stroke-width="1.5">
+<rect x="40" y="62" width="230" height="66"/>
+<rect x="350" y="62" width="370" height="66"/>
+<rect x="40" y="192" width="320" height="76"/>
+<rect x="400" y="192" width="320" height="76"/>
+<rect x="250" y="366" width="260" height="56"/>
+<rect x="40" y="478" width="320" height="80"/>
+<rect x="400" y="478" width="320" height="80"/>
+<rect x="180" y="736" width="400" height="70"/>
+<rect x="180" y="866" width="400" height="74"/>
+</g>
+<rect x="180" y="616" width="400" height="66" fill="var(--mark)" stroke="currentColor" stroke-width="1.5"/>
+<g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#a)">
+<path d="M270 95H348"/>
+<path d="M355 128V160H200V190"/>
+<path d="M560 128V190"/>
+<path d="M120 268V476"/>
+<path d="M640 268V476"/>
+<path d="M300 422V476" />
+<path d="M460 422V476"/>
+<path d="M280 558V614"/>
+<path d="M480 558V614"/>
+<path d="M380 682V734"/>
+<path d="M380 806V864"/>
+<path d="M580 771H650V649H582" stroke-dasharray="5 4"/>
+</g>
+<g fill="currentColor" font-size="18" font-weight="650">
+<text x="40" y="38">Once, when a report is added</text>
+<text x="380" y="342" text-anchor="middle">Every time someone asks</text>
+</g>
+<g fill="currentColor" font-size="17" font-weight="650" text-anchor="middle">
+<text x="155" y="101">Annual report (PDF)</text>
+<text x="535" y="90">Docling reads every page</text>
+<text x="200" y="224">Figures database</text>
+<text x="560" y="224">Search index</text>
+<text x="380" y="400">Question</text>
+<text x="200" y="511">Get the figures</text>
+<text x="560" y="511">Find the best passages</text>
+<text x="380" y="644" fill="#111">AI writes the answer</text>
+<text x="380" y="766">Automatic checks</text>
+<text x="380" y="898">Answer with page links</text>
+</g>
+<g fill="currentColor" font-size="14.5" text-anchor="middle">
+<text x="535" y="112">text, tables and page numbers</text>
+<text x="200" y="248">profit, assets, ratios by year</text>
+<text x="560" y="248">report text in short passages</text>
+<text x="200" y="536">Python does all the calculations</text>
+<text x="560" y="536">by meaning and by keyword, top 5</text>
+<text x="380" y="667" fill="#111">Gemini online, or Qwen on this computer</text>
+<text x="380" y="790">numbers, periods, direction, sources</text>
+<text x="380" y="922">with a warning if a doubt remains</text>
+</g>
+<g fill="currentColor" font-size="14.5">
+<text x="210" y="180">numbers</text>
+<text x="570" y="164">text and tables</text>
+<text x="290" y="590">figures</text>
+<text x="490" y="590">passages</text>
+<text x="390" y="714">draft answer</text>
+<text x="660" y="706">if flagged,</text>
+<text x="660" y="725">one rewrite</text>
+</g>
+</svg>
+</div>
+</figure>
+<div>
+<section>
+<h2>Explain it in one minute</h2>
+<ol>
+<li>We add an annual report. The system reads it once and keeps the numbers and the text separately.</li>
+<li>When someone asks a question, it looks up the exact figures and the five most relevant passages.</li>
+<li>The AI only turns that evidence into a readable answer. It is told not to calculate, and to say so when the reports don’t contain the answer.</li>
+<li>Fixed rules then compare the answer with the evidence. If something looks wrong, Gemini gets one chance to correct it, and any remaining doubt is shown to the reader.</li>
+<li>Every answer links to its report pages, so anyone can verify it.</li>
+</ol>
+</section>
+<section>
+<h2>How accurate it is</h2>
+<div class="score"><b>98 / 100</b><span>test questions fully correct</span></div>
+<p>The questions cover the 2022 to 2025 annual reports, and the expected answers were checked against the PDFs. Answers took 47 seconds on average.</p>
+<p>The system was improved using these same questions, so expect a somewhat lower score on new ones. The checks catch clear mistakes, not every mistake.</p>
+</section>
+<section>
+<h2>What leaves the computer</h2>
+<p>Only the yellow step can go online. Gemini receives the question, recent chat for a follow-up, the figures it needs and up to five passages. The PDFs, databases, calculations and checks stay on this computer.</p>
+<p>On Google’s free tier, that text may be used to improve Google’s products. Use it for published reports only, not internal documents.</p>
+</section>
+</div>
+</main>
+<footer>
+<h2>What it is built with</h2>
+<table>
+<tr><th scope="row">Web page</th><td>React</td></tr>
+<tr><th scope="row">Server</th><td>Python with FastAPI</td></tr>
+<tr><th scope="row">Reading PDFs</th><td>Docling</td></tr>
+<tr><th scope="row">Figures</th><td>SQLite, with growth, ratios and what-ifs calculated in Python</td></tr>
+<tr><th scope="row">Search</th><td>ChromaDB with the bge-m3 model, plus keyword search and a second model that puts the best passages first</td></tr>
+<tr><th scope="row">Writing answers</th><td>Google Gemini, with Qwen through Ollama as the backup</td></tr>
+</table>
+</footer>
+</body>
+</html>

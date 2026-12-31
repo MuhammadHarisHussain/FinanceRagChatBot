@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm'
 import { ask, quick } from './api.js'
 import { Bars } from './Figures.jsx'
 import Guard from './Guard.jsx'
-import History, { loadChats, onOtherWindow, saveChats } from './History.jsx'
+import History, { Icon, loadChats, Menu, onOtherWindow, saveChats } from './History.jsx'
 import Sources from './Sources.jsx'
 
 const STARTERS = [
@@ -27,6 +27,7 @@ const GENERAL = ['What was profit after tax?', 'What are the total assets?', 'Wh
 
 // A turn is { id, question, basis, quick, result, error }. `quick` holds the instant figures, `result` the written answer.
 const NONE = []
+const STOPPED = 'Stopped.'
 const newest = (chats) => chats.filter((c) => !c.archived).reduce((a, b) => (b.at > (a?.at ?? 0) ? b : a), null)?.id ?? ''
 const lastOpen = (chats) => {
   const id = sessionStorage.getItem('ubl-chat-open') // '' means a new conversation was started
@@ -41,6 +42,9 @@ const historyOf = (turns) => {
 /** A follow-up comes back with the figures for the question as it was understood. */
 const answered = ({ quick: figures, ...result }) => ({ result, ...(figures && { quick: figures }) })
 
+/** The answer as plain text: the citations are for the details. */
+const uncited = (text) => text.replace(/ ?\[(?:F|S\d+)(?:\s*[,;]\s*(?:F|S\d+))*\]/g, '')
+
 /** Turns [F], [S1] and [S1, S2] into links that the renderer below shows as buttons. */
 const linkCitations = (text) =>
   text.replace(/\[((?:F|S\d+)(?:\s*[,;]\s*(?:F|S\d+))*)\](?!\()/g, (_, inside) =>
@@ -52,7 +56,7 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
   const [full, setFull] = useState(false) // the browser has no room for more conversations
   const turns = chats.find((c) => c.id === openId)?.turns ?? NONE
   const [text, setText] = useState('')
-  const [asking, setAsking] = useState(false) // while the figures are looked up
+  const [asking, setAsking] = useState(null) // { question, chat } while the figures are looked up
   const [waiting, setWaiting] = useState([]) // [{ id, fresh }] to summarise, one at a time; the first is being written
   const stop = useRef(null)
   const viewed = useRef(openId) // the open conversation, for a summary that finishes later
@@ -64,6 +68,7 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
     setFull(!saveChats(chats))
   }, [chats])
   useEffect(() => onOtherWindow(setChats), [])
+  useEffect(() => { if (asking) end.current?.previousElementSibling?.scrollIntoView({ block: 'start' }) }, [asking])
   useEffect(() => {
     sessionStorage.setItem('ubl-chat-open', openId)
     viewed.current = openId
@@ -84,7 +89,7 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
     question = question.trim()
     if (question.length < 2 || asking || problem !== '') return
     setText('')
-    setAsking(true)
+    setAsking({ question, chat: openId })
     const turn = { id: crypto.randomUUID(), question, basis }
     try {
       turn.quick = await quick({ question, history: historyOf(turns), basis })
@@ -103,7 +108,7 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
       : [...all, { id, title: question, at: Date.now(), unread, turns: [turn] }]))
     if (!away) setOpenId(id)
     if (turn.quick && !turn.result && !modelProblem) summarise(turn.id)
-    setAsking(false)
+    setAsking(null)
     if (!away) box.current?.focus()
   }
 
@@ -120,15 +125,41 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
     stop.current = control
     ask({ question: turn.question, history: historyOf(before.slice(0, before.indexOf(turn))), basis: turn.basis, fresh: current.fresh }, () => {}, control.signal)
       .then((result) => update(turn.id, { ...answered(result), saved: false, error: undefined }))
-      .catch((error) => update(turn.id, { error: error.name === 'AbortError' ? 'Stopped.' : error.message }))
+      .catch((error) => update(turn.id, { error: error.name === 'AbortError' ? STOPPED : error.message }))
       .finally(() => setWaiting((all) => all.filter((w) => w !== current)))
     // Runs once per summary: a change in `chats` must not start it again
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current])
 
+  // Opening a conversation finishes the answers that a closed page or a restart cut off. Each is tried once, and never after Stop.
+  const resumed = useRef(new Set())
+  const able = Boolean(status) && !modelProblem && problem === ''
+  useEffect(() => {
+    if (!able) return
+    for (const t of turns) {
+      if (!t.quick || t.result || t.error === STOPPED || resumed.current.has(t.id)) continue
+      resumed.current.add(t.id)
+      summarise(t.id)
+    }
+    // Not on a change of `turns`: another window may be writing that answer
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openId, able])
+
   const change = (id, values) => setChats((all) => all.map((c) => (c.id === id ? { ...c, ...values } : c)))
   const show = (id) => { change(id, { unread: false }); if (id !== openId) { added.current = true; setOpenId(id); setText('') } }
   const start = () => { setOpenId(''); setText(''); box.current?.focus() }
+  /** A new conversation with only this question and its answer. A follow-up is written out in full, as the questions before it stay behind. */
+  function branch(turnId) {
+    const turn = turns.find((t) => t.id === turnId)
+    const question = turn.result?.understood || turn.question
+    const copy = { ...turn, id: crypto.randomUUID(), question, ...(turn.result && { result: { ...turn.result, understood: '' } }) }
+    const id = crypto.randomUUID()
+    setChats((all) => [...all, { id, title: `Branch: ${question}`, at: Date.now(), turns: [copy] }])
+    added.current = true
+    setOpenId(id)
+    setText('')
+    box.current?.focus({ preventScroll: true })
+  }
   const archive = (id, archived) => { change(id, { archived, pinned: false }); if (archived && id === openId) setOpenId('') }
   function remove(id) {
     const gone = new Set(chats.find((c) => c.id === id)?.turns.map((t) => t.id))
@@ -153,7 +184,8 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
   const asked = new Set(turns.map((t) => t.question.toLowerCase()))
   const next = [...new Set([...(NEXT[turns.at(-1)?.quick?.category] ?? []), ...GENERAL])].filter((q) => !asked.has(q.toLowerCase())).slice(0, 3)
 
-  const empty = !turns.length && !asking
+  const looking = asking?.chat === openId // the question being looked up belongs to this conversation
+  const empty = !turns.length && !looking
   return (
     <div className="chat">
     <History chats={chats} openId={openId} working={working} open={show} start={start} change={change} archive={archive} remove={remove} />
@@ -175,9 +207,14 @@ export default function Ask({ basis, status, reports, ready, openPage }) {
         {turns.map((turn) => {
           const place = waiting.findIndex((w) => w.id === turn.id)
           return <Guard key={turn.id} what="This answer"><Turn turn={turn} openPage={openPage} place={place} modelProblem={modelProblem}
-            summarise={(fresh) => summarise(turn.id, fresh)} cancel={() => cancel(turn.id)} retry={() => send(turn.question)} /></Guard>
+            summarise={(fresh) => summarise(turn.id, fresh)} cancel={() => cancel(turn.id)} retry={() => send(turn.question)} branch={() => branch(turn.id)} /></Guard>
         })}
-        {asking && <p className="waiting" aria-busy="true">Looking up the figures.</p>}
+        {looking && (
+          <article className="turn">
+            <h2>{asking.question}</h2>
+            <div className="reply"><p className="waiting analyzing" role="status" aria-busy="true">Looking up the figures</p></div>
+          </article>
+        )}
         <div ref={end} />
         {turns.length > 0 && !asking && next.length > 0 && problem === '' && (
           <div className="next" role="group" aria-label="Ask next">
@@ -212,7 +249,7 @@ function Answer({ text, onCite, known }) {
             ? <button type="button" className="cite" onClick={() => onCite(id)} aria-label={id === 'F' ? 'Show the figures used' : `Open source ${id.slice(1)}`}>{id === 'F' ? 'figures' : id.slice(1)}</button>
             : null
         },
-      }}>{linkCitations(text)}</Markdown>
+      }}>{onCite ? linkCitations(text) : uncited(text)}</Markdown>
     </div>
   )
 }
@@ -253,18 +290,31 @@ function QuickFigures({ quick, openPage }) {
           </table>
         </div>
       )}
-      {!items.length && <p>No figure in the reports table answers this directly. The summary will look in the report text.</p>}
     </>
+  )
+}
+
+/** The main figure in one line, shown until the written answer is there. */
+function Headline({ items }) {
+  const main = items.find((i) => i.now.name === 'SCENARIO Profit after taxation') ?? items[0]
+  if (!main) return <p>No figure in the reports table answers this directly. The answer will come from the report text.</p>
+  const { now, before, change } = main
+  return (
+    <p className="headline">
+      {now.name.replace('SCENARIO ', 'What if: ')}, {now.period}
+      <strong>{now.text}</strong>
+      {before && <small>{change ? `${change} from` : 'Before:'} {before.text}, {before.period}</small>}
+    </p>
   )
 }
 
 /** Copies the figures (as columns a spreadsheet understands) and the written answer. */
 function Copy({ turn }) {
-  const [state, setState] = useState('Copy')
+  const [state, setState] = useState('Copy') // also the name of the button
   async function copy() {
     const { question, quick, result } = turn
     const rows = (quick?.items ?? []).map(({ now, before, change }) => [now.name, now.period, now.text, before?.period ?? '', before?.text ?? '', change].join('\t'))
-    const answer = result?.answer.replace(/ ?\[(?:F|S\d+)(?:\s*[,;]\s*(?:F|S\d+))*\]/g, '')
+    const answer = result && uncited(result.answer)
     try {
       await navigator.clipboard.writeText([question, rows.join('\n'), answer].filter(Boolean).join('\n\n'))
       setState('Copied')
@@ -273,59 +323,90 @@ function Copy({ turn }) {
     }
     setTimeout(() => setState('Copy'), 2000)
   }
-  return <button type="button" className="plain" onClick={copy} aria-live="polite">{state}</button>
+  return (
+    <button type="button" className="icon-button" onClick={copy} aria-label={state} title={state}>
+      <Icon name={{ Copied: 'done', 'Could not copy': 'failed' }[state] ?? 'copy'} />
+    </button>
+  )
+}
+
+/** The button with three dots: when the answer was written, and what else can be done with it. */
+function More({ note, items }) {
+  const [at, setAt] = useState(null) // where the button is, while its menu is open
+  const wasOpen = useRef(false) // pressing the button of an open menu closes it, so the click must not open it again
+  return (
+    <>
+      <button type="button" className="icon-button" aria-label="More actions" title="More actions" aria-haspopup="menu" aria-expanded={Boolean(at)}
+        onPointerDown={() => { wasOpen.current = Boolean(at) }}
+        onClick={(e) => { if (!wasOpen.current) setAt(e.currentTarget.getBoundingClientRect()); wasOpen.current = false }}><Icon name="more" /></button>
+      {at && <Menu at={at} title="this answer" note={note} items={items} close={() => setAt(null)} />}
+    </>
+  )
 }
 
 const when = (iso) => new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 
-function Turn({ turn, openPage, place, modelProblem, summarise, cancel, retry }) {
+/** One question on the right and its answer on the left. Tables, citations and sources open below the answer. */
+function Turn({ turn, openPage, place, modelProblem, summarise, cancel, retry, branch }) {
   const { question, quick, result, error, saved } = turn
+  const [open, setOpen] = useState(false)
+  const details = useRef(null)
+  const id = `details-${turn.id}`
   const busy = place >= 0
+  const written = !busy && result
   return (
     <article className="turn">
       <h2>{question}</h2>
-      {result?.understood && <p className="hint">Understood as: {result.understood}</p>}
-      {quick && <QuickFigures quick={quick} openPage={openPage} />}
-      {place === 0 && <p className="waiting analyzing" role="status" aria-busy="true">Analyzing</p>}
-      {place > 0 && <p className="hint">Waiting for the question before it.</p>}
-      {busy && <div className="turn-tools"><button type="button" className="plain" onClick={cancel}>{place ? 'Cancel' : 'Stop'}</button></div>}
-      {!busy && error && <p className="notice bad">{error} {!quick && <button type="button" className="plain" onClick={retry}>Ask again</button>}</p>}
-      {!busy && result && <h3 className="summary-title">Summary</h3>}
-      {!busy && result && <Written result={result} openPage={openPage} />}
-      {!busy && quick && !result && (
-        <div className="turn-tools">
-          {modelProblem && <span>{modelProblem}</span>}
-          <button type="button" className="plain" disabled={modelProblem !== ''} onClick={() => summarise(false)}>Try again</button>
-          {quick.items.length > 0 && <Copy turn={turn} />}
-        </div>
-      )}
-      {!busy && quick && result && (
-        <div className="turn-tools">
-          <span>{saved ? 'Saved answer' : 'Written'}{result.written_by && ` by ${result.written_by}`}{result.written_at && `, ${when(result.written_at)}`}</span>
-          <button type="button" className="plain" disabled={modelProblem !== ''} onClick={() => summarise(true)}>Write it again</button>
-          <Copy turn={turn} />
-        </div>
-      )}
+      <div className={open ? 'reply open' : 'reply'}>
+        {result?.understood && <p className="hint">Understood as: {result.understood}</p>}
+        {written && <Written result={result} openPage={openPage} open={open} toFigures={() => details.current?.scrollIntoView({ block: 'nearest' })} />}
+        {quick && !written && <Headline items={quick.items} />}
+        {quick && !written && quick.notes.map((note) => <p className="hint" key={note}>{note}</p>)}
+        {place === 0 && <p className="waiting analyzing" role="status" aria-busy="true">Analyzing</p>}
+        {place > 0 && <p className="hint">Waiting for the question before it.</p>}
+        {!busy && error && <p className="notice bad">{error} {!quick && <button type="button" className="plain" onClick={retry}>Ask again</button>}</p>}
+        {!busy && quick && !result && modelProblem && <p className="hint">{modelProblem}</p>}
+        {!result?.talk && <div className="turn-tools">
+          {(written || quick?.items.length > 0) && (
+            <button type="button" className="details-button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{written ? 'Tables and sources' : 'Tables'}</button>
+          )}
+          {busy && <button type="button" className="plain" onClick={cancel}>{place ? 'Cancel' : 'Stop'}</button>}
+          {!busy && (quick || result) && (
+            <div className="icon-row">
+              {quick && !result && <button type="button" className="icon-button" aria-label="Try again" title="Try again" disabled={modelProblem !== ''} onClick={() => summarise(false)}><Icon name="retry" /></button>}
+              {(result || quick.items.length > 0) && <Copy turn={turn} />}
+              {result && <More note={result.written_at && when(result.written_at)} items={[
+                ...(modelProblem ? [] : [['Retry', '', () => summarise(true), 'retry']]),
+                ['Branch in new chat', '', branch, 'branch'],
+              ]} />}
+            </div>
+          )}
+        </div>}
+        {open && !result?.talk && (
+          <div className="details" id={id} ref={details}>
+            {quick && <QuickFigures quick={quick} openPage={openPage} />}
+            {written && <Evidence result={result} openPage={openPage} />}
+            {written && <p className="hint">{result.category}, {result.basis} figures. {saved ? 'Saved answer' : 'Written'}{result.written_by && ` by ${result.written_by}`}{result.written_at && `, ${when(result.written_at)}`}.</p>}
+          </div>
+        )}
+      </div>
     </article>
   )
 }
 
-/** The model's answer with its citations, checks and evidence. */
-function Written({ result, openPage }) {
-  const [open, setOpen] = useState(false)
-  const [raw, setRaw] = useState(false)
+/** The model's answer and the warnings about it. Its citations show while the details are open. */
+function Written({ result, openPage, open, toFigures }) {
   const passage = (id) => result.passages[Number(id.slice(1)) - 1]
   const cite = (id) => {
-    if (id === 'F') return setOpen(true)
-    const p = passage(id)
-    if (p.key) openPage({ key: p.key, page: p.page })
-    else setOpen(true)
+    const p = id !== 'F' && passage(id)
+    if (p?.key) openPage({ key: p.key, page: p.page })
+    else toFigures()
   }
   const doubt = result.checks.unsupported_numbers
   const warnings = result.checks.warnings ?? []
   return (
     <>
-      <Answer text={result.answer} onCite={cite} known={(id) => id === 'F' || Boolean(passage(id))} />
+      <Answer text={result.answer} onCite={open ? cite : undefined} known={(id) => id === 'F' || Boolean(passage(id))} />
       {result.online_problem && <p className="hint">Written by the model on this computer, because Gemini did not answer: {result.online_problem}.</p>}
       {doubt.length > 0 && <p className="notice bad">Check {doubt.length > 1 ? 'these numbers' : 'this number'} before using {doubt.length > 1 ? 'them' : 'it'}: {doubt.join(', ')}. Not found in the reports.</p>}
       {warnings.length > 0 && (
@@ -334,40 +415,41 @@ function Written({ result, openPage }) {
           <ul>{warnings.map((w) => <li key={w.kind + w.text} title={w.sentence}>{w.text}.</li>)}</ul>
         </div>
       )}
-      <div className="turn-tools">
-        <button type="button" className="plain" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide evidence' : 'Show evidence'}</button>
-        <span>{result.category}, {result.basis} figures</span>
-      </div>
-      {open && (
-        <div className="evidence">
-          <h3>Figures used</h3>
-          {result.figures.length ? (
-            <table>
-              <tbody>
-                {result.figures.map((f) => (
-                  <tr key={f.metric + f.period}>
-                    <th scope="row">{f.metric.replace('SCENARIO ', 'What if: ')}{f.note && <small>{f.note}</small>}</th>
-                    <td>{f.period}</td>
-                    <td className="number">{f.display}</td>
-                    <td><Sources sources={f.sources} openPage={openPage} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : <p>This answer states no figure from the table.</p>}
-          <h3>Passages given to the model</h3>
-          <ol>
-            {result.passages.map((p, i) => (
-              <li key={i}>
-                <button type="button" className="cite" disabled={!p.key} onClick={() => openPage({ key: p.key, page: p.page })}>{p.report}, p.{p.page}</button>
-                <p>{p.text.split('\n').slice(1).join(' ').slice(0, 260)}</p>
-              </li>
-            ))}
-          </ol>
-          <button type="button" className="plain" aria-expanded={raw} onClick={() => setRaw(!raw)}>{raw ? 'Hide JSON' : 'View as JSON'}</button>
-          {raw && <pre tabIndex={0}>{JSON.stringify(result, null, 2)}</pre>}
-        </div>
-      )}
     </>
+  )
+}
+
+/** What the answer is based on: its figures and the report passages. */
+function Evidence({ result, openPage }) {
+  const [raw, setRaw] = useState(false)
+  return (
+    <div className="evidence">
+      <h3>Figures used in the answer</h3>
+      {result.figures.length ? (
+        <table>
+          <tbody>
+            {result.figures.map((f) => (
+              <tr key={f.metric + f.period}>
+                <th scope="row">{f.metric.replace('SCENARIO ', 'What if: ')}{f.note && <small>{f.note}</small>}</th>
+                <td>{f.period}</td>
+                <td className="number">{f.display}</td>
+                <td><Sources sources={f.sources} openPage={openPage} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : <p>This answer states no figure from the table.</p>}
+      <h3>Passages given to the model</h3>
+      <ol>
+        {result.passages.map((p, i) => (
+          <li key={i}>
+            <button type="button" className="cite" disabled={!p.key} onClick={() => openPage({ key: p.key, page: p.page })}>{p.report}, p.{p.page}</button>
+            <p>{p.text.split('\n').slice(1).join(' ').slice(0, 260)}</p>
+          </li>
+        ))}
+      </ol>
+      <button type="button" className="plain" aria-expanded={raw} onClick={() => setRaw(!raw)}>{raw ? 'Hide JSON' : 'View as JSON'}</button>
+      {raw && <pre tabIndex={0}>{JSON.stringify(result, null, 2)}</pre>}
+    </div>
   )
 }

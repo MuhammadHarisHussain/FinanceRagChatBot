@@ -705,6 +705,25 @@ def topics(question):
     return list(dict.fromkeys(name for pattern, names in TOPICS if re.search(pattern, q) for name in names))
 
 
+_ASK = 'Ask me about UBL\'s annual reports, for example "What was profit after tax in 2025?" or "What are the main risks?"'
+SMALL_TALK = {  # what a message without a question says, and the reply; the first kind that fits is used
+    "bye": (r"by+e+|good ?bye|good night|see (?:you|ya)|cya|take care|(?:allah|khuda) hafiz", "Goodbye! Your conversation stays in the list, so you can continue it later."),
+    "thanks": (r"thanks?|thank (?:you|u)|thx|ty|shukriya|jazakallah|appreciate it", "You're welcome! Ask me if you need anything else from the reports."),
+    "about": (r"who are you|what are you|what can (?:you do|i ask)|how can you help|help(?: me)?", "I answer questions from UBL's annual reports and show the pages the figures come from. " + _ASK),
+    "hello": (r"hi+|he+y+|hell?o+|yo|sala+m|as+ala+m ?(?:o|u|wa)? ?al[ae][iy]?kum|aoa|good (?:morning|afternoon|evening|day)|greetings|how are you(?: doing)?(?: today)?|whats up", "Hello! " + _ASK),
+    "ok": (r"ok|okay|great|nice|cool|good|fine|perfect|awesome|wow|got it|understood|alright|sure|yes|yeah|no|nope|lol|haha+|hm+|test|testing", _ASK),
+}
+
+
+def small_talk(question):
+    """The reply to a message that asks nothing, such as 'hi' or 'ok thanks', or "" for a question."""
+    text = " ".join(re.findall(r"[a-z0-9]+", re.sub(r"['’]", "", question.lower())))
+    kinds = [kind for kind, (words, _) in SMALL_TALK.items() if re.search(rf"\b(?:{words})\b", text)]
+    extra = r"there|again|sir|madam|dear|bot|ubl|all|everyone|so much|very much|a lot|for (?:your|the) help|now" + (r"|(?:19|20)\d\d" if "hello" in kinds else "")
+    every = "|".join(words for words, _ in SMALL_TALK.values())
+    return SMALL_TALK[kinds[0]][1] if kinds and re.fullmatch(rf"(?:(?:{every}|{extra})(?: |$))+", text) else ""
+
+
 def follows_up(question):
     """Does the question need the one before it, for example 'And in 2024?' or 'Why did it fall?'"""
     return points_back(question) or (len(question.split()) < 6 and not topics(question))

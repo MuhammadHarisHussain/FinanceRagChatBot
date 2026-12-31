@@ -11,7 +11,7 @@ from pathlib import Path
 import requests
 
 import settings
-from ubl_rag import (SYSTEM, Assistant, Figures, Retriever, analyse, classify, extract, figures_table, find_figures, follows_up, gemini,
+from ubl_rag import (SYSTEM, Assistant, Figures, Retriever, analyse, classify, extract, figures_table, find_figures, follows_up, small_talk, gemini,
                      OnlineError, make_converter, ollama, points_back, question_basis, quick_figures, report_key, scenario, signals, standalone, subject)
 
 
@@ -274,8 +274,16 @@ class Service:
     def _plain(text):
         return re.sub(r"\s+", " ", text).strip(" ?.!").lower()
 
+    @staticmethod
+    def _small_talk(question, basis):
+        """The answer to 'hi' or 'thanks': no figures and no language model."""
+        basis = question_basis("", basis)
+        return {"question": question, "answer": small_talk(question), "talk": True, "basis": basis, "category": "", "figures": [], "passages": [], "status": "passed",
+                "checks": {"unsupported_numbers": [], "invalid_citations": [], "warnings": []}, "quick": {"basis": basis, "category": "", "notes": [], "items": []}}
+
     def _context(self, question, previous, basis, history):
         """-> (subject of the earlier questions, basis, history), empty if the question stands alone."""
+        history = [t for t in history if not small_talk(t["question"])]
         if not follows_up(question):
             return "", question_basis(question, basis), []
         if history:
@@ -305,6 +313,9 @@ class Service:
     def quick(self, question, previous="", basis=None, history=()):
         """What can be shown at once, without the language model: the figures, and the answer if it was written before."""
         self.assistant()  # raises if no report is ready
+        if small_talk(question):
+            reply = self._small_talk(question, basis)
+            return {**reply.pop("quick"), "saved": reply}
         previous, basis, history = self._context(question, previous, basis, history)
         return {**self._quick(question, previous, basis), "saved": self.saved.get(self._saved_key(question, previous, basis, history))}
 
@@ -317,6 +328,8 @@ class Service:
     def ask(self, question, previous="", basis=None, on_token=None, fresh=False, history=()):
         """`fresh` writes the answer again even if it was saved. `history` is the conversation so far: [{"question", "answer"}]."""
         assistant = self.assistant()
+        if small_talk(question):
+            return self._small_talk(question, basis)
         chosen = basis
         previous, basis, history = self._context(question, previous, basis, history)
         first_basis = basis
